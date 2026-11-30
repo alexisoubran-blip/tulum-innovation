@@ -15,6 +15,7 @@
 //   { action: "confirm-transfer", reference }             → marks a SPEI order paid and issues its tickets
 //   { action: "card-test", scenario }                     → sandbox-only BlissCore charge with a test card
 //   { action: "resolve-card", attemptId, charged, reference? } → settles an 'unconfirmed' card attempt
+//   { action: "partner-briefs" } → answers from the private partner pages (admin only)
 //   { action: "partners" } · "partner-create" · "partner-update" · "partner-rotate" · "seller-owner" → partner access (admin only)
 // Partner keys (/socios) only reach: { action: "partner-me" }, { action: "partner-create-seller", name, phone?, email?, code?, vip?, recruiter? }
 // and { action: "partner-set-vip", code, vip } (only on codes they manage).
@@ -124,6 +125,8 @@ async function run(body, auth) {
         return json(200, { ok: true, ...(await (await getCheckout()).setRecruiter({ code: body.code, recruiter: body.recruiter })) });
       case 'promo-toggle':
         return json(200, { ok: true, ...(await (await getCheckout()).setPromoActive({ code: body.code, active: body.active })) });
+      case 'partner-briefs':
+        return json(200, { ok: true, ...(await (await getCheckout()).adminPartnerBriefs()) });
       case 'partners':
         return json(200, { ok: true, ...(await (await getCheckout()).adminPartners()) });
       case 'partner-create': {

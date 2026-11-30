@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Briefs · TIF admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#00080B; --panel:#061215; --paper:#F2F1EA; --muted:rgba(242,241,234,.62); --faint:rgba(242,241,234,.4); --line:rgba(242,241,234,.1); --gold:#E8C36A; --bad:#FF6B6B; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--ink); color: var(--paper); font: 400 14px/1.55 Sora, system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.wrap { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { margin: 0; font: 400 1.3rem "Bruno Ace", Sora, sans-serif; }
+.btn { height: 38px; padding: 0 14px; border: 1px solid rgba(242,241,234,.18); border-radius: 10px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.btn:hover { border-color: var(--gold); }
+.field { height: 44px; width: 100%; padding: 0 14px; border: 1px solid rgba(242,241,234,.18); border-radius: 10px; background: rgba(0,0,0,.25); color: inherit; font: inherit; margin-bottom: 10px; }
+.login { max-width: 420px; margin: 16vh auto 0; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.err { color: var(--bad); min-height: 1.2em; }
+.brief { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); margin-bottom: 16px; }
+.brief summary { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brief summary b { color: var(--gold); }
+.brief summary span { color: var(--faint); font-size: 12px; }
+.sec { padding: 0 20px 6px; }
+.sec h3 { margin: 14px 0 8px; font: 600 11px Sora; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.qa { padding: 10px 0; border-top: 1px solid var(--line); }
+.qa dt { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.qa dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.empty { color: var(--faint); padding: 30px 0; text-align: center; }
+.actions { padding: 0 20px 18px; }
+</style>
+</head>
+<body>
+<section class="login" id="login" hidden>
+  <h1>Briefs</h1>
+  <p style="color:var(--muted)">Entra con la clave del admin (la misma de /admin/vendedores).</p>
+  <form id="loginForm"><input class="field" id="key" type="password" autocomplete="off" required><button class="btn" type="submit" style="width:100%">Entrar</button></form>
+  <p class="err" id="loginErr"></p>
+</section>
+<main class="wrap" id="app" hidden>
+  <header><h1>Briefs de invitados</h1><div><button class="btn" id="refresh" type="button">Actualizar</button> <button class="btn" id="logout" type="button">Salir</button></div></header>
+  <div id="list"></div>
+</main>
+<script src="/admin/briefs/briefs.js" defer></script>
+</body>
+</html>

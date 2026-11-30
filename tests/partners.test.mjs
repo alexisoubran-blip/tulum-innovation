@@ -88,3 +88,20 @@ test('partner VIP network: VIP with /vende/CODE team link, team sign-ups show in
   await assert.rejects(checkout.partnerSetVip(shivan, { code: 'LUIS10', vip: true }), /not_allowed/);
   await assert.rejects(checkout.partnerSetVip(shivan, { code: 'PEDRO10', vip: true }), /not_allowed/);
 });
+
+test('partner brief: only known pages, cleans answers, emails the team, admin reads it', async () => {
+  const sent = [];
+  const store = createMemoryStore({ passes, promoCodes });
+  const checkout = createCheckout({ store, blokko: { getPaymentMethods: async () => [] }, env, sendEmail: async (m) => { sent.push(m); return { sent: true }; } });
+  await assert.rejects(checkout.savePartnerBrief({ slug: 'nope', answers: { a: 'x', b: 'y' } }), /invalid_brief/);
+  await assert.rejects(checkout.savePartnerBrief({ slug: 'la-fortaleza-del-tigre', answers: { origin: '  ' } }), /brief_empty/);
+  const r = await checkout.savePartnerBrief({ slug: 'la-fortaleza-del-tigre', answers: { origin: 'Una historia', talk_topics: ['fractional', 'nature'], 'bad key!': 'x', offer: 'y'.repeat(5000) } });
+  assert.deepEqual(r, { saved: true, answers: 3 });
+  const { briefs } = await checkout.adminPartnerBriefs();
+  assert.equal(briefs[0].page, 'La Fortaleza del Tigre');
+  assert.equal(briefs[0].answers.talk_topics, 'fractional, nature');
+  assert.equal(briefs[0].answers.offer.length, 3000);
+  assert.ok(!('bad key!' in briefs[0].answers));
+  assert.equal(sent[0].to, 'innovation@likegroup.io');
+  assert.ok(!sent[0].text.includes('Una historia'));   // the email only points to the admin
+});
