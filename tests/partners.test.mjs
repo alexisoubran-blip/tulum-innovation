@@ -102,6 +102,6 @@ test('partner brief: only known pages, cleans answers, emails the team, admin re
   assert.equal(briefs[0].answers.talk_topics, 'fractional, nature');
   assert.equal(briefs[0].answers.offer.length, 3000);
   assert.ok(!('bad key!' in briefs[0].answers));
-  assert.equal(sent[0].to, 'innovation@likegroup.io');
+  assert.deepEqual(sent.map((m) => m.to), ['innovation@likegroup.io', 'alexis@minimalist.mx']);
   assert.ok(!sent[0].text.includes('Una historia'));   // the email only points to the admin
 });
