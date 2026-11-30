@@ -38,6 +38,16 @@
       "source": "/1degree",
       "destination": "/networking",
       "permanent": false
+    },
+    {
+      "source": "/cyber",
+      "destination": "/cyber-week",
+      "permanent": false
+    },
+    {
+      "source": "/cyberweek",
+      "destination": "/cyber-week",
+      "permanent": false
     }
   ],
   "rewrites": [
