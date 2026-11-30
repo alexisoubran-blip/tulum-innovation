@@ -224,7 +224,7 @@ test('VIP Ambassador Network: team link credits the VIP, 5% override on direct t
   const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => nums.shift() ?? 999 });
   const boss = await checkout.adminCreateSeller({ name: 'Vera VIP', code: 'VERA', vip: true });
   assert.equal(boss.vip, true);
-  assert.match(boss.teamUrl, /\/vende\?team=VERA$/);
+  assert.match(boss.teamUrl, /\/vende\/VERA$/);
   assert.equal((await checkout.speakerPage({ code: 'VERA' })).vip, true);
   // a normal seller's link does not recruit; a VIP's does; a bad link is ignored
   await checkout.adminCreateSeller({ name: 'Nico Normal', code: 'NICO' });

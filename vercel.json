@@ -56,6 +56,10 @@
       "destination": "/s"
     },
     {
+      "source": "/vende/:code([A-Za-z0-9]{3,24})",
+      "destination": "/vende/index.html"
+    },
+    {
       "source": "/alexis-soubran-TIF-CMO",
       "destination": "/alexis-soubran-tif-cmo/index.html"
     },

@@ -16,7 +16,8 @@
 //   { action: "card-test", scenario }                     → sandbox-only BlissCore charge with a test card
 //   { action: "resolve-card", attemptId, charged, reference? } → settles an 'unconfirmed' card attempt
 //   { action: "partners" } · "partner-create" · "partner-update" · "partner-rotate" · "seller-owner" → partner access (admin only)
-// Partner keys (/socios) only reach: { action: "partner-me" } and { action: "partner-create-seller", name, phone?, email?, code? }
+// Partner keys (/socios) only reach: { action: "partner-me" }, { action: "partner-create-seller", name, phone?, email?, code?, vip?, recruiter? }
+// and { action: "partner-set-vip", code, vip } (only on codes they manage).
 
 import { randomUUID } from 'node:crypto';
 import { resolveRole, VIEW_ACTIONS, PARTNER_ACTIONS, maskPersonal, newPartnerKey, partnerKeyHash } from '../../lib/ticketing/admin-auth.mjs';
@@ -66,7 +67,10 @@ async function runPartner(body, partner) {
   try {
     const checkout = await getCheckout();
     if (body.action === 'partner-create-seller') {
-      return json(200, { ok: true, ...(await checkout.partnerCreateSeller(partner, { name: body.name, code: body.code, email: body.email, phone: body.phone })) });
+      return json(200, { ok: true, ...(await checkout.partnerCreateSeller(partner, { name: body.name, code: body.code, email: body.email, phone: body.phone, vip: body.vip === true, recruiter: body.recruiter })) });
+    }
+    if (body.action === 'partner-set-vip') {
+      return json(200, { ok: true, ...(await checkout.partnerSetVip(partner, { code: body.code, vip: body.vip === true })) });
     }
     (await getStore()).updatePartner(partner.slug, { last_seen_at: new Date().toISOString() }).catch(() => {});
     return json(200, { ok: true, role: 'partner', ...(await checkout.partnerView(partner)) });

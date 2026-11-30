@@ -92,7 +92,7 @@
     // VIP column: VIPs get a switch + team summary + team link; everyone else, the VIP who activated them.
     const vipCell = (r) => {
       const sw = `<button class="sw vipsw" role="switch" title="VIP Ambassador" aria-checked="${Boolean(r.vip)}" data-vip="${esc(r.code)}"></button>`;
-      if (r.vip) return `${sw}<br><small style="color:var(--faint)">${r.teamSize} embajadores · ${r.teamTickets} boletos · ${mxn(r.teamRevenueMxn)}</small><br><button class="copy" data-copy="${location.origin}/vende?team=${esc(r.code)}">Liga de equipo ⧉</button>`;
+      if (r.vip) return `${sw}<br><small style="color:var(--faint)">${r.teamSize} embajadores · ${r.teamTickets} boletos · ${mxn(r.teamRevenueMxn)}</small><br><button class="copy" data-copy="${location.origin}/vende/${esc(r.code)}">Liga de equipo ⧉</button>`;
       return `${sw} <input class="field rec" value="${esc(r.recruitedBy || '')}" placeholder="VIP" data-rec="${esc(r.code)}" title="${esc(r.recruiterName || 'Código del VIP que lo activó')}">`;
     };
     $('rows').innerHTML = list.map((r) => {

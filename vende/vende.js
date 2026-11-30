@@ -135,9 +135,9 @@
   };
   form.email.addEventListener('blur', () => checkMail(true));
   form.email.addEventListener('input', () => { if (mailHint.classList.contains('bad') || mailHint.classList.contains('ok')) checkMail(false); });
-  // VIP Ambassador Network: /vende?team=CODE credits the VIP who invited you (one level, 5% for them, nothing off your 25%).
+  // VIP Ambassador Network: /vende/CODE (or /vende?team=CODE) credits the VIP who invited you (one level, 5% for them, nothing off your 25%).
   let team = '';
-  try { team = (new URLSearchParams(location.search).get('team') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24); } catch {}
+  try { team = (new URLSearchParams(location.search).get('team') || (location.pathname.match(/^\/vende\/([A-Za-z0-9]{3,24})\/?$/) || [])[1] || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24); } catch {}
   if (team) {
     fetch(`/api/challenge/speaker?code=${encodeURIComponent(team)}`).then((r) => r.json()).then((d) => {
       if (!d.ok || !d.vip) { team = ''; return; }

@@ -36,7 +36,7 @@ test('partner keys: hashed lookup, revocation, admin token still wins', async ()
   await checkout.adminUpdatePartner({ slug: 'shivan', tokenHash: partnerKeyHash(key2) });
   assert.equal((await resolveRole(req(key2), store)).role, 'partner');
   assert.deepEqual(await resolveRole(req(key), store), { error: 'wrong_token' });
-  assert.deepEqual([...PARTNER_ACTIONS].sort(), ['partner-create-seller', 'partner-me']);
+  assert.deepEqual([...PARTNER_ACTIONS].sort(), ['partner-create-seller', 'partner-me', 'partner-set-vip']);
 });
 
 test('partner scope: own team only, no bank or buyer data; "all" sees the whole community', async () => {
@@ -59,4 +59,32 @@ test('partner scope: own team only, no bank or buyer data; "all" sees the whole 
   await checkout.setSellerOwner({ code: 'LUIS10', owner: 'shivan' });
   assert.equal((await store.getPromoCode('LUIS10')).owner, 'shivan');
   await assert.rejects(checkout.setSellerOwner({ code: 'LUIS10', owner: 'nobody' }), /partner_not_found/);
+});
+
+test('partner VIP network: VIP with /vende/CODE team link, team sign-ups show in the panel, scoped VIP switch', async () => {
+  const { store, checkout } = setup();
+  const shivan = { slug: 'shivan', name: 'Shivan', scope: 'own' };
+  const vip = await checkout.partnerCreateSeller(shivan, { name: 'Tulum Unido', code: 'tulumunido', vip: true });
+  assert.equal(vip.vip, true);
+  assert.match(vip.teamUrl, /\/vende\/TULUMUNIDO$/);
+  // Someone signs up from the VIP team link (no owner): they appear in Shivan's panel, under the VIP.
+  await store.createPromoCode({ code: 'PEDRO10', speaker_name: 'Pedro', tier: 'Comunidad', commission_pct: 25, active: true, recruited_by: 'TULUMUNIDO' });
+  // Panel can also add an ambassador straight into the VIP's team.
+  const direct = await checkout.partnerCreateSeller(shivan, { name: 'Sofía', code: 'sofia10', recruiter: 'tulumunido' });
+  assert.equal((await store.getPromoCode(direct.code)).recruited_by, 'TULUMUNIDO');
+  const view = await checkout.partnerView(shivan);
+  const byCode = new Map(view.sellers.map((s) => [s.code, s]));
+  assert.ok(byCode.has('PEDRO10') && byCode.has('SOFIA10') && byCode.has('ANA10'));
+  assert.equal(byCode.get('TULUMUNIDO').teamSize, 2);
+  assert.equal(byCode.get('PEDRO10').recruiterName, 'Tulum Unido');
+  assert.equal(byCode.get('PEDRO10').phone, null);                 // not created by the partner → no phone
+  assert.equal(view.totals.vips, 1);
+  assert.ok(!byCode.has('LUIS10'));
+  // Recruiter must be a VIP the partner manages.
+  await checkout.adminCreateSeller({ name: 'Otro VIP', code: 'otrovip', vip: true, owner: 'narayani' });
+  await assert.rejects(checkout.partnerCreateSeller(shivan, { name: 'X', code: 'xx10', recruiter: 'OTROVIP' }), /recruiter_not_found/);
+  // VIP switch only on own codes.
+  assert.equal((await checkout.partnerSetVip(shivan, { code: 'ANA10', vip: true })).vip, true);
+  await assert.rejects(checkout.partnerSetVip(shivan, { code: 'LUIS10', vip: true }), /not_allowed/);
+  await assert.rejects(checkout.partnerSetVip(shivan, { code: 'PEDRO10', vip: true }), /not_allowed/);
 });

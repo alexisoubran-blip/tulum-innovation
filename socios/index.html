@@ -38,9 +38,17 @@ a.btn.wa-btn { border-color: rgba(75,255,179,.5); color: var(--ok); }
 .card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); margin-bottom: 18px; }
 .card h2 { margin: 0 0 6px; font: 700 12px Sora; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 .card p.lead { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
-.form { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .8fr) auto; gap: 10px; align-items: end; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-items: end; }
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+select.field option { background: #0A1A1E; }
 .form label { display: grid; gap: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
-.result { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(75,255,179,.07); border: 1px solid rgba(75,255,179,.3); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.result { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(75,255,179,.07); border: 1px solid rgba(75,255,179,.3); display: grid; gap: 10px; }
+.res-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.res-k { flex: 0 0 120px; color: var(--faint); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.res-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill.vip { background: rgba(232,195,106,.16); color: var(--gold); }
+.team { color: var(--muted); font-size: 12px; }
+.links { display: grid; gap: 3px; justify-items: start; }
 .result code { font: 600 14px ui-monospace, monospace; color: var(--ok); word-break: break-all; flex: 1 1 260px; }
 .msg.bad { margin-top: 10px; color: var(--bad); }
 .how { margin: 14px 0 0; color: var(--faint); font-size: 12px; line-height: 1.6; }
@@ -98,32 +106,40 @@ a.wa { color: #4BFFB3; text-decoration: none; font-size: 13px; }
   <div class="kpis" id="kpis"></div>
 
   <section class="card">
-    <h2>Nuevo afiliado</h2>
-    <p class="lead">Crea la liga personal de un afiliado. Sus ventas quedan registradas a su nombre y dentro de tu equipo.</p>
+    <h2>Nuevo embajador</h2>
+    <p class="lead">Crea un <b>Embajador VIP</b> y recibe sus dos ligas: la de venta (<b>/s/CÓDIGO</b>) y la de equipo (<b>/vende/CÓDIGO</b>), donde su comunidad se registra como vendedora. Todo lo que se registre ahí aparece aquí abajo.</p>
     <form class="form" id="newForm" autocomplete="off">
+      <label>Tipo<select class="field" name="kind" id="kind">
+        <option value="vip">⭐ Embajador VIP</option>
+        <option value="sales">Sales Ambassador</option>
+      </select></label>
+      <label id="teamWrap" hidden>Equipo de<select class="field" name="recruiter" id="recruiter"><option value="">Directo (sin VIP)</option></select></label>
       <label>Nombre o alias<input class="field" name="name" required maxlength="60" placeholder="ej. María, Carlos, dj-selva"></label>
       <label>WhatsApp (opcional)<input class="field" name="phone" inputmode="tel" maxlength="20" placeholder="+52 984 000 0000"></label>
       <label>Correo (opcional)<input class="field" name="email" type="email" maxlength="120" placeholder="para sus datos de pago"></label>
-      <label>Código (opcional)<input class="field" name="code" maxlength="16" placeholder="MARIA10" style="text-transform:uppercase"></label>
-      <button class="btn gold" type="submit">Crear liga</button>
+      <label>Código (opcional)<input class="field" name="code" maxlength="16" placeholder="TULUMUNIDO" style="text-transform:uppercase"></label>
+      <button class="btn gold" type="submit">Crear ligas</button>
     </form>
     <div class="result" id="result" hidden>
-      <code id="resUrl"></code>
-      <button class="btn mini" type="button" id="resCopy">Copiar liga</button>
-      <a class="btn mini wa-btn" id="resWa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+      <div class="res-row"><span class="res-k">Liga de venta</span><code id="resUrl"></code><button class="btn mini" type="button" data-copy-from="resUrl">Copiar</button></div>
+      <div class="res-row" id="resTeamRow"><span class="res-k">Liga de equipo</span><code id="resTeam"></code><button class="btn mini" type="button" data-copy-from="resTeam">Copiar</button></div>
+      <div class="res-actions">
+        <a class="btn mini wa-btn" id="resWa" target="_blank" rel="noopener">Mandarle sus ligas por WhatsApp</a>
+        <button class="btn mini" type="button" id="resCommunity">Copiar mensaje para su comunidad</button>
+      </div>
     </div>
     <div class="msg bad" id="newErr" hidden></div>
     <p class="how" id="how"></p>
   </section>
 
   <div class="bar">
-    <h3>Afiliados</h3>
-    <input class="field" id="q" placeholder="Buscar nombre o código" style="height:38px;flex:0 1 280px">
+    <h3>Embajadores</h3>
+    <input class="field" id="q" placeholder="Buscar nombre, código o VIP" style="height:38px;flex:0 1 280px">
   </div>
   <div class="tbl">
     <table>
       <thead><tr>
-        <th data-k="name">Afiliado</th><th>Liga</th><th>Contacto</th>
+        <th data-k="name">Embajador</th><th>Ligas</th><th>Contacto</th><th class="num" data-k="teamSize">Equipo</th>
         <th class="num" data-k="tickets">Boletos</th><th class="num" data-k="revenueMxn">Ventas MXN</th>
         <th class="num" data-k="earnedMxn">Comisión</th><th class="num" data-k="paidMxn">Pagado</th><th class="num" data-k="pendingMxn">Por pagar</th>
         <th>Datos de pago</th><th>Estado</th>
@@ -132,14 +148,14 @@ a.wa { color: #4BFFB3; text-decoration: none; font-size: 13px; }
     </table>
   </div>
 
-  <div class="bar"><h3>Ventas con liga de afiliado</h3></div>
+  <div class="bar"><h3>Ventas de tu red</h3></div>
   <div class="tbl">
     <table>
-      <thead><tr><th>Fecha</th><th>Código</th><th>Afiliado</th><th>Producto</th><th class="num">Cant.</th><th class="num">Monto MXN</th></tr></thead>
+      <thead><tr><th>Fecha</th><th>Código</th><th>Embajador</th><th>Producto</th><th class="num">Cant.</th><th class="num">Monto MXN</th></tr></thead>
       <tbody id="orders"></tbody>
     </table>
   </div>
 </main>
-<script src="/socios/socios.js" defer></script>
+<script src="/socios/socios.js?v=2" defer></script>
 </body>
 </html>
