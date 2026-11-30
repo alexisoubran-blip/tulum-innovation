@@ -412,6 +412,15 @@
       "image": "/assets/speakers-2026/gustavo-bolotin.webp"
     },
     {
+      "name": "Alexis Soubran",
+      "role": "Speaker / Co-Founder",
+      "company": "Minimalist Agency | Tulum Innovation Fest",
+      "title": "CEO, Minimalist Agency · CMO, TIF",
+      "titleEs": "CEO, Minimalist Agency · CMO, TIF",
+      "image": "/assets/speakers-2026/alexis-soubran.webp",
+      "linkedin": "https://www.linkedin.com/in/alexis-soubran/"
+    },
+    {
       "name": "Shivan Dharma",
       "role": "Speaker / Co-Founder",
       "company": "Innovation City",
@@ -435,15 +444,6 @@
       "titleEs": "Fundador y artista multidisciplinario",
       "image": "/assets/speakers-2026/alejandro-glatt.webp",
       "linkedin": "https://www.linkedin.com/in/alejandroglatt/"
-    },
-    {
-      "name": "Alexis Soubran",
-      "role": "Speaker / Co-Founder",
-      "company": "Minimalist Agency | Tulum Innovation Fest",
-      "title": "CEO, Minimalist Agency · CMO, TIF",
-      "titleEs": "CEO, Minimalist Agency · CMO, TIF",
-      "image": "/assets/speakers-2026/alexis-soubran.webp",
-      "linkedin": "https://www.linkedin.com/in/alexis-soubran/"
     },
     {
       "name": "Sandra Ponce de León",
