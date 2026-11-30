@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Panel de socios · TIF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#00080B; --panel:#061215; --panel-2:#0A1A1E; --paper:#F2F1EA; --muted:rgba(242,241,234,.62); --faint:rgba(242,241,234,.4); --line:rgba(242,241,234,.1); --line-2:rgba(242,241,234,.18); --gold:#E8C36A; --gold-2:#C99A3B; --ok:#4BFFB3; --bad:#FF6B6B; --display:"Bruno Ace",Sora,sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 90% -10%, rgba(232,195,106,.10), transparent 50%), var(--ink); color: var(--paper); font: 400 14px/1.5 Sora, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.wrap { width: min(1280px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 64px; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { height: 30px; }
+h1 { margin: 0; font: 400 1.35rem/1.1 var(--display); }
+h1 small { display: block; margin-top: 6px; font: 400 .8rem Sora; color: var(--muted); }
+.badge { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(232,195,106,.45); color: var(--gold); font: 600 .68rem Sora; letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; }
+.btn { height: 40px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+.btn:hover { border-color: var(--gold); }
+a.btn { color: var(--paper); }
+a.btn.wa-btn { border-color: rgba(75,255,179,.5); color: var(--ok); }
+.btn.gold { background: linear-gradient(100deg, var(--gold-2), var(--gold) 55%, var(--gold-2)); border: 0; color: #1a1204; font-weight: 700; }
+.btn.mini { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+.field { height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 10px; background: rgba(0,0,0,.25); outline: none; min-width: 0; }
+.field:focus { border-color: var(--gold); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.kpi { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.kpi span { color: var(--faint); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.kpi b { display: block; margin-top: 6px; font: 400 1.5rem/1 var(--display); }
+.kpi.hl b { color: var(--gold); }
+.card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); margin-bottom: 18px; }
+.card h2 { margin: 0 0 6px; font: 700 12px Sora; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.card p.lead { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.form { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .8fr) auto; gap: 10px; align-items: end; }
+.form label { display: grid; gap: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.result { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(75,255,179,.07); border: 1px solid rgba(75,255,179,.3); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.result code { font: 600 14px ui-monospace, monospace; color: var(--ok); word-break: break-all; flex: 1 1 260px; }
+.msg.bad { margin-top: 10px; color: var(--bad); }
+.how { margin: 14px 0 0; color: var(--faint); font-size: 12px; line-height: 1.6; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 26px 0 10px; }
+.bar h3 { margin: 0; font: 700 12px Sora; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; min-width: 900px; }
+th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--faint); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; background: var(--panel-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.off td { opacity: .45; }
+.code { font-family: ui-monospace, monospace; font-weight: 600; letter-spacing: .04em; }
+.sub { display: block; color: var(--faint); font-size: 12px; }
+.pend { color: var(--gold); font-weight: 600; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.pill.ok { background: rgba(75,255,179,.12); color: var(--ok); }
+.pill.no { background: rgba(232,195,106,.12); color: var(--gold); }
+.pill.off { background: rgba(242,241,234,.08); color: var(--faint); }
+.copy { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0; font-size: 13px; }
+.copy:hover { color: var(--gold); }
+a.wa { color: #4BFFB3; text-decoration: none; font-size: 13px; }
+.login { max-width: 420px; margin: 16vh auto 0; padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.login h1 { margin-bottom: 8px; }
+.login p { color: var(--muted); margin: 0 0 18px; font-size: 13px; }
+.login input { width: 100%; margin-bottom: 10px; }
+.login .btn { width: 100%; }
+.err { color: var(--bad); min-height: 1.2em; margin-top: 10px; font-size: 13px; }
+.empty { color: var(--faint); padding: 18px 12px; }
+@media (max-width: 820px) { .form { grid-template-columns: 1fr; } .form .btn { width: 100%; } }
+</style>
+</head>
+<body>
+<section class="login" id="login" hidden>
+  <h1>Panel de socios</h1>
+  <p>Entra con tu liga personal de acceso o pega aquí tu clave. Te la manda el equipo de Tulum Innovation Fest.</p>
+  <form id="loginForm">
+    <input class="field" id="key" type="password" autocomplete="off" placeholder="tifp_…" required>
+    <button class="btn gold" type="submit">Entrar</button>
+  </form>
+  <div class="err" id="loginErr"></div>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <header>
+    <div class="brand">
+      <img src="/assets/tulum-innovation-fest-logo.png" alt="Tulum Innovation Fest">
+      <h1><span id="who">Panel de socios</span><span class="badge" id="scope"></span><small id="upd"></small></h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="refresh" type="button">Actualizar</button>
+      <button class="btn" id="logout" type="button">Salir</button>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card">
+    <h2>Nuevo afiliado</h2>
+    <p class="lead">Crea la liga personal de un afiliado. Sus ventas quedan registradas a su nombre y dentro de tu equipo.</p>
+    <form class="form" id="newForm" autocomplete="off">
+      <label>Nombre o alias<input class="field" name="name" required maxlength="60" placeholder="ej. María, Carlos, dj-selva"></label>
+      <label>WhatsApp (opcional)<input class="field" name="phone" inputmode="tel" maxlength="20" placeholder="+52 984 000 0000"></label>
+      <label>Correo (opcional)<input class="field" name="email" type="email" maxlength="120" placeholder="para sus datos de pago"></label>
+      <label>Código (opcional)<input class="field" name="code" maxlength="16" placeholder="MARIA10" style="text-transform:uppercase"></label>
+      <button class="btn gold" type="submit">Crear liga</button>
+    </form>
+    <div class="result" id="result" hidden>
+      <code id="resUrl"></code>
+      <button class="btn mini" type="button" id="resCopy">Copiar liga</button>
+      <a class="btn mini wa-btn" id="resWa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+    </div>
+    <div class="msg bad" id="newErr" hidden></div>
+    <p class="how" id="how"></p>
+  </section>
+
+  <div class="bar">
+    <h3>Afiliados</h3>
+    <input class="field" id="q" placeholder="Buscar nombre o código" style="height:38px;flex:0 1 280px">
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr>
+        <th data-k="name">Afiliado</th><th>Liga</th><th>Contacto</th>
+        <th class="num" data-k="tickets">Boletos</th><th class="num" data-k="revenueMxn">Ventas MXN</th>
+        <th class="num" data-k="earnedMxn">Comisión</th><th class="num" data-k="paidMxn">Pagado</th><th class="num" data-k="pendingMxn">Por pagar</th>
+        <th>Datos de pago</th><th>Estado</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="bar"><h3>Ventas con liga de afiliado</h3></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Fecha</th><th>Código</th><th>Afiliado</th><th>Producto</th><th class="num">Cant.</th><th class="num">Monto MXN</th></tr></thead>
+      <tbody id="orders"></tbody>
+    </table>
+  </div>
+</main>
+<script src="/socios/socios.js" defer></script>
+</body>
+</html>

@@ -15,9 +15,12 @@
 //   { action: "confirm-transfer", reference }             → marks a SPEI order paid and issues its tickets
 //   { action: "card-test", scenario }                     → sandbox-only BlissCore charge with a test card
 //   { action: "resolve-card", attemptId, charged, reference? } → settles an 'unconfirmed' card attempt
+//   { action: "partners" } · "partner-create" · "partner-update" · "partner-rotate" · "seller-owner" → partner access (admin only)
+// Partner keys (/socios) only reach: { action: "partner-me" } and { action: "partner-create-seller", name, phone?, email?, code? }
 
 import { randomUUID } from 'node:crypto';
-import { adminRole, VIEW_ACTIONS, maskPersonal } from '../../lib/ticketing/admin-auth.mjs';
+import { resolveRole, VIEW_ACTIONS, PARTNER_ACTIONS, maskPersonal, newPartnerKey, partnerKeyHash } from '../../lib/ticketing/admin-auth.mjs';
+import { getStore } from '../../lib/ticketing/store.mjs';
 import { configFromEnv, createClient, SANDBOX_URL, BlokkoError } from '../../lib/ticketing/blokko.mjs';
 import { getCheckout } from '../../lib/ticketing/runtime.mjs';
 import { CheckoutError } from '../../lib/ticketing/checkout.mjs';
@@ -40,10 +43,15 @@ const json = (status, body) => new Response(JSON.stringify(body, null, 2), {
 });
 
 export async function POST(request) {
-  const auth = adminRole(request);
+  const auth = await resolveRole(request, await getStore().catch(() => null));
   if (auth.error) return json(401, { ok: false, error: 'unauthorized', reason: auth.error });
   let body = {};
   try { body = await request.json(); } catch { return json(400, { ok: false, error: 'invalid_json' }); }
+  if (auth.role === 'partner') {
+    if (!PARTNER_ACTIONS.has(body.action)) return json(403, { ok: false, error: 'not_allowed', role: 'partner' });
+    return runPartner(body, auth.partner);
+  }
+  if (PARTNER_ACTIONS.has(body.action)) return json(400, { ok: false, error: 'partner_only_action' });
   if (auth.role === 'view') {
     if (!VIEW_ACTIONS.has(body.action)) return json(403, { ok: false, error: 'read_only', role: 'view' });
     const res = await run(body, auth);
@@ -51,6 +59,21 @@ export async function POST(request) {
     return json(res.status, { ...maskPersonal(data), role: 'view' });
   }
   return run(body, auth);
+}
+
+// The /socios panel: partner-scoped data and new affiliate links. Nothing else.
+async function runPartner(body, partner) {
+  try {
+    const checkout = await getCheckout();
+    if (body.action === 'partner-create-seller') {
+      return json(200, { ok: true, ...(await checkout.partnerCreateSeller(partner, { name: body.name, code: body.code, email: body.email, phone: body.phone })) });
+    }
+    (await getStore()).updatePartner(partner.slug, { last_seen_at: new Date().toISOString() }).catch(() => {});
+    return json(200, { ok: true, role: 'partner', ...(await checkout.partnerView(partner)) });
+  } catch (error) {
+    if (error instanceof CheckoutError) return json(error.status, { ok: false, error: error.code });
+    return json(500, { ok: false, error: 'server_error' });
+  }
 }
 
 async function run(body, auth) {
@@ -97,6 +120,23 @@ async function run(body, auth) {
         return json(200, { ok: true, ...(await (await getCheckout()).setRecruiter({ code: body.code, recruiter: body.recruiter })) });
       case 'promo-toggle':
         return json(200, { ok: true, ...(await (await getCheckout()).setPromoActive({ code: body.code, active: body.active })) });
+      case 'partners':
+        return json(200, { ok: true, ...(await (await getCheckout()).adminPartners()) });
+      case 'partner-create': {
+        // The personal key is shown once to the admin (in their own browser) and stored only as a hash.
+        const key = newPartnerKey();
+        const p = await (await getCheckout()).adminCreatePartner({ name: body.name, scope: body.scope, tokenHash: partnerKeyHash(key) });
+        return json(200, { ok: true, ...p, accessUrl: `https://www.tuluminnovationfest.com/socios#k=${key}` });
+      }
+      case 'partner-rotate': {
+        const key = newPartnerKey();
+        const p = await (await getCheckout()).adminUpdatePartner({ slug: body.slug, tokenHash: partnerKeyHash(key) });
+        return json(200, { ok: true, ...p, accessUrl: `https://www.tuluminnovationfest.com/socios#k=${key}` });
+      }
+      case 'partner-update':
+        return json(200, { ok: true, ...(await (await getCheckout()).adminUpdatePartner({ slug: body.slug, scope: body.scope, active: body.active })) });
+      case 'seller-owner':
+        return json(200, { ok: true, ...(await (await getCheckout()).setSellerOwner({ code: body.code, owner: body.owner })) });
       case 'sales':
         return json(200, { ok: true, sales: await (await getCheckout()).adminSales({ from: body.from, to: body.to }) });
       case 'blokko-payment': {

@@ -59,6 +59,9 @@ tr.off td { opacity: .45; }
 .card .row .field { flex: 1 1 140px; min-width: 0; }
 .msg { margin-top: 10px; font-size: 13px; color: var(--ok); word-break: break-all; }
 .msg.bad { color: var(--bad); }
+.own { height: 32px; padding: 0 8px; max-width: 150px; }
+.keybox { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,196,36,.45); background: rgba(255,196,36,.07); color: var(--paper); }
+.keybox code { flex: 1 1 320px; font: 600 12px ui-monospace, monospace; word-break: break-all; color: #FFC424; }
 .pend { color: #FFC424; font-weight: 600; }
 .pct { width: 64px; height: 32px; padding: 0 8px; text-align: right; }
 .mini { height: 32px; padding: 0 10px; font-size: 12px; }
@@ -107,6 +110,20 @@ h3 { margin: 26px 0 10px; font: 600 12px Sora; letter-spacing: .14em; text-trans
       <p class="msg" id="bulkMsg"></p>
     </div>
   </div>
+  <div class="card" id="partnersCard" hidden style="margin-bottom:18px">
+    <h2>Accesos de socios · /socios</h2>
+    <p class="note" style="margin:0 0 12px">Cada socio entra con su liga personal a <b>/socios</b>: ve sus afiliados, cuántos boletos llevan y crea ligas nuevas (comisión estándar). No puede pagar, cambiar comisiones, apagar ligas ni ver compradores o cuentas bancarias. «Solo su equipo» ve los afiliados que creó o que le asignes en la columna Socio; «Todos» ve a toda la comunidad.</p>
+    <form id="partnerForm" class="row">
+      <input class="field" name="name" placeholder="Nombre del socio (ej. Shivan)" required maxlength="60">
+      <select class="field" name="scope" style="flex:0 1 220px"><option value="own">Solo su equipo</option><option value="all">Todos los afiliados</option></select>
+      <button class="btn primary" type="submit">Crear acceso</button>
+    </form>
+    <div class="msg" id="partnerMsg"></div>
+    <div class="tbl" style="margin-top:12px"><table style="min-width:640px">
+      <thead><tr><th>Socio</th><th>Alcance</th><th class="num">Afiliados asignados</th><th>Último acceso</th><th>Activo</th><th></th></tr></thead>
+      <tbody id="partners"></tbody>
+    </table></div>
+  </div>
   <div class="bar">
     <input class="field" id="q" placeholder="Buscar nombre, código o WhatsApp" style="flex:1 1 240px">
     <select class="field" id="grp"><option value="Comunidad">Comunidad (/vende)</option><option value="">Todos (incluye speakers)</option></select>
@@ -116,7 +133,7 @@ h3 { margin: 26px 0 10px; font: 600 12px Sora; letter-spacing: .14em; text-trans
     <thead><tr>
       <th data-k="name">Vendedor</th><th data-k="code">Código</th><th>Contacto</th>
       <th class="num" data-k="tickets">Boletos</th><th class="num" data-k="revenueMxn">Ventas MXN</th>
-      <th class="num" data-k="commissionPct">Comisión %</th><th data-k="teamSize">Red VIP</th><th class="num" data-k="earnedMxn">Comisión MXN</th>
+      <th class="num" data-k="commissionPct">Comisión %</th><th data-k="teamSize">Red VIP</th><th data-k="owner">Socio</th><th class="num" data-k="earnedMxn">Comisión MXN</th>
       <th class="num" data-k="paidMxn">Pagado</th><th class="num" data-k="pendingMxn">Por pagar</th><th></th><th>Liga</th><th>Activo</th>
     </tr></thead>
     <tbody id="rows"></tbody>
@@ -132,6 +149,6 @@ h3 { margin: 26px 0 10px; font: 600 12px Sora; letter-spacing: .14em; text-trans
     <tbody id="payouts"></tbody>
   </table></div>
 </div>
-<script src="/admin/vendedores/vendedores.js?v=4"></script>
+<script src="/admin/vendedores/vendedores.js?v=5"></script>
 </body>
 </html>
