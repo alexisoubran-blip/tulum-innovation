@@ -19,10 +19,11 @@
   <meta property="og:url" content="https://www.tuluminnovationfest.com/cyber-week">
   <meta property="og:image" content="https://www.tuluminnovationfest.com/assets/gallery/arena-stage-night.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/bruno-ace.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Bruno Ace';src:url(/assets/fonts/bruno-ace.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Sora';src:url(/assets/fonts/sora-var.woff2) format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
 .cw-page{--ink:#05060A;--paper:#F2F1EA;--muted:rgba(242,241,234,.72);--line:rgba(242,241,234,.12);--cyan:#00ECFD;--pink:#FF2BD6;--orange:#FF6A2B;--gold:#FFC424;margin:0;background:var(--ink);color:var(--paper);font:300 16px/1.6 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .cw-page *,.cw-page *::before,.cw-page *::after{box-sizing:border-box}
 .cw-page img{display:block;max-width:100%}
@@ -65,7 +66,7 @@
 .cw-mini{display:grid;gap:8px;margin-top:16px}
 .cw-mini a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--paper);text-decoration:none;font-size:.88rem;transition:border-color .2s}
 .cw-mini a:hover{border-color:var(--cyan)}
-.cw-mini s{color:var(--muted);margin-right:6px;font-size:.8rem}
+.cw-mini s{color:var(--muted);margin-right:6px;font-size:.8rem}.cw-mini a>span:last-child{white-space:nowrap}
 .cw-mini b{font-family:'Bruno Ace',sans-serif;font-weight:400;color:var(--cyan)}
 /* deals */
 .cw-section{position:relative;padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}
@@ -132,12 +133,81 @@ body.tif-page.cw-page .cw-head h2 em,.cw-head h2 em{font-style:normal;color:var(
 @media (max-width:900px){.cw-hero-in,.cw-deals{grid-template-columns:1fr}.cw-why{grid-template-columns:1fr 1fr}.cw-strip{grid-template-columns:1fr 1fr}.cw-strip img:last-child{display:none}}
 @media (max-width:520px){.cw-why{grid-template-columns:1fr}.cw-ctas .cw-btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.cw-glitch,.cw-kicker i{animation:none}.cw-btn,.cw-sticky{transition:none}}
-.cw-page footer{padding:2rem 0;text-align:center}
+
 .cw-page footer a{color:inherit}
 .cw-title{font-size:clamp(2.6rem,7.5vw,5.6rem)!important;margin-top:1rem!important}
 body.tif-page .cw-h1{margin:1.1rem 0 0;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.08;color:#fff;max-width:18ch}
 body.tif-page .cw-h1 em,body.tif-page.cw-page .cw-h1 em{color:var(--cyan)}
 .cw-pick{position:absolute;top:16px;left:16px;z-index:2;padding:.45rem .75rem;border-radius:999px;background:rgba(5,6,10,.8);border:1px solid var(--gold);color:var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+
+/* ===== FOMO motion ===== */
+.cw-hero-bg img{animation:cwZoom 22s ease-in-out infinite alternate}
+@keyframes cwZoom{to{transform:scale(1.12)}}
+.cw-grid{animation:cwGrid 3.5s linear infinite}
+@keyframes cwGrid{to{background-position:0 64px,0 0}}
+.cw-hero-in>div>*{opacity:0;transform:translateY(18px);animation:cwUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+.cw-hero-in>div>*:nth-child(2){animation-delay:.12s}.cw-hero-in>div>*:nth-child(3){animation-delay:.28s}.cw-hero-in>div>*:nth-child(4){animation-delay:.42s}.cw-hero-in>div>*:nth-child(5){animation-delay:.54s}.cw-hero-in>div>*:nth-child(6){animation-delay:.66s}
+.cw-clock{opacity:0;animation:cwUp .9s .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes cwUp{to{opacity:1;transform:none}}
+.cw-h1 em{position:relative;display:inline-block}
+.cw-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.08em;height:.09em;background:linear-gradient(90deg,var(--cyan),var(--pink));transform:scaleX(0);transform-origin:left;animation:cwLine 1s 1.1s cubic-bezier(.2,.7,.2,1) forwards;box-shadow:0 0 14px var(--pink)}
+@keyframes cwLine{to{transform:scaleX(1)}}
+/* countdown */
+.cw-digits b{display:inline-block}
+.cw-digits b.is-tick{animation:cwTick .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes cwTick{0%{transform:translateY(-35%);opacity:.2;filter:blur(2px)}100%{transform:none;opacity:1;filter:none}}
+.cw-clock::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:conic-gradient(from var(--a,0deg),var(--cyan),transparent 25%,var(--pink) 50%,transparent 75%,var(--cyan));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cwSpin 4s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes cwSpin{to{--a:360deg}}
+.cw-urgent{display:none;margin:0 0 10px;padding:6px 10px;border-radius:8px;background:rgba(255,43,214,.16);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;animation:cwBlink 1s steps(2) infinite}
+.cw-page.is-last .cw-urgent{display:inline-block}
+/* buttons */
+.cw-btn{position:relative;overflow:hidden;isolation:isolate}
+.cw-btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:cwShine 3.2s ease-in-out infinite}
+.cw-btn.is-ghost::after{display:none}
+@keyframes cwShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.cw-btn.is-pink{animation:cwPulse 2.4s ease-in-out infinite}
+@keyframes cwPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,43,214,.6),0 14px 40px -12px rgba(255,43,214,.75),0 0 0 0 rgba(255,43,214,.45)}50%{box-shadow:0 0 0 1px rgba(255,43,214,.6),0 14px 40px -12px rgba(255,43,214,.75),0 0 0 12px rgba(255,43,214,0)}}
+/* ticker */
+.cw-ticker{position:relative;overflow:hidden;border-block:1px solid rgba(0,236,253,.35);background:linear-gradient(90deg,rgba(255,43,214,.18),rgba(0,236,253,.14));padding:14px 0;transform:skewY(-1.2deg);margin:-10px 0 10px}
+.cw-ticker-in{display:flex;gap:28px;width:max-content;white-space:nowrap;font:400 clamp(.95rem,1.6vw,1.2rem)/1 'Bruno Ace',sans-serif;text-transform:uppercase;letter-spacing:.06em;animation:cwMarq 32s linear infinite}
+.cw-ticker-in i{font-style:normal;color:var(--pink);text-shadow:0 0 10px var(--pink)}
+@keyframes cwMarq{to{transform:translateX(-50%)}}
+/* who's coming */
+.cw-who{overflow:hidden}
+.cw-marquee{overflow:hidden;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cw-track{display:flex;gap:16px;width:max-content;animation:cwMarq 60s linear infinite}
+.cw-marquee.is-rev .cw-track{animation-direction:reverse;animation-duration:70s}
+.cw-marquee:hover .cw-track{animation-play-state:paused}
+.cw-face{position:relative;flex:0 0 auto;width:clamp(150px,15vw,200px);border-radius:16px;overflow:hidden;border:1px solid var(--line);color:#fff;text-decoration:none;background:#0B0D14;transition:transform .3s,border-color .3s}
+.cw-face img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .3s,transform .4s}
+.cw-face span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(0deg,rgba(5,6,10,.95),transparent);display:flex;flex-direction:column;gap:2px}
+.cw-face b{font-size:.82rem;font-weight:600;line-height:1.2}
+.cw-face small{font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-face:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--cyan)}
+.cw-face:hover img{filter:none;transform:scale(1.05)}
+.cw-who-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+/* reel */
+.cw-reel{overflow:hidden;margin-top:24px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cw-reel-in{display:flex;gap:12px;width:max-content;animation:cwMarq 55s linear infinite}
+.cw-reel img{width:clamp(220px,26vw,340px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;filter:saturate(1.15) contrast(1.05)}
+/* reveals */
+.cw-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.cw-stagger>*{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.cw-reveal.is-in,.cw-stagger.is-in>*{opacity:1;transform:none}
+.cw-stagger.is-in>*:nth-child(2){transition-delay:.1s}.cw-stagger.is-in>*:nth-child(3){transition-delay:.2s}.cw-stagger.is-in>*:nth-child(4){transition-delay:.3s}.cw-stagger.is-in>*:nth-child(5){transition-delay:.4s}
+.cw-deal.cw-reveal:nth-child(2){transition-delay:.15s}
+/* price drop */
+.cw-price s{position:relative;text-decoration:none}
+.cw-price s::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:2px;background:var(--pink);box-shadow:0 0 8px var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .5s .35s cubic-bezier(.2,.7,.2,1)}
+.cw-deal.is-in .cw-price s::after{transform:scaleX(1)}
+.cw-price b{display:inline-block;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .5s .7s,transform .6s .7s cubic-bezier(.2,1.4,.3,1)}
+.cw-deal.is-in .cw-price b{opacity:1;transform:none}
+.cw-off{animation:cwWobble 2.8s ease-in-out infinite}
+@keyframes cwWobble{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(3deg) scale(1.08)}}
+.cw-deal{transition:transform .35s,box-shadow .35s}
+.cw-deal:hover{transform:translateY(-6px);box-shadow:0 30px 80px -30px rgba(0,236,253,.45)}
+@media (prefers-reduced-motion:reduce){.cw-page *{animation:none!important;transition:none!important}.cw-reveal,.cw-stagger>*,.cw-hero-in>div>*,.cw-clock,.cw-price b{opacity:1!important;transform:none!important}.cw-price s::after{transform:scaleX(1)}.cw-track,.cw-reel-in,.cw-ticker-in{flex-wrap:wrap;width:auto}}
 </style>
 </head>
 <body class="cw-page">
@@ -158,6 +228,7 @@ body.tif-page .cw-h1 em,body.tif-page.cw-page .cw-h1 em{color:var(--cyan)}
           <div class="cw-over"><div class="cw-overbox"><span data-tif-en>Cyber Week prices are over. Passes are still on sale at their regular price.</span><span data-tif-es>Los precios Cyber Week ya terminaron. Los pases siguen a la venta a su precio normal.</span></div><div class="cw-ctas"><a class="cw-btn" href="/tickets"><span data-tif-en>See passes</span><span data-tif-es>Ver pases</span> →</a></div></div>
         </div>
         <aside class="cw-clock cw-live" aria-label="Cyber Week">
+          <span class="cw-urgent"><span data-tif-en>Last hours</span><span data-tif-es>Últimas horas</span></span>
           <p><span data-tif-en>Cyber Week ends in</span><span data-tif-es>Cyber Week termina en</span></p>
           <div class="cw-digits" data-cw-clock><div><b data-u="d">0</b><small><span data-tif-en>days</span><span data-tif-es>días</span></small></div><div><b data-u="h">00</b><small><span data-tif-en>hours</span><span data-tif-es>horas</span></small></div><div><b data-u="m">00</b><small><span data-tif-en>min</span><span data-tif-es>min</span></small></div><div><b data-u="s">00</b><small><span data-tif-en>sec</span><span data-tif-es>seg</span></small></div></div>
           <p class="cw-ends"><span data-tif-en>Sunday, December 6 · 23:59 Tulum time</span><span data-tif-es>Domingo 6 de diciembre · 23:59 hora de Tulum</span></p>
@@ -169,11 +240,20 @@ body.tif-page .cw-h1 em,body.tif-page.cw-page .cw-h1 em{color:var(--cyan)}
       </div>
     </section>
 
+    <div class="cw-ticker" aria-hidden="true"><div class="cw-ticker-in"><span data-tif-en>The last big networking of the year</span><span data-tif-es>El último gran networking del año</span><i>✦</i>Cyber Week<i>✦</i><span data-tif-en>Price ends Sunday</span><span data-tif-es>El precio termina el domingo</span><i>✦</i>C-level · Founders · VCs<i>✦</i><span data-tif-en>Dec 9–12 · Tulum</span><span data-tif-es>9–12 dic · Tulum</span><i>✦</i><span data-tif-en>From suits to swimsuits</span><span data-tif-es>Del traje al traje de baño</span><i>✦</i><span data-tif-en>The last big networking of the year</span><span data-tif-es>El último gran networking del año</span><i>✦</i>Cyber Week<i>✦</i><span data-tif-en>Price ends Sunday</span><span data-tif-es>El precio termina el domingo</span><i>✦</i>C-level · Founders · VCs<i>✦</i><span data-tif-en>Dec 9–12 · Tulum</span><span data-tif-es>9–12 dic · Tulum</span><i>✦</i><span data-tif-en>From suits to swimsuits</span><span data-tif-es>Del traje al traje de baño</span><i>✦</i></div></div>
+
+    <section class="cw-section cw-who" id="who">
+      <div class="cw-wrap"><div class="cw-head cw-reveal"><h2><span data-tif-en>Wait… <em>they’re going to be there?</em></span><span data-tif-es>¿Neta <em>van a estar ellos?</em></span></h2><p><span data-tif-en>Yes. Speakers, funds and founders already confirmed for December 9–12. The question is whether you’ll be in the same room.</span><span data-tif-es>Sí. Speakers, fondos y founders ya confirmados para el 9 al 12 de diciembre. La pregunta es si tú vas a estar en la misma sala.</span></p></div></div>
+      <div class="cw-marquee "><div class="cw-track"><a class="cw-face" href="/speakers/scott-page"><img src="/assets/speakers-2026/scott-page.webp" alt="Scott Page" loading="lazy" width="640" height="800"><span><b>Scott Page</b><small>Pink Floyd | Think:EXP</small></span></a><a class="cw-face" href="/speakers/evan-luthra"><img src="/assets/speakers-2026/evan-luthra.webp" alt="Evan Luthra" loading="lazy" width="640" height="800"><span><b>Evan Luthra</b><small>KOL Capital | Ganesha VC</small></span></a><a class="cw-face" href="/speakers/yehuda-berg"><img src="/assets/speakers-2026/yehuda-berg.webp" alt="Yehuda Berg" loading="lazy" width="640" height="800"><span><b>Yehuda Berg</b><small>Secret Light LLC</small></span></a><a class="cw-face" href="/speakers/vinnie-gasca"><img src="/assets/speakers-2026/vinnie-gasca.webp" alt="Vinnie Gasca" loading="lazy" width="640" height="800"><span><b>Vinnie Gasca</b><small>Vinnie G Corp</small></span></a><a class="cw-face" href="/speakers/alvaro-zuniga"><img src="/assets/speakers-2026/alvaro-zuniga.webp" alt="Álvaro Zúñiga" loading="lazy" width="640" height="800"><span><b>Álvaro Zúñiga</b><small>FuXion</small></span></a><a class="cw-face" href="/speakers/jorge-portilla"><img src="/assets/speakers-2026/jorge-portilla.webp" alt="Jorge Portilla" loading="lazy" width="640" height="800"><span><b>Jorge Portilla</b><small>Speaker</small></span></a><a class="cw-face" href="/speakers/moises-zonana"><img src="/assets/speakers-2026/moises-zonana.webp" alt="Moisés Zonana" loading="lazy" width="640" height="800"><span><b>Moisés Zonana</b><small>Soda Urbana | Soda Capital | Soda Crowd</small></span></a><a class="cw-face" href="/speakers/rodrigo-zamudio"><img src="/assets/speakers-2026/rodrigo-zamudio.webp" alt="Rodrigo Zamudio" loading="lazy" width="640" height="800"><span><b>Rodrigo Zamudio</b><small>GBM</small></span></a><a class="cw-face" href="/speakers/miri-berger"><img src="/assets/speakers-2026/miri-berger-2026.webp" alt="Miri Berger" loading="lazy" width="640" height="800"><span><b>Miri Berger</b><small>Israel-Latin America Chamber of Commerce</small></span></a><a class="cw-face" href="/speakers/ashton-addison"><img src="/assets/speakers-2026/ashton-addison.webp" alt="Ashton Addison" loading="lazy" width="640" height="800"><span><b>Ashton Addison</b><small>Speaker</small></span></a><a class="cw-face" href="/speakers/constantin-kogan"><img src="/assets/speakers-2026/constantin-kogan.webp" alt="Constantin Kogan" loading="lazy" width="640" height="800"><span><b>Constantin Kogan</b><small>Speaker</small></span></a><a class="cw-face" href="/speakers/vandana-hart"><img src="/assets/speakers-2026/vandana-hart.webp" alt="Vandana Hart" loading="lazy" width="640" height="800"><span><b>Vandana Hart</b><small>Speaker</small></span></a><a class="cw-face" href="/speakers/rodolfo-rosas"><img src="/assets/speakers-2026/rodolfo-rosas.webp" alt="Rodolfo Rosas" loading="lazy" width="640" height="800"><span><b>Rodolfo Rosas</b><small>Grupo R4 | Zamá Desarrollos</small></span></a><a class="cw-face" href="/speakers/sam-gordon"><img src="/assets/speakers-2026/sam-gordon.webp" alt="Sam Gordon" loading="lazy" width="640" height="800"><span><b>Sam Gordon</b><small>Kan Tulum | Mot Mot</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/scott-page"><img src="/assets/speakers-2026/scott-page.webp" alt="Scott Page" loading="lazy" width="640" height="800"><span><b>Scott Page</b><small>Pink Floyd | Think:EXP</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/evan-luthra"><img src="/assets/speakers-2026/evan-luthra.webp" alt="Evan Luthra" loading="lazy" width="640" height="800"><span><b>Evan Luthra</b><small>KOL Capital | Ganesha VC</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/yehuda-berg"><img src="/assets/speakers-2026/yehuda-berg.webp" alt="Yehuda Berg" loading="lazy" width="640" height="800"><span><b>Yehuda Berg</b><small>Secret Light LLC</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/vinnie-gasca"><img src="/assets/speakers-2026/vinnie-gasca.webp" alt="Vinnie Gasca" loading="lazy" width="640" height="800"><span><b>Vinnie Gasca</b><small>Vinnie G Corp</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/alvaro-zuniga"><img src="/assets/speakers-2026/alvaro-zuniga.webp" alt="Álvaro Zúñiga" loading="lazy" width="640" height="800"><span><b>Álvaro Zúñiga</b><small>FuXion</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/jorge-portilla"><img src="/assets/speakers-2026/jorge-portilla.webp" alt="Jorge Portilla" loading="lazy" width="640" height="800"><span><b>Jorge Portilla</b><small>Speaker</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/moises-zonana"><img src="/assets/speakers-2026/moises-zonana.webp" alt="Moisés Zonana" loading="lazy" width="640" height="800"><span><b>Moisés Zonana</b><small>Soda Urbana | Soda Capital | Soda Crowd</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/rodrigo-zamudio"><img src="/assets/speakers-2026/rodrigo-zamudio.webp" alt="Rodrigo Zamudio" loading="lazy" width="640" height="800"><span><b>Rodrigo Zamudio</b><small>GBM</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/miri-berger"><img src="/assets/speakers-2026/miri-berger-2026.webp" alt="Miri Berger" loading="lazy" width="640" height="800"><span><b>Miri Berger</b><small>Israel-Latin America Chamber of Commerce</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/ashton-addison"><img src="/assets/speakers-2026/ashton-addison.webp" alt="Ashton Addison" loading="lazy" width="640" height="800"><span><b>Ashton Addison</b><small>Speaker</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/constantin-kogan"><img src="/assets/speakers-2026/constantin-kogan.webp" alt="Constantin Kogan" loading="lazy" width="640" height="800"><span><b>Constantin Kogan</b><small>Speaker</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/vandana-hart"><img src="/assets/speakers-2026/vandana-hart.webp" alt="Vandana Hart" loading="lazy" width="640" height="800"><span><b>Vandana Hart</b><small>Speaker</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/rodolfo-rosas"><img src="/assets/speakers-2026/rodolfo-rosas.webp" alt="Rodolfo Rosas" loading="lazy" width="640" height="800"><span><b>Rodolfo Rosas</b><small>Grupo R4 | Zamá Desarrollos</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/sam-gordon"><img src="/assets/speakers-2026/sam-gordon.webp" alt="Sam Gordon" loading="lazy" width="640" height="800"><span><b>Sam Gordon</b><small>Kan Tulum | Mot Mot</small></span></a></div></div>
+      <div class="cw-marquee is-rev"><div class="cw-track"><a class="cw-face" href="/speakers/alicia-castillo-holley"><img src="/assets/investors/alicia-castillo.webp" alt="Alicia Castillo Holley" loading="lazy" width="640" height="800"><span><b>Alicia Castillo Holley</b><small>Wealthing VC Club</small></span></a><a class="cw-face" href="/speakers/diego-serebrisky"><img src="/assets/investors/diego-serebrisky.webp" alt="Diego Serebrisky" loading="lazy" width="640" height="800"><span><b>Diego Serebrisky</b><small>Dalus Capital</small></span></a><a class="cw-face" href="/speakers/ron-oliver"><img src="/assets/investors/ron-oliver.webp" alt="Ron Oliver" loading="lazy" width="640" height="800"><span><b>Ron Oliver</b><small>ParqueTec México</small></span></a><a class="cw-face" href="/speakers/david-alvo"><img src="/assets/investors/david-alvo.webp" alt="David Alvo" loading="lazy" width="640" height="800"><span><b>David Alvo</b><small>Impacta VC</small></span></a><a class="cw-face" href="/speakers/gregorio-londono"><img src="/assets/investors/gregorio-londono.webp" alt="Gregorio Londoño" loading="lazy" width="640" height="800"><span><b>Gregorio Londoño</b><small>Meridian75</small></span></a><a class="cw-face" href="/speakers/amaya-balino"><img src="/assets/investors/amaya-balino.webp" alt="Amaya Baliño" loading="lazy" width="640" height="800"><span><b>Amaya Baliño</b><small>Angel Ventures</small></span></a><a class="cw-face" href="/speakers/carlos-torres"><img src="/assets/investors/carlos-torres.webp" alt="Carlos Torres" loading="lazy" width="640" height="800"><span><b>Carlos Torres</b><small>LIP Capital</small></span></a><a class="cw-face" href="/speakers/pamela-jramoy"><img src="/assets/investors/pamela-jramoy.webp" alt="Pamela Jramoy" loading="lazy" width="640" height="800"><span><b>Pamela Jramoy</b><small>LATAM-Israel Ventures</small></span></a><a class="cw-face" href="/speakers/mati-barbero"><img src="/assets/investors/mati-barbero.webp" alt="Mati Barbero" loading="lazy" width="640" height="800"><span><b>Mati Barbero</b><small>401 Accelerator | Impacta VC</small></span></a><a class="cw-face" href="/speakers/mario-garcia-davila"><img src="/assets/investors/mario-garcia.webp" alt="Mario García Dávila" loading="lazy" width="640" height="800"><span><b>Mario García Dávila</b><small>AngelHub Ventures</small></span></a><a class="cw-face" href="/speakers/ernesto-zarate"><img src="/assets/speakers-2026/ernesto-zarate.webp" alt="Ernesto Zárate" loading="lazy" width="640" height="800"><span><b>Ernesto Zárate</b><small>IKAL Hospitality</small></span></a><a class="cw-face" href="/speakers/elo-cadenas"><img src="/assets/speakers-2026/elo-cadenas.webp" alt="Elo Cadenas" loading="lazy" width="640" height="800"><span><b>Elo Cadenas</b><small>PXO Token | Arkangeles</small></span></a><a class="cw-face" href="/speakers/david-graziano"><img src="/assets/speakers-2026/david-graziano.webp" alt="David Graziano" loading="lazy" width="640" height="800"><span><b>David Graziano</b><small>Ahau Collection | Art With Me</small></span></a><a class="cw-face" href="/speakers/alex-snider"><img src="/assets/speakers-2026/alex-snider.webp" alt="Alex Snider" loading="lazy" width="640" height="800"><span><b>Alex Snider</b><small>Speaker</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/alicia-castillo-holley"><img src="/assets/investors/alicia-castillo.webp" alt="Alicia Castillo Holley" loading="lazy" width="640" height="800"><span><b>Alicia Castillo Holley</b><small>Wealthing VC Club</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/diego-serebrisky"><img src="/assets/investors/diego-serebrisky.webp" alt="Diego Serebrisky" loading="lazy" width="640" height="800"><span><b>Diego Serebrisky</b><small>Dalus Capital</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/ron-oliver"><img src="/assets/investors/ron-oliver.webp" alt="Ron Oliver" loading="lazy" width="640" height="800"><span><b>Ron Oliver</b><small>ParqueTec México</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/david-alvo"><img src="/assets/investors/david-alvo.webp" alt="David Alvo" loading="lazy" width="640" height="800"><span><b>David Alvo</b><small>Impacta VC</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/gregorio-londono"><img src="/assets/investors/gregorio-londono.webp" alt="Gregorio Londoño" loading="lazy" width="640" height="800"><span><b>Gregorio Londoño</b><small>Meridian75</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/amaya-balino"><img src="/assets/investors/amaya-balino.webp" alt="Amaya Baliño" loading="lazy" width="640" height="800"><span><b>Amaya Baliño</b><small>Angel Ventures</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/carlos-torres"><img src="/assets/investors/carlos-torres.webp" alt="Carlos Torres" loading="lazy" width="640" height="800"><span><b>Carlos Torres</b><small>LIP Capital</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/pamela-jramoy"><img src="/assets/investors/pamela-jramoy.webp" alt="Pamela Jramoy" loading="lazy" width="640" height="800"><span><b>Pamela Jramoy</b><small>LATAM-Israel Ventures</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/mati-barbero"><img src="/assets/investors/mati-barbero.webp" alt="Mati Barbero" loading="lazy" width="640" height="800"><span><b>Mati Barbero</b><small>401 Accelerator | Impacta VC</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/mario-garcia-davila"><img src="/assets/investors/mario-garcia.webp" alt="Mario García Dávila" loading="lazy" width="640" height="800"><span><b>Mario García Dávila</b><small>AngelHub Ventures</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/ernesto-zarate"><img src="/assets/speakers-2026/ernesto-zarate.webp" alt="Ernesto Zárate" loading="lazy" width="640" height="800"><span><b>Ernesto Zárate</b><small>IKAL Hospitality</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/elo-cadenas"><img src="/assets/speakers-2026/elo-cadenas.webp" alt="Elo Cadenas" loading="lazy" width="640" height="800"><span><b>Elo Cadenas</b><small>PXO Token | Arkangeles</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/david-graziano"><img src="/assets/speakers-2026/david-graziano.webp" alt="David Graziano" loading="lazy" width="640" height="800"><span><b>David Graziano</b><small>Ahau Collection | Art With Me</small></span></a><a aria-hidden="true" tabindex="-1" class="cw-face" href="/speakers/alex-snider"><img src="/assets/speakers-2026/alex-snider.webp" alt="Alex Snider" loading="lazy" width="640" height="800"><span><b>Alex Snider</b><small>Speaker</small></span></a></div></div>
+      <div class="cw-wrap cw-who-cta cw-reveal"><a class="cw-btn is-pink cw-live" href="/checkout?pass=cyber-executive" data-cw="who-executive"><span data-tif-en>I want to be in that room</span><span data-tif-es>Quiero estar en esa sala</span> →</a><a class="cw-btn is-ghost" href="/speakers"><span data-tif-en>See all 90+</span><span data-tif-es>Ver a los 90+</span></a></div>
+    </section>
+
     <section class="cw-section cw-live" id="deals">
       <div class="cw-wrap">
-        <div class="cw-head"><h2><span data-tif-en>Your seat in the room. <em>At a cyber price.</em></span><span data-tif-es>Tu lugar en la sala. <em>A precio cyber.</em></span></h2><p><span data-tif-en>Executive is the pass for C-levels: the VIP area, the Lujo Descalzo Cocktail Gala and the Executive community. Pay by card or bank transfer; your QR ticket arrives by email.</span><span data-tif-es>Executive es el pase para C-level: área VIP, la Lujo Descalzo Cocktail Gala y la comunidad Executive. Paga con tarjeta o transferencia; tu boleto con QR llega a tu correo.</span></p></div>
+        <div class="cw-head cw-reveal"><h2><span data-tif-en>Your seat in the room. <em>At a cyber price.</em></span><span data-tif-es>Tu lugar en la sala. <em>A precio cyber.</em></span></h2><p><span data-tif-en>Executive is the pass for C-levels: the VIP area, the Lujo Descalzo Cocktail Gala and the Executive community. Pay by card or bank transfer; your QR ticket arrives by email.</span><span data-tif-es>Executive es el pase para C-level: área VIP, la Lujo Descalzo Cocktail Gala y la comunidad Executive. Paga con tarjeta o transferencia; tu boleto con QR llega a tu correo.</span></p></div>
         <div class="cw-deals">
-          <article class="cw-deal is-exec">
+          <article class="cw-reveal cw-deal is-exec">
             <div class="cw-art"><img src="/assets/tickets/executive-pass.webp" alt="Executive Pass" loading="lazy"><span class="cw-off">−20%</span><span class="cw-pick"><span data-tif-en>For C-level</span><span data-tif-es>Para C-level</span></span></div>
             <div class="cw-body">
               <h3>Executive Pass</h3>
@@ -190,7 +270,7 @@ body.tif-page .cw-h1 em,body.tif-page.cw-page .cw-h1 em{color:var(--cyan)}
               <a class="cw-btn is-pink" href="/checkout?pass=cyber-executive" data-cw="card-executive"><span data-tif-en>Get Executive · USD 1,200</span><span data-tif-es>Quiero Executive · USD 1,200</span> →</a>
             </div>
           </article>
-          <article class="cw-deal">
+          <article class="cw-reveal cw-deal">
             <div class="cw-art"><img src="/assets/tickets/general-access.webp" alt="General Access" loading="lazy"><span class="cw-off">−25%</span></div>
             <div class="cw-body">
               <h3>General Access</h3>
@@ -214,21 +294,21 @@ body.tif-page .cw-h1 em,body.tif-page.cw-page .cw-h1 em{color:var(--cyan)}
 
     <section class="cw-section">
       <div class="cw-wrap">
-        <div class="cw-head"><h2><span data-tif-en>From suits <em>to swimsuits.</em></span><span data-tif-es>Del traje <em>al traje de baño.</em></span></h2><p><span data-tif-en>The year-end gathering where 2027 partnerships start: talks in the morning, deals at sunset and conversations that keep going at night. Barefoot, IRL, in the jungle.</span><span data-tif-es>El cierre de año donde arrancan las alianzas de 2027: charlas en la mañana, tratos al atardecer y conversaciones que siguen en la noche. Descalzo, IRL, en la selva.</span></p></div>
-        <div class="cw-why">
+        <div class="cw-head cw-reveal"><h2><span data-tif-en>From suits <em>to swimsuits.</em></span><span data-tif-es>Del traje <em>al traje de baño.</em></span></h2><p><span data-tif-en>The year-end gathering where 2027 partnerships start: talks in the morning, deals at sunset and conversations that keep going at night. Barefoot, IRL, in the jungle.</span><span data-tif-es>El cierre de año donde arrancan las alianzas de 2027: charlas en la mañana, tratos al atardecer y conversaciones que siguen en la noche. Descalzo, IRL, en la selva.</span></p></div>
+        <div class="cw-why cw-stagger">
           <article><b>C</b><h3><span data-tif-en>C-level in the room</span><span data-tif-es>C-level en la sala</span></h3><p><span data-tif-en>CEOs, founders and directors who decide, without the conference-hall formality.</span><span data-tif-es>CEOs, founders y directores que deciden, sin la formalidad de un salón de conferencias.</span></p></article>
-          <article><b>90+</b><h3><span data-tif-en>Speakers and investors</span><span data-tif-es>Speakers e inversionistas</span></h3><p><span data-tif-en>Founders, funds and leaders building what comes next.</span><span data-tif-es>Founders, fondos y líderes construyendo lo que viene.</span></p></article>
+          <article><b data-count="90">90+</b><h3><span data-tif-en>Speakers and investors</span><span data-tif-es>Speakers e inversionistas</span></h3><p><span data-tif-en>Founders, funds and leaders building what comes next.</span><span data-tif-es>Founders, fondos y líderes construyendo lo que viene.</span></p></article>
           <article><b>WT</b><h3>Whale Tank</h3><p><span data-tif-en>Startups pitching live to investors.</span><span data-tif-es>Startups presentando en vivo ante inversionistas.</span></p></article>
           <article><b>4</b><h3><span data-tif-en>Days to connect</span><span data-tif-es>Días para conectar</span></h3><p><span data-tif-en>December 9–12 at Arena, Tulum, with AI introductions before you arrive.</span><span data-tif-es>Del 9 al 12 de diciembre en Arena, Tulum, con intros por IA antes de llegar.</span></p></article>
         </div>
-        <div class="cw-strip"><img src="/assets/gallery/conference-at-the-beach-v2.webp" alt="" loading="lazy"><img src="/assets/gallery/night-dj.webp" alt="" loading="lazy"><img src="/assets/gallery/community-table.webp" alt="" loading="lazy"></div>
+        <div class="cw-reel" aria-hidden="true"><div class="cw-reel-in"><img src="/assets/gallery/conference-at-the-beach-v2.webp" alt="" loading="lazy"><img src="/assets/gallery/night-dj.webp" alt="" loading="lazy"><img src="/assets/gallery/community-table.webp" alt="" loading="lazy"><img src="/assets/gallery/arena-stage-night.webp" alt="" loading="lazy"><img src="/assets/gallery/live-music.webp" alt="" loading="lazy"><img src="/assets/gallery/jungle-stage.webp" alt="" loading="lazy"><img src="/assets/gallery/nearby-conversations.webp" alt="" loading="lazy"><img src="/assets/gallery/arena-aerial-night.webp" alt="" loading="lazy"><img src="/assets/gallery/conference-at-the-beach-v2.webp" alt="" loading="lazy"><img src="/assets/gallery/night-dj.webp" alt="" loading="lazy"><img src="/assets/gallery/community-table.webp" alt="" loading="lazy"><img src="/assets/gallery/arena-stage-night.webp" alt="" loading="lazy"><img src="/assets/gallery/live-music.webp" alt="" loading="lazy"><img src="/assets/gallery/jungle-stage.webp" alt="" loading="lazy"><img src="/assets/gallery/nearby-conversations.webp" alt="" loading="lazy"><img src="/assets/gallery/arena-aerial-night.webp" alt="" loading="lazy"></div></div>
       </div>
     </section>
 
     <section class="cw-section">
       <div class="cw-wrap">
-        <div class="cw-head"><h2><span data-tif-en>Questions</span><span data-tif-es>Preguntas</span></h2></div>
-        <div class="cw-faq">
+        <div class="cw-head cw-reveal"><h2><span data-tif-en>Questions</span><span data-tif-es>Preguntas</span></h2></div>
+        <div class="cw-faq cw-stagger">
           <details><summary><span data-tif-en>Is it the same pass?</span><span data-tif-es>¿Es el mismo pase?</span></summary><p><span data-tif-en>Yes. Cyber Week General Access and Executive Pass include exactly the same as the regular passes; only the price changes.</span><span data-tif-es>Sí. El General Access y el Executive Pass de Cyber Week incluyen exactamente lo mismo que los pases normales; solo cambia el precio.</span></p></details>
           <details><summary><span data-tif-en>Until when?</span><span data-tif-es>¿Hasta cuándo?</span></summary><p><span data-tif-en>Until Sunday, December 6 at 23:59 Tulum time, or while spots last.</span><span data-tif-es>Hasta el domingo 6 de diciembre a las 23:59 hora de Tulum, o hasta agotar cupo.</span></p></details>
           <details><summary><span data-tif-en>How can I pay?</span><span data-tif-es>¿Cómo puedo pagar?</span></summary><p><span data-tif-en>With a Visa or Mastercard issued in Mexico, or by bank transfer (SPEI or international wire). Your ticket with QR arrives by email.</span><span data-tif-es>Con tarjeta Visa o Mastercard emitida en México, o por transferencia (SPEI o internacional). Tu boleto con QR llega a tu correo.</span></p></details>
@@ -258,11 +338,13 @@ body.tif-page .cw-h1 em,body.tif-page.cw-page .cw-h1 em{color:var(--cyan)}
     var END=Date.parse('2026-12-06T23:59:59-05:00'), page=document.body;
     var el=document.querySelector('[data-cw-clock]');
     function pad(n){return n<10?'0'+n:''+n}
+    function set(u,v){var b=el.querySelector('[data-u='+u+']');if(b.textContent!==v){b.textContent=v;b.classList.remove('is-tick');void b.offsetWidth;b.classList.add('is-tick')}}
     function tick(){
       var ms=END-Date.now();
       if(ms<=0){page.classList.add('is-over');return false}
       var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
-      if(el){el.querySelector('[data-u=d]').textContent=d;el.querySelector('[data-u=h]').textContent=pad(h);el.querySelector('[data-u=m]').textContent=pad(m);el.querySelector('[data-u=s]').textContent=pad(s)}
+      if(el){set('d',''+d);set('h',pad(h));set('m',pad(m));set('s',pad(s))}
+      page.classList.toggle('is-last',ms<48*3600*1000);
       return true;
     }
     if(tick()){var t=setInterval(function(){if(!tick())clearInterval(t)},1000)}
@@ -273,6 +355,11 @@ body.tif-page .cw-h1 em,body.tif-page.cw-page .cw-h1 em{color:var(--cyan)}
         if(p&&p.priceMxn&&t){var n=Math.round(p.priceMxn).toLocaleString('es-MX');t.innerHTML='<span data-tif-en>≈ MXN '+n+' today</span><span data-tif-es>≈ MXN '+n+' hoy</span>'}
       }).catch(function(){});
     });
+
+    // reveal on scroll + count-up
+    var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('is-in');io.unobserve(t);
+      t.querySelectorAll&&t.querySelectorAll('[data-count]').forEach(function(c){var n=+c.dataset.count,st=null;function f(ts){st=st||ts;var p=Math.min(1,(ts-st)/1200);c.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p===1?'+':'');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})})},{threshold:.18}):null;
+    document.querySelectorAll('.cw-reveal,.cw-stagger').forEach(function(x){io?io.observe(x):x.classList.add('is-in')});
     var sticky=document.querySelector('.cw-sticky');
     if(sticky){var on=function(){sticky.classList.toggle('is-on',window.scrollY>520)};window.addEventListener('scroll',on,{passive:true});on()}
     document.addEventListener('click',function(e){var a=e.target.closest('[data-cw]');if(a){(window.dataLayer=window.dataLayer||[]).push({event:'cyber_week_click',tif_cta_location:a.dataset.cw})}});
