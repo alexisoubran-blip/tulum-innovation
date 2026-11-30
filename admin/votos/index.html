@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Votación Whale Tank · TIF admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#00080B; --panel:#061215; --panel2:#0A1A1E; --paper:#F2F1EA; --muted:rgba(242,241,234,.62); --faint:rgba(242,241,234,.4); --line:rgba(242,241,234,.1); --line2:rgba(242,241,234,.18); --gold:#E8C36A; --ember:#E97A43; --ok:#4BFFB3; --bad:#FF6B6B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 400 14px/1.5 Sora, system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.wrap { width: min(1280px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 64px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+h1 { margin: 0; font: 400 1.3rem "Bruno Ace", Sora, sans-serif; }
+h1 small { display: block; margin-top: 6px; font: 400 .8rem Sora; color: var(--muted); }
+h2 { margin: 30px 0 10px; font: 700 12px Sora; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.btn { height: 38px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--gold); }
+.btn.mini { height: 30px; padding: 0 10px; font-size: 12px; }
+.btn.gold { background: var(--gold); color: #1a1204; border: 0; font-weight: 700; }
+.field { height: 38px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 9px; background: rgba(0,0,0,.25); color: inherit; font: inherit; font-size: 13px; width: 100%; min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.kpi span { color: var(--faint); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.kpi b { display: block; margin-top: 6px; font: 400 1.5rem/1 "Bruno Ace", Sora, sans-serif; }
+.kpi.hl b { color: var(--ember); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--faint); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; background: var(--panel2); white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.off td { opacity: .45; }
+tr.top td:first-child { color: var(--ember); font-weight: 700; }
+.bar { height: 6px; border-radius: 6px; background: rgba(242,241,234,.08); min-width: 120px; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #FF6A2B, #FFC424); }
+.logo { width: 90px; height: 34px; object-fit: contain; background: #04161a; border-radius: 6px; padding: 3px; }
+.sub { display: block; color: var(--faint); font-size: 12px; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.pill.ok { background: rgba(75,255,179,.12); color: var(--ok); }
+.pill.no { background: rgba(242,241,234,.08); color: var(--faint); }
+.pill.bad { background: rgba(255,107,107,.14); color: var(--bad); }
+.edit td { padding: 6px 8px; }
+.edit .field { height: 34px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 30px 0 10px; }
+.tools h2 { margin: 0; }
+.note { color: var(--faint); font-size: 12px; margin: 6px 0 0; }
+.msg { min-height: 1.2em; font-size: 13px; color: var(--ok); }
+.msg.bad { color: var(--bad); }
+.login { max-width: 420px; margin: 16vh auto 0; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.login .field { height: 44px; margin-bottom: 10px; }
+.err { color: var(--bad); min-height: 1.2em; }
+</style>
+</head>
+<body>
+<section class="login" id="login" hidden>
+  <h1>Votación Whale Tank</h1>
+  <p style="color:var(--muted)">Entra con la clave del admin (la misma de /admin/vendedores).</p>
+  <form id="loginForm"><input class="field" id="key" type="password" autocomplete="off" required><button class="btn gold" type="submit" style="width:100%;justify-content:center">Entrar</button></form>
+  <p class="err" id="loginErr"></p>
+</section>
+<main class="wrap" id="app" hidden>
+  <header>
+    <h1>Votación Whale Tank<small id="upd"></small></h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="/vota" target="_blank" rel="noopener">Ver /vota ↗</a>
+      <a class="btn" href="/vota/pantalla" target="_blank" rel="noopener">Pantalla IKAL ↗</a>
+      <button class="btn" id="refresh" type="button">Actualizar</button>
+      <button class="btn" id="logout" type="button">Salir</button>
+    </div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Ranking del público</h2>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Startup</th><th></th><th class="num">Votos</th><th class="num">% de votantes</th></tr></thead><tbody id="rank"></tbody></table></div>
+  <p class="note">El público pesa 50% de la decisión; la otra mitad es la calificación de mentores e inversionistas, que se suma aparte. Los empates comparten lugar.</p>
+
+  <div class="tools"><h2>Startups en la boleta</h2><span class="msg" id="stMsg"></span></div>
+  <div class="tbl"><table class="edit"><thead><tr><th>Orden</th><th>Logo</th><th>Startup</th><th>Fundador(es)</th><th>Web</th><th>Logo (ruta)</th><th>En boleta</th><th></th></tr></thead><tbody id="startups"></tbody></table></div>
+  <p class="note">Edita y guarda fila por fila. Para agregar una startup, llena la última fila. La web debe empezar con https://. El logo es una ruta del sitio (/assets/…); si no tiene, se muestra su nombre.</p>
+
+  <div class="tools"><h2>Votantes</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="q" placeholder="Buscar nombre, correo o WhatsApp" style="width:280px"><button class="btn" id="csv" type="button">Descargar CSV</button></div></div>
+  <div class="tbl"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>Votó por</th><th>Noticias</th><th>Estado</th><th></th></tr></thead><tbody id="votes"></tbody></table></div>
+  <p class="note">"Noticias" = aceptó recibir comunicación de TIF. Usa solo esos contactos para mailing. Anular un voto lo saca del conteo (se puede restaurar).</p>
+</main>
+<script src="/admin/votos/votos.js?v=1" defer></script>
+</body>
+</html>

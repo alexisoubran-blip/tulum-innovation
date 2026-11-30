@@ -16,6 +16,7 @@
 //   { action: "card-test", scenario }                     → sandbox-only BlissCore charge with a test card
 //   { action: "resolve-card", attemptId, charged, reference? } → settles an 'unconfirmed' card attempt
 //   { action: "partner-briefs" } → answers from the private partner pages (admin only)
+//   { action: "whale" } · "whale-startup-save" · "whale-void" → Whale Tank public vote: ranking, voters, startups (admin only)
 //   { action: "partners" } · "partner-create" · "partner-update" · "partner-rotate" · "seller-owner" → partner access (admin only)
 // Partner keys (/socios) only reach: { action: "partner-me" }, { action: "partner-create-seller", name, phone?, email?, code?, vip?, recruiter? }
 // and { action: "partner-set-vip", code, vip } (only on codes they manage).
@@ -26,6 +27,8 @@ import { getStore } from '../../lib/ticketing/store.mjs';
 import { configFromEnv, createClient, SANDBOX_URL, BlokkoError } from '../../lib/ticketing/blokko.mjs';
 import { getCheckout } from '../../lib/ticketing/runtime.mjs';
 import { CheckoutError } from '../../lib/ticketing/checkout.mjs';
+import { getWhaleVote } from '../../lib/ticketing/whale-runtime.mjs';
+import { WhaleVoteError } from '../../lib/ticketing/whale-vote.mjs';
 import { configFromEnv as cardsConfig, createClient as createCardsClient } from '../../lib/ticketing/blisscore.mjs';
 
 // BlissCore sandbox test cards (guide, page 5). Never used against production.
@@ -125,6 +128,12 @@ async function run(body, auth) {
         return json(200, { ok: true, ...(await (await getCheckout()).setRecruiter({ code: body.code, recruiter: body.recruiter })) });
       case 'promo-toggle':
         return json(200, { ok: true, ...(await (await getCheckout()).setPromoActive({ code: body.code, active: body.active })) });
+      case 'whale':
+        return json(200, { ok: true, ...(await (await getWhaleVote()).adminWhale()) });
+      case 'whale-startup-save':
+        return json(200, { ok: true, ...(await (await getWhaleVote()).adminWhaleStartupSave(body)) });
+      case 'whale-void':
+        return json(200, { ok: true, ...(await (await getWhaleVote()).adminWhaleVoid({ id: body.id, voided: body.voided })) });
       case 'partner-briefs':
         return json(200, { ok: true, ...(await (await getCheckout()).adminPartnerBriefs()) });
       case 'partners':
@@ -182,6 +191,7 @@ async function run(body, auth) {
     }
   } catch (error) {
     if (error instanceof CheckoutError) return json(error.status, { ok: false, error: error.code });
+    if (error instanceof WhaleVoteError) return json(error.status, { ok: false, error: error.code, ...error.extra });
     if (error instanceof BlokkoError) return json(502, { ok: false, error: 'blokko_error', status: error.status, response: error.body });
     return json(500, { ok: false, error: error.message });
   }
