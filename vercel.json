@@ -15,6 +15,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/insiders",
+      "destination": "/s/INSIDERS?utm_source=ldu&utm_medium=video&utm_campaign=insiders",
+      "permanent": false
+    },
+    {
+      "source": "/INSIDERS",
+      "destination": "/s/INSIDERS?utm_source=ldu&utm_medium=video&utm_campaign=insiders",
+      "permanent": false
+    },
+    {
       "source": "/home-v2",
       "destination": "/",
       "permanent": true
