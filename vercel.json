@@ -16,12 +16,12 @@
   "redirects": [
     {
       "source": "/insiders",
-      "destination": "/s/INSIDERS?utm_source=ldu&utm_medium=video&utm_campaign=insiders",
+      "destination": "/checkout?pass=general-access&detail=0&code=INSIDERS&utm_source=ldu&utm_medium=video&utm_campaign=insiders&ref=s-INSIDERS",
       "permanent": false
     },
     {
       "source": "/INSIDERS",
-      "destination": "/s/INSIDERS?utm_source=ldu&utm_medium=video&utm_campaign=insiders",
+      "destination": "/checkout?pass=general-access&detail=0&code=INSIDERS&utm_source=ldu&utm_medium=video&utm_campaign=insiders&ref=s-INSIDERS",
       "permanent": false
     },
     {

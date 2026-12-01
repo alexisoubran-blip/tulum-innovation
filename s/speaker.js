@@ -25,6 +25,14 @@
       if (s.session) { $('scSession').hidden = false; $('scSession').textContent = s.session; }
       $('scCode').textContent = s.code;
       $('scOff').textContent = `−${s.percentOff}%`;
+      // Codes differ in % and in which passes they cover (e.g. a 50% campaign code only for General Access).
+      const covers = (id) => !s.appliesTo?.length || s.appliesTo.includes(id);
+      const pct = s.percentOff;
+      $('scBuy').innerHTML = `<span data-tif-en>Get General Access with ${pct}% off</span><span data-tif-es>Compra General Access con ${pct}%</span>`;
+      if (!covers('executive-pass')) $('scBuyExec').hidden = true;
+      const fine = document.querySelector('.sc-fine');
+      if (fine && !covers('executive-pass')) fine.innerHTML = '<span data-tif-en>The discount is already applied at checkout. Valid on the General Access pass.</span><span data-tif-es>El descuento ya va aplicado en el checkout. Válido en el pase General Access.</span>';
+      if (s.campaign) { $('scKicker').innerHTML = `<span data-tif-en>Special access · ${pct}% off · TIF 2026</span><span data-tif-es>Acceso especial · ${pct}% de descuento · TIF 2026</span>`; $('scName').textContent = 'Tulum Innovation Fest 2026'; $('scOrg').textContent = s.name; const le = document.querySelector('.sc-lede'); if (le) le.innerHTML = '<span data-tif-en>Four days with founders, C-levels, investors and creators. December 9–12, Arena · Tulum.</span><span data-tif-es>Cuatro días con founders, C-levels, inversionistas y creadores. Del 9 al 12 de diciembre, Arena · Tulum.</span>'; }
       $('scInitials').textContent = s.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
       if (s.photo) { const img = new Image(); img.src = s.photo; img.alt = s.name; img.decoding = 'async'; $('scPhoto').appendChild(img); }
       $('scBuy').href = link('general-access');
