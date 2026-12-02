@@ -1,6 +1,29 @@
 {
-  "reviewedOn": "2026-10-03",
+  "reviewedOn": "2026-12-02",
   "records": [
+    {
+      "id": "forbes-tulum-nueva-economia-2026",
+      "outlet": "Forbes México",
+      "url": "https://forbes.com.mx/ad-tulum-ensaya-una-nueva-economia-para-el-turismo/",
+      "year": 2026,
+      "date": "2026-12-02",
+      "language": "ES",
+      "kind": "release",
+      "label": {
+        "en": "Sponsored content",
+        "es": "Contenido patrocinado"
+      },
+      "title": {
+        "en": "Tulum tests a new economy for tourism",
+        "es": "Tulum ensaya una nueva economía para el turismo"
+      },
+      "summary": {
+        "en": "Sponsored content on Tulum Tech Week, Tulum Innovation Fest at IKAL Arena, Innovation City's first pilot node starting with payments, the Ibiza Tech Forum alliance and Whale Tank.",
+        "es": "Contenido patrocinado sobre Tulum Tech Week, Tulum Innovation Fest en IKAL Arena, el primer nodo piloto de Innovation City empezando por los pagos, la alianza con Ibiza Tech Forum y Whale Tank."
+      },
+      "featuredOrder": null,
+      "logo": null
+    },
     {
       "id": "soy-emprendedor",
       "outlet": "Soy Emprendedor",
