@@ -1,0 +1,66 @@
+{
+  "slug": "tulum-nueva-economia-turismo-forbes-mexico",
+  "title": "Tulum ensaya una nueva economía para el turismo: lo que cuenta Forbes México",
+  "description": "Forbes México publicó un contenido sobre Tulum Tech Week, Tulum Innovation Fest, Innovation City y su primer nodo piloto de pagos, la alianza con Ibiza Tech Forum y Whale Tank. Aquí explico qué significa y cómo participar.",
+  "published": "2026-12-02",
+  "publishedLabel": "2 de diciembre de 2026",
+  "category": "Innovation City",
+  "teaser": {
+    "en": "Forbes México published a piece on Tulum Tech Week, TIF 2026, Innovation City's first pilot node starting with payments, Ibiza Tech Forum and Whale Tank. Article in Spanish.",
+    "es": "Forbes México publicó un contenido sobre Tulum Tech Week, TIF 2026, el primer nodo piloto de Innovation City, Ibiza Tech Forum y Whale Tank.",
+    "titleEn": "Tulum tests a new economy for tourism, in Forbes México",
+    "titleEs": "Tulum ensaya una nueva economía para el turismo, en Forbes México"
+  },
+  "hero": {
+    "src": "/assets/editorial/forbes-nueva-economia-hero.webp",
+    "og": "/assets/editorial/forbes-nueva-economia-og.jpg",
+    "alt": "Portal de Tulum Innovation Fest con el título Tulum ensaya una nueva economía para el turismo, en Forbes México",
+    "width": 1600,
+    "height": 1000,
+    "caption": "Key visual de Tulum Innovation Fest 2026 con el título de la publicación en Forbes México."
+  },
+  "intro": [
+    "Forbes México publicó el 2 de diciembre de 2026 [Tulum ensaya una nueva economía para el turismo](https://forbes.com.mx/ad-tulum-ensaya-una-nueva-economia-para-el-turismo/), un contenido patrocinado que pone en contexto lo que estamos construyendo en Tulum este diciembre.",
+    "La idea central es sencilla: más allá de una estancia vacacional, Tulum busca atraer a quienes viajan para trabajar, emprender y aprender. Estas son las piezas que menciona la publicación y lo que significan para quien quiere participar."
+  ],
+  "sections": [
+    {
+      "heading": "Tulum Tech Week y Tulum Innovation Fest",
+      "paragraphs": [
+        "Tulum Tech Week se realiza del 6 al 13 de diciembre de 2026 como el paraguas de la semana. Su encuentro central es [Tulum Innovation Fest](/festival-2026), del 9 al 12 de diciembre en IKAL Arena, con conversaciones sobre inteligencia artificial, pagos, tokenización de activos, regeneración y cultura.",
+        "El festival reúne a founders, inversionistas, empresas de tecnología y negocios locales, y ya opera con un sistema propio de venta de entradas. Los pases están en la [página de boletos](/tickets) y el horario de actividades, incluido el programa de wellness, en el [horario del festival](/schedule)."
+      ]
+    },
+    {
+      "heading": "Innovation City: Tulum como primer nodo piloto",
+      "paragraphs": [
+        "Innovation City es una iniciativa privada de LIKE GROUP! MANAGEMENT, todavía en desarrollo, que propone a Tulum como su primer nodo piloto. Como dice la nota, el punto de partida son los pagos.",
+        "La primera fase suma de forma voluntaria a hoteles, restaurantes, comercios y prestadores de servicios, con capacitación y acompañamiento. La prueba es práctica: qué tan rápido es el cobro, cuánto cuesta, qué pasa cuando algo falla y cómo recibe el dinero el comercio. Según el método de pago y el proveedor, el establecimiento puede recibir los fondos en moneda local.",
+        "Para founders que quieren instalarse en la ciudad, la información de constitución de empresa, cuenta empresarial, apoyo con residencia y escritorio en el HQ está en [city.tuluminnovationfest.com](https://city.tuluminnovationfest.com/)."
+      ]
+    },
+    {
+      "heading": "La alianza con Ibiza Tech Forum",
+      "paragraphs": [
+        "Tras el viaje de una delegación de Tulum a Ibiza, la publicación menciona una alianza con Ibiza Tech Forum: una sesión el viernes 11 de diciembre en IKAL Arena y una agenda para 2027 con misiones de negocio e inversión entre ambos destinos."
+      ]
+    },
+    {
+      "heading": "Whale Tank Founder Experience",
+      "paragraphs": [
+        "[Whale Tank](/whale-tank) reúne a emprendedores, mentores e inversionistas para preparar y presentar proyectos. La Gran Final es el 12 de diciembre en IKAL Arena, y el público puede [votar por sus 5 startups favoritas](/vota) hasta el viernes 11 a las 21:00 (hora de Tulum).",
+        "Participar en Whale Tank no garantiza recibir inversión. Lo que ofrece es preparación y acceso a una sala con personas que conocen el ecosistema desde distintos países."
+      ]
+    },
+    {
+      "heading": "Cómo participar",
+      "paragraphs": [
+        "Si quieres asistir, consigue tu pase en la [página de boletos](/tickets). Si tienes un negocio en Tulum y quieres sumarte como aliado, patrocinar, exponer o probar los pagos de Innovation City, escríbenos a innovation@likegroup.io."
+      ]
+    }
+  ],
+  "source": {
+    "label": "Forbes México, “Tulum ensaya una nueva economía para el turismo” (contenido patrocinado), 2 de diciembre de 2026",
+    "url": "https://forbes.com.mx/ad-tulum-ensaya-una-nueva-economia-para-el-turismo/"
+  }
+}
