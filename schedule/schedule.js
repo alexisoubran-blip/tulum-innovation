@@ -9,7 +9,7 @@
     taller: ['#A07BFF', 'Workshops', 'Talleres'], musica: ['#FF3374', 'Music · DJs', 'Música · DJs'], bienestar: ['#4BFFB3', 'Wellness', 'Bienestar'],
     'el-faro': ['#F6D28B', 'El Faro', 'El Faro'], networking: ['#FF9A3D', 'Networking', 'Networking'], fiesta: ['#D35CFF', 'Parties', 'Fiestas'],
   };
-  const DAYS = { '09': ['Wed', 'Mié'], 10: ['Thu', 'Jue'], 11: ['Fri', 'Vie'], 12: ['Sat', 'Sáb'] };
+  const DAYS = { '07': ['Mon', 'Lun'], '08': ['Tue', 'Mar'], '09': ['Wed', 'Mié'], 10: ['Thu', 'Jue'], 11: ['Fri', 'Vie'], 12: ['Sat', 'Sáb'] };
   const q = new URLSearchParams(location.search);
   const state = { events: [], day: q.get('day') || 'all', types: new Set((q.get('type') || '').split(',').filter((t) => TYPES[t])), venue: '', search: '' };
 
@@ -19,7 +19,7 @@
 
   function renderControls() {
     const t = (en, sp) => (es() ? sp : en);
-    $('shDays').innerHTML = [['all', t('All', 'Todos'), t('4 days', '4 días')], ...['09', '10', '11', '12'].map((d) => [d, DAYS[d]]).map(([d, [en, sp]]) => [d, `${es() ? sp : en} ${Number(d)}`, t('December', 'Diciembre')])]
+    $('shDays').innerHTML = [['all', t('All', 'Todos'), t('Whole week', 'Toda la semana')], ...['07', '08', '09', '10', '11', '12'].map((d) => [d, DAYS[d]]).map(([d, [en, sp]]) => [d, `${es() ? sp : en} ${Number(d)}`, t('December', 'Diciembre')])]
       .map(([d, b, s]) => `<button class="sh-day" role="tab" type="button" data-day="${d}" aria-selected="${state.day === d}"><b>${b}</b><span>${s}</span></button>`).join('');
     const present = new Set(state.events.map((e) => e.type));
     $('shTypes').innerHTML = Object.entries(TYPES).filter(([k]) => present.has(k))

@@ -67,7 +67,7 @@
   if (nl) fetch('/api/schedule', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
     const ev = (d?.events || []).filter((e) => e.type === 'fiesta' || e.type === 'musica');
     if (!ev.length) return;
-    const DAY = { '09': ['Wed 9', 'Mié 9'], '10': ['Thu 10', 'Jue 10'], '11': ['Fri 11', 'Vie 11'], '12': ['Sat 12', 'Sáb 12'] };
+    const DAY = { '07': ['Mon 7', 'Lun 7'], '08': ['Tue 8', 'Mar 8'], '09': ['Wed 9', 'Mié 9'], '10': ['Thu 10', 'Jue 10'], '11': ['Fri 11', 'Vie 11'], '12': ['Sat 12', 'Sáb 12'] };
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const bi = (en, es) => `<span data-tif-en>${esc(en)}</span><span data-tif-es>${esc(es)}</span>`;
     ev.sort((a, b) => (a.day + (a.start || '99')).localeCompare(b.day + (b.start || '99')));

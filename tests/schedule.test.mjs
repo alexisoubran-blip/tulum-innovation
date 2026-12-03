@@ -21,6 +21,9 @@ test('schedule: day, time and sheet URL helpers', () => {
   assert.equal(dayOf('12/11/2026'), '11');
   assert.equal(dayOf('2026-12-12'), '12');
   assert.equal(dayOf('2026-11-30'), null);
+  assert.equal(dayOf('2026-12-07'), '07');
+  assert.equal(dayOf('08/12/2026'), '08');
+  assert.equal(dayOf('2026-12-13'), null);
   assert.equal(timeOf('9 pm'), '21:00');
   assert.equal(csvUrl('https://docs.google.com/spreadsheets/d/AbC_1/edit#gid=5'), 'https://docs.google.com/spreadsheets/d/AbC_1/export?format=csv&gid=5');
 });
