@@ -105,3 +105,18 @@ test('partner brief: only known pages, cleans answers, emails the team, admin re
   assert.deepEqual(sent.map((m) => m.to), ['innovation@likegroup.io', 'alexis@minimalist.mx']);
   assert.ok(!sent[0].text.includes('Una historia'));   // the email only points to the admin
 });
+
+test('terminal VA request: saved as a brief, team email carries the details, honeypot is silent', async () => {
+  const sent = [];
+  const store = createMemoryStore({ passes, promoCodes });
+  const checkout = createCheckout({ store, blokko: { getPaymentMethods: async () => [] }, env, sendEmail: async (m) => { sent.push(m); return { sent: true }; } });
+  assert.deepEqual(await checkout.savePartnerBrief({ slug: 'terminal-va', answers: { business: 'Bot', website_hp: 'x' } }), { saved: true, answers: 0 });
+  assert.equal(sent.length, 0);
+  const r = await checkout.savePartnerBrief({ slug: 'terminal-va', answers: { business: 'Taquería <Luna>', name: 'Ana', email: 'ana@luna.mx', whatsapp: '+52 984 000 0000', terminals: '2' } });
+  assert.equal(r.saved, true);
+  assert.deepEqual(sent.map((m) => m.to), ['innovation@likegroup.io', 'alexis@minimalist.mx']);
+  assert.match(sent[0].subject, /terminal VA · Taquería Luna/);
+  assert.ok(sent[0].text.includes('ana@luna.mx'));
+  const { briefs } = await checkout.adminPartnerBriefs();
+  assert.equal(briefs[0].page, 'Solicitud de terminal VA');
+});
