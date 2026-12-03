@@ -15,6 +15,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/FIESTAS",
+      "destination": "/checkout?cat=parties&utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets",
+      "permanent": false
+    },
+    {
+      "source": "/parties",
+      "destination": "/checkout?cat=parties&utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets",
+      "permanent": false
+    },
+    {
+      "source": "/fiestas",
+      "destination": "/checkout?cat=parties&utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets",
+      "permanent": false
+    },
+    {
       "source": "/insiders",
       "destination": "/checkout?pass=general-access&detail=0&code=INSIDERS&utm_source=ldu&utm_medium=video&utm_campaign=insiders&ref=s-INSIDERS",
       "permanent": false

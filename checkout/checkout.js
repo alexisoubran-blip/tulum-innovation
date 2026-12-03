@@ -191,7 +191,7 @@
   function renderCats() {
     const box = $('cats');
     box.textContent = '';
-    const order = ['festival', 'business', 'hotel', 'whale-tank', 'sponsorship', 'residency', 'merch', 'other', 'test'];
+    const order = ['festival', 'parties', 'business', 'hotel', 'whale-tank', 'sponsorship', 'residency', 'merch', 'other', 'test'];
     const present = order.filter((c) => state.options.passes.some((p) => p.category === c));
     box.hidden = present.length < 2;
     present.forEach((c) => {
@@ -996,7 +996,8 @@
     $('trustVisa').hidden = !cardLive;
     $('trustMc').hidden = !cardLive;
     const preselected = options.passes.find((p) => p.id === wanted);
-    state.category = preselected?.category || options.passes[0]?.category || 'festival';
+    const wantedCat = params.get('cat');
+    state.category = preselected?.category || (wantedCat && options.passes.some((p) => p.category === wantedCat) ? wantedCat : null) || options.passes[0]?.category || 'festival';
     renderCats(); renderPasses();
     if (preselected) selectProduct(preselected.id);
     setQty(Number(params.get('qty')) || 1);
