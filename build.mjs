@@ -21,6 +21,7 @@ await cp("socios", "dist/socios", { recursive: true });
 await cp("vota", "dist/vota", { recursive: true });
 await cp("terminal", "dist/terminal", { recursive: true });
 await cp("tech-week", "dist/tech-week", { recursive: true });
+await cp("gala", "dist/gala", { recursive: true });
 await cp("brand-kit", "dist/brand-kit", { recursive: true });
 await cp("community", "dist/community", { recursive: true });
 await cp("networking", "dist/networking", { recursive: true });

@@ -15,6 +15,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/GALA",
+      "destination": "/gala?utm_source=short&utm_medium=link&utm_campaign=gala",
+      "permanent": false
+    },
+    {
+      "source": "/Gala",
+      "destination": "/gala?utm_source=short&utm_medium=link&utm_campaign=gala",
+      "permanent": false
+    },
+    {
+      "source": "/lujo-descalzo",
+      "destination": "/gala?utm_source=short&utm_medium=link&utm_campaign=gala",
+      "permanent": false
+    },
+    {
+      "source": "/barefoot",
+      "destination": "/gala?utm_source=short&utm_medium=link&utm_campaign=gala",
+      "permanent": false
+    },
+    {
       "source": "/programa-semana",
       "destination": "/tech-week",
       "permanent": false
