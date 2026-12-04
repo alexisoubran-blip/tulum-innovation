@@ -15,18 +15,33 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/programa-semana",
+      "destination": "/tech-week",
+      "permanent": false
+    },
+    {
+      "source": "/week",
+      "destination": "/tech-week",
+      "permanent": false
+    },
+    {
+      "source": "/semana",
+      "destination": "/tech-week",
+      "permanent": false
+    },
+    {
       "source": "/FIESTAS",
-      "destination": "/checkout?cat=parties&utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets",
+      "destination": "/tech-week?utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets#nights",
       "permanent": false
     },
     {
       "source": "/parties",
-      "destination": "/checkout?cat=parties&utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets",
+      "destination": "/tech-week?utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets#nights",
       "permanent": false
     },
     {
       "source": "/fiestas",
-      "destination": "/checkout?cat=parties&utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets",
+      "destination": "/tech-week?utm_source=fiestas&utm_medium=link&utm_campaign=party-tickets#nights",
       "permanent": false
     },
     {
