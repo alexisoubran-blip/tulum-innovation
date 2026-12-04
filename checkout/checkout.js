@@ -556,6 +556,7 @@
     $('sumDiscCode').textContent = promoCode || '';
     $('sumDisc').textContent = disc > 0 ? `−${mxn(disc)}` : '—';
     $('sumMxn').textContent = total != null ? mxn(total) : '—';
+    if ($('mTotal')) { $('mTotal').hidden = total == null; $('mTotal').innerHTML = total != null ? `<span>${state.lang === 'es' ? 'Pagas' : 'You pay'}${state.qty > 1 ? ` · ${state.qty}` : ''}</span><b>${mxn(total)}</b>` : ''; }
     if ($('fastTotal')) $('fastTotal').textContent = total != null ? `${state.lang === 'es' ? 'Total' : 'Total'}: ${mxn(total)}${state.qty > 1 ? ` · ${state.qty} ${state.lang === 'es' ? 'pases' : 'passes'}` : ''}` : '';
     renderPromo();
     $('sumRate').textContent = inMxn ? t().fixedMxn : rate ? t().rate(Number(rate).toFixed(2)) : '';
