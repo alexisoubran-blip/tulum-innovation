@@ -17,6 +17,7 @@ await cp("leaderboard", "dist/leaderboard", { recursive: true });
 await cp("s", "dist/s", { recursive: true });
 await cp("passes", "dist/passes", { recursive: true });
 await cp("vende", "dist/vende", { recursive: true });
+await cp("embajador", "dist/embajador", { recursive: true });
 await cp("socios", "dist/socios", { recursive: true });
 await cp("vota", "dist/vota", { recursive: true });
 await cp("terminal", "dist/terminal", { recursive: true });

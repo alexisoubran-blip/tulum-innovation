@@ -83,7 +83,7 @@ Innovación, tecnología, startups, inversionistas, networking, regeneración y 
     $('rows').innerHTML = list.map((r) => {
       const wa = r.phone ? `<a class="wa" href="https://wa.me/${esc(r.phone.replace(/\D/g, ''))}" target="_blank" rel="noopener">WhatsApp</a>` : '<span class="sub">—</span>';
       const tag = r.vip ? ' <span class="pill vip">VIP</span>' : (r.recruiterName ? `<span class="sub">Equipo de ${esc(r.recruiterName)}</span>` : '');
-      const links = `<div class="links"><button class="copy" data-copy="${esc(r.url)}">/s/${esc(r.code)} ⧉</button>${r.vip ? `<button class="copy" data-copy="${esc(r.teamUrl)}">/vende/${esc(r.code)} ⧉</button><button class="copy" data-msg="${esc(r.code)}">Mensaje comunidad ⧉</button>` : ''}</div>`;
+      const links = `<div class="links"><button class="copy" data-copy="${esc(r.url)}">/vende/${esc(r.code)} ⧉</button>${r.vip ? `<button class="copy" data-copy="${esc(r.teamUrl)}">/vende/${esc(r.code)} ⧉</button><button class="copy" data-msg="${esc(r.code)}">Mensaje comunidad ⧉</button>` : ''}</div>`;
       const team = r.vip ? `<b>${r.teamSize}</b><span class="sub">${r.teamTickets} boletos</span>` : '<span class="sub">—</span>';
       const earn = `${mxn(r.earnedMxn)}<span class="sub">${r.commissionPct ?? '—'}%${r.vip && r.overrideMxn ? ` + ${mxn(r.overrideMxn)} equipo` : ''}</span>`;
       const vipBtn = r.canEdit ? `<button class="btn mini" data-vip="${esc(r.code)}" data-on="${r.vip ? '0' : '1'}">${r.vip ? 'Quitar VIP' : 'Hacer VIP'}</button>` : '';

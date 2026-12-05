@@ -80,7 +80,7 @@
     const list = base.filter((r) => (!q || [r.name, r.code, r.phone, r.email].join(' ').toLowerCase().includes(q)) && (only !== 'sold' || r.tickets > 0) && (only !== 'pending' || r.pendingMxn > 0))
       .sort((a, b) => { const x = a[sortK] ?? -1, y = b[sortK] ?? -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sortDir; });
     const sum = (k) => base.reduce((n, r) => n + (Number(r[k]) || 0), 0);
-    $('kpis').innerHTML = [['Vendedores', base.length], ['Con ventas', base.filter((r) => r.tickets > 0).length], ['Boletos', sum('tickets')], ['Ventas MXN', mxn(sum('revenueMxn'))], ['VIP', base.filter((r) => r.vip).length], ['Override VIP', mxn(sum('overrideMxn'))], ['Comisiones', mxn(sum('earnedMxn'))], ['Por pagar', mxn(sum('pendingMxn'))]]
+    $('kpis').innerHTML = [['Vendedores', base.length], ['Con ventas', base.filter((r) => r.tickets > 0).length], ['Boletos', sum('tickets')], ['Ventas MXN', mxn(sum('revenueMxn'))], ['VIP', base.filter((r) => r.vip).length], ['Red 5%', mxn(sum('overrideMxn'))], ['Comisiones', mxn(sum('earnedMxn'))], ['Por pagar', mxn(sum('pendingMxn'))]]
       .map(([k, v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join('');
     // Where we pay each seller (CLABE comes masked for the read-only role).
     const payInfo = (r) => {
@@ -92,7 +92,7 @@
     // VIP column: VIPs get a switch + team summary + team link; everyone else, the VIP who activated them.
     const vipCell = (r) => {
       const sw = `<button class="sw vipsw" role="switch" title="VIP Ambassador" aria-checked="${Boolean(r.vip)}" data-vip="${esc(r.code)}"></button>`;
-      if (r.vip) return `${sw}<br><small style="color:var(--faint)">${r.teamSize} embajadores · ${r.teamTickets} boletos · ${mxn(r.teamRevenueMxn)}</small><br><button class="copy" data-copy="${location.origin}/vende/${esc(r.code)}">Liga de equipo ⧉</button>`;
+      if (r.vip || r.teamSize) return `${sw}<br><small style="color:var(--faint)">${r.teamSize} embajadores · ${r.teamTickets} boletos · ${mxn(r.teamRevenueMxn)}</small><br><button class="copy" data-copy="${location.origin}/vende/${esc(r.code)}">Liga de equipo ⧉</button>`;
       return `${sw} <input class="field rec" value="${esc(r.recruitedBy || '')}" placeholder="VIP" data-rec="${esc(r.code)}" title="${esc(r.recruiterName || 'Código del VIP que lo activó')}">`;
     };
     $('rows').innerHTML = list.map((r) => {
@@ -103,10 +103,10 @@
       <td class="num"><b>${r.tickets}</b></td><td class="num">${mxn(r.revenueMxn)}</td>
       <td class="num"><input class="field pct" type="number" min="0" max="50" step="0.5" value="${r.commissionPct ?? ''}" placeholder="—" data-pct="${esc(r.code)}"></td>
       <td>${vipCell(r)}</td><td>${ownerCell(r)}</td>
-      <td class="num">${mxn(r.earnedMxn)}${r.overrideMxn > 0 ? `<br><small style="color:var(--faint)">25%: ${mxn(r.ownCommissionMxn)} · VIP 5%: ${mxn(r.overrideMxn)}</small>` : ''}</td><td class="num">${mxn(r.paidMxn)}</td>
+      <td class="num">${mxn(r.earnedMxn)}${r.overrideMxn > 0 ? `<br><small style="color:var(--faint)">25%: ${mxn(r.ownCommissionMxn)} · red 5%: ${mxn(r.overrideMxn)}</small>` : ''}</td><td class="num">${mxn(r.paidMxn)}</td>
       <td class="num ${r.pendingMxn > 0 ? 'pend' : ''}">${mxn(r.pendingMxn)}</td>
       <td>${r.pendingMxn > 0 ? `<button class="btn mini" data-pay="${esc(r.code)}" data-amt="${r.pendingMxn}">Marcar pagado</button>` : ''}</td>
-      <td><button class="copy" data-copy="${location.origin}/s/${esc(r.code)}">/s/${esc(r.code)} ⧉</button></td>
+      <td><button class="copy" data-copy="${location.origin}/vende/${esc(r.code)}">/vende/${esc(r.code)} ⧉</button></td>
       <td><button class="sw" role="switch" aria-checked="${r.active}" data-code="${esc(r.code)}"></button></td></tr>`;
     }).join('') || '<tr><td colspan="14" style="color:var(--faint)">Aún no hay vendedores.</td></tr>';
     const codes = new Set(base.map((r) => r.code)); const nameOf = new Map(data.sellers.map((r) => [r.code, r.name]));
@@ -172,7 +172,7 @@
   $('logout').addEventListener('click', () => logout());
   $('loginForm').addEventListener('submit', (e) => { e.preventDefault(); tok.set($('token').value.trim()); load(); });
   $('csv').addEventListener('click', () => {
-    const cols = [['Vendedor', 'name'], ['Código', 'code'], ['Origen', 'source'], ['Email', 'email'], ['WhatsApp', 'phone'], ['Boletos', 'tickets'], ['Órdenes', 'orders'], ['Ventas MXN', 'revenueMxn'], ['Comisión %', 'commissionPct'], ['VIP', (r) => r.vip ? 'Sí' : ''], ['Activado por (VIP)', 'recruitedBy'], ['Embajadores en su red', (r) => r.vip ? r.teamSize : ''], ['Ventas de su red MXN', (r) => r.vip ? r.teamRevenueMxn : ''], ['Comisión propia MXN', 'ownCommissionMxn'], ['Override VIP 5% MXN', 'overrideMxn'], ['Comisión MXN', 'earnedMxn'], ['Pagado MXN', 'paidMxn'], ['Por pagar MXN', 'pendingMxn'], ['Activo', (r) => r.active ? 'Sí' : 'No'], ['Socio', (r) => r.owner || ''], ['Liga', (r) => `${location.origin}/s/${r.code}`], ['Titular', (r) => r.payout?.holder || ''], ['Banco', (r) => r.payout?.bank || ''], ['CLABE', (r) => (r.payout?.clabe ? `'${r.payout.clabe}` : '')], ['Pago fuera de México', (r) => r.payout?.abroadDetails || '']];
+    const cols = [['Vendedor', 'name'], ['Código', 'code'], ['Origen', 'source'], ['Email', 'email'], ['WhatsApp', 'phone'], ['Boletos', 'tickets'], ['Órdenes', 'orders'], ['Ventas MXN', 'revenueMxn'], ['Comisión %', 'commissionPct'], ['VIP', (r) => r.vip ? 'Sí' : ''], ['Referido por', 'recruitedBy'], ['Compradores distintos', 'buyers'], ['Red 5% desbloqueada', (r) => r.networkUnlocked ? 'Sí' : ''], ['Embajadores en su red', (r) => r.teamSize || ''], ['Ventas de su red MXN', (r) => r.teamRevenueMxn || ''], ['Comisión propia MXN', 'ownCommissionMxn'], ['Red 5% MXN', 'overrideMxn'], ['Comisión MXN', 'earnedMxn'], ['Pagado MXN', 'paidMxn'], ['Por pagar MXN', 'pendingMxn'], ['Activo', (r) => r.active ? 'Sí' : 'No'], ['Socio', (r) => r.owner || ''], ['Liga', (r) => `${location.origin}/vende/${r.code}`], ['Titular', (r) => r.payout?.holder || ''], ['Banco', (r) => r.payout?.bank || ''], ['CLABE', (r) => (r.payout?.clabe ? `'${r.payout.clabe}` : '')], ['Pago fuera de México', (r) => r.payout?.abroadDetails || '']];
     const cell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const lines = [cols.map((c) => c[0]).join(','), ...scope().map((r) => cols.map(([, k]) => cell(typeof k === 'function' ? k(r) : r[k])).join(','))];
     const a = document.createElement('a');

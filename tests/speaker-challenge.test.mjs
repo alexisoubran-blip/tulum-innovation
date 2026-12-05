@@ -58,6 +58,10 @@ function setup() {
   return { store, checkout, intents };
 }
 
+
+// Ambassador sign-up requires a paid order with the same email (buyers become ambassadors).
+const bought = (store, ...emails) => Promise.all(emails.map((e) => store.createOrder({ pass_id: 'general-access', quantity: 1, amount_usd: 200, amount_mxn: 3700, status: 'paid', paid_at: new Date().toISOString(), buyer_name: 'Buyer', buyer_email: e.toLowerCase() })));
+
 test('speaker code: 10% off, stored on the order, same amount to TacPay, Blokko and SPEI', async () => {
   const { checkout, intents } = setup();
   const plain = await checkout.createOrder({ ...buyer, quantity: 2 });
@@ -122,10 +126,12 @@ const PAY = { holder: 'Titular Prueba', clabe: '002010077777777771' };
 test('community self-serve code: create, validate, one per email, applies 10%, kept out of speaker ranking', async () => {
   const store = createMemoryStore({ passes, promoCodes });
   const checkout = createCheckout({ store, blokko: null, env, now: () => NOW });
+  await assert.rejects(checkout.createCommunityCode({ name: 'Lu Pérez', email: 'Lu@Mail.com', phone: '+52 984 123 4567', ...PAY }), (e) => e.code === 'ticket_required');
+  await bought(store, 'lu@mail.com');
   const made = await checkout.createCommunityCode({ name: 'Lu Pérez', email: 'Lu@Mail.com', phone: '+52 984 123 4567', code: 'ignored-by-system', ...PAY });
   assert.match(made.code, /^LU\d{3}$/); // generated: first name + 3 digits, typed code ignored
   assert.equal(made.percentOff, 10);
-  assert.match(made.url, new RegExp(`/s/${made.code}$`));
+  assert.match(made.url, new RegExp(`/vende/${made.code}$`));
   const fails = async (input, err) => assert.rejects(checkout.createCommunityCode({ ...PAY, ...input }), (e) => e.code === err);
   await fails({ name: 'Otro', email: 'lu@mail.com', phone: '9841234567', code: 'OTRO1' }, 'email_has_code');
   await fails({ name: 'Otro', email: 'o@mail.com', phone: '12', code: 'OTRO1' }, 'invalid_phone');
@@ -161,6 +167,7 @@ test('seller control: admin creates seller, sets commission, records payouts aga
 test('sellers: every product is credited (discount only on passes), tickets count festival passes only, lookup by email', async () => {
   const store = createMemoryStore({ passes: [...passes, { id: 'innovation-mezcal', name: 'Mezcal', price_usd: '38.75', price_mxn: '720.00', category: 'merch', issues_tickets: false }], rate: 18.5, promoCodes });
   const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => 777 });
+  await bought(store, 'lau@mail.com');
   const made = await checkout.createCommunityCode({ name: 'Lau Miller', email: 'lau@mail.com', phone: '+52 984 123 4567', ...PAY });
   assert.equal(made.code, 'LAU777');
   const mz = await checkout.createOrder({ ...buyer, passId: 'innovation-mezcal', quantity: 2, promoCode: made.code });
@@ -181,7 +188,7 @@ test('sellers: every product is credited (discount only on passes), tickets coun
   assert.equal(me.earnedMxn, 1260);
   const look = await checkout.myCode({ email: ' LAU@mail.com ' });
   assert.equal(look.code, 'LAU777');
-  assert.match(look.url, /\/s\/LAU777$/);
+  assert.match(look.url, /\/vende\/LAU777$/);
   await assert.rejects(checkout.myCode({ email: 'nobody@mail.com' }), (e) => e.code === 'code_not_found');
 });
 
@@ -196,6 +203,7 @@ test('sellers: bank details are required at sign-up (valid CLABE or abroad), add
   const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => nums.shift() ?? 555 });
   await store.createPromoCode({ code: 'ANA482', speaker_name: 'Otra Ana', email: 'otra@mail.com', tier: 'Comunidad' }); // collision -> system picks another number
   const base = { name: 'Ana López', email: 'ana@mail.com', phone: '+52 984 111 2222', pillar: 'party' };
+  await bought(store, 'ana@mail.com', 'tom@mail.com');
   await assert.rejects(checkout.createCommunityCode({ ...base, holder: 'Ana López' }), /invalid_clabe/);
   await assert.rejects(checkout.createCommunityCode({ ...base, holder: 'Ana López', clabe: '002010077777777772' }), /invalid_clabe/);
   const made = await checkout.createCommunityCode({ ...base, holder: 'Ana López', clabe: '0020 1007 7777 7777 71' });
@@ -228,6 +236,7 @@ test('VIP Ambassador Network: team link credits the VIP, 5% override on direct t
   assert.equal((await checkout.speakerPage({ code: 'VERA' })).vip, true);
   // a normal seller's link does not recruit; a VIP's does; a bad link is ignored
   await checkout.adminCreateSeller({ name: 'Nico Normal', code: 'NICO' });
+  await bought(store, 'a1@mail.com', 'b2@mail.com', 'c3@mail.com');
   const a = await checkout.createCommunityCode({ name: 'Ana Uno', email: 'a1@mail.com', phone: '+52 984 111 0001', team: 'vera', ...PAY });
   const b = await checkout.createCommunityCode({ name: 'Beto Dos', email: 'b2@mail.com', phone: '+52 984 111 0002', team: 'NICO', ...PAY });
   const c = await checkout.createCommunityCode({ name: 'Caro Tres', email: 'c3@mail.com', phone: '+52 984 111 0003', team: 'NOPE!!', ...PAY });
@@ -262,4 +271,48 @@ test('VIP Ambassador Network: team link credits the VIP, 5% override on direct t
   assert.deepEqual({ ...look.team, url: undefined }, { url: undefined, ambassadors: 2, selling: 2, tickets: 2, orders: 2 });
   await checkout.setVip({ code: 'VERA', vip: false });
   assert.equal((await checkout.adminSellers()).sellers.find((s) => s.code === 'VERA').overrideMxn, 0);
+});
+
+test('ambassador flow: referral link → purchase → buyer becomes ambassador credited to the referrer; 5% network after 2 buyers', async () => {
+  const store = createMemoryStore({ passes, rate: 18.5, promoCodes: [] });
+  const mails = [];
+  let n = 100;
+  const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => n++, sendEmail: async (m) => { mails.push(m); return { sent: true }; } });
+  const buy = async (email, name, code, passId = 'business-pass') => {
+    const o = await checkout.createOrder({ ...buyer, passId, email, name, promoCode: code, businessName: 'Mi Negocio', businessAddress: 'Av. Tulum 100, Tulum' });
+    const { order } = await store.markOrderPaid(o.order.orderId, { provider: 'manual', providerReference: email, paidAt: new Date(NOW).toISOString() });
+    assert.ok(order);
+    return checkout.status({ token: o.token });
+  };
+  // the referrer bought first: their code exists automatically, no sign-up form
+  const s0 = await buy('iv@x.com', 'Iván Baray');
+  assert.ok(s0.ambassador);
+  const IV = s0.ambassador.code;
+  assert.match(s0.ambassador.url, new RegExp(`/vende/${IV}$`));
+  assert.match(mails[0].html, new RegExp(`/vende/${IV}`)); // the ticket email carries the personal link
+  // two different people buy with Iván's link: each becomes an ambassador under Iván
+  const s1 = await buy('ana2@x.com', 'Ana Dos', IV);
+  const s2 = await buy('beto@x.com', 'Beto Tres', IV, 'general-access');
+  for (const s of [s1, s2]) assert.equal((await store.getPromoCode(s.ambassador.code)).recruited_by, IV);
+  // a second purchase by the same buyer reuses their code (one per email)
+  const again = await buy('ana2@x.com', 'Ana Dos', IV);
+  assert.equal(again.ambassador.code, s1.ambassador.code);
+  // Ana sells one ticket through her own link: Iván gets 5% of it (he already has 2 different buyers)
+  await buy('caro@x.com', 'Caro', s1.ambassador.code);
+  const sellers = (await checkout.adminSellers()).sellers;
+  const iv = sellers.find((x) => x.code === IV);
+  const ana = sellers.find((x) => x.code === s1.ambassador.code);
+  assert.equal(iv.buyers, 2);
+  assert.equal(iv.networkUnlocked, true);
+  assert.equal(iv.ownCommissionMxn, Math.round(iv.revenueMxn * 25) / 100);
+  assert.equal(iv.overrideMxn, Math.round(iv.teamRevenueMxn * 5) / 100);
+  assert.ok(iv.teamRevenueMxn > 0);
+  // Ana has one buyer: 25% on her sale, network not unlocked yet
+  assert.equal(ana.buyers, 1);
+  assert.equal(ana.networkUnlocked, false);
+  assert.equal(ana.overrideMxn, 0);
+  const look = await checkout.myCode({ email: 'ana2@x.com' });
+  assert.deepEqual(look.network, { unlocked: false, needBuyers: 1, pct: 5 });
+  // the /vende form is only for people who already bought
+  await assert.rejects(checkout.createCommunityCode({ name: 'Nadie', email: 'nadie@x.com', phone: '+52 984 000 1111', holder: 'Nadie Nadie', abroad: 'Wise · nadie@x.com' }), (e) => e.code === 'ticket_required');
 });

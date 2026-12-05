@@ -18,6 +18,8 @@
     .then((r) => r.json())
     .then((s) => {
       if (!s.ok) return fail();
+      // Ambassador codes go straight to the purchase page (buy → become an ambassador under this code).
+      if (s.community) { location.replace(`/vende/${code}${location.search}`); return; }
       document.title = `${s.name} · Tulum Innovation Fest 2026`;
       $('scName').textContent = s.name;
       if (s.community) $('scKicker').innerHTML = '<span data-tif-en>Personal invitation · TIF 2026</span><span data-tif-es>Invitación personal · TIF 2026</span>';

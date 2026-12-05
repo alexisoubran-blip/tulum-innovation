@@ -13,6 +13,7 @@
     code_length: ['Your code needs 4 to 16 letters or numbers.', 'Tu código necesita de 4 a 16 letras o números.'],
     code_reserved: ['That code is reserved. Try another one.', 'Ese código está reservado. Prueba otro.'],
     code_taken: ['That code is taken. Try another one (add your name or a number).', 'Ese código ya existe. Prueba otro (agrega tu nombre o un número).'],
+    ticket_required: ['Ambassadors start with their ticket: buy your pass and your link arrives automatically with it.', 'Para ser embajador primero compra tu boleto: tu link llega en automático con tu compra.'],
     email_has_code: ['This email already has a code. Use “Already have a code?” below to see it.', 'Este correo ya tiene un código. Búscalo abajo en “¿Ya tienes código?”.'],
     terms: ['Please accept the conditions.', 'Acepta las condiciones para continuar.'],
     invalid_holder: ['Write the account holder’s name.', 'Escribe el nombre del titular de la cuenta.'],

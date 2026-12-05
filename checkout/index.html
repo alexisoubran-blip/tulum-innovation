@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/checkout/checkout.css?v=20261203b" />
+  <link rel="stylesheet" href="/checkout/checkout.css?v=20261205a" />
 </head>
 <body class="co-page">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XJG96K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -279,6 +279,16 @@
         <h2 id="doneTitle"></h2>
         <p class="co-sub" id="doneText"></p>
         <a class="co-cta" id="ticketsLink" href="/boleto"><span id="ticketsLinkText"></span><i aria-hidden="true">→</i></a>
+        <div class="co-amb" id="ambBox" hidden>
+          <p class="co-amb-k"><span data-en>You are now a TIF ambassador</span><span data-es>Ya eres embajador de TIF</span></p>
+          <p class="co-amb-t"><span data-en>Earn <b>25%</b> on every ticket bought through your link. When 2 different people buy with it, you unlock <b>+5%</b> on every ticket sold by the people you referred.</span><span data-es>Ganas <b>25%</b> por cada boleto que se compre con tu link. Cuando 2 personas distintas compren con él, desbloqueas <b>+5%</b> de cada boleto que vendan las personas que tú referiste.</span></p>
+          <div class="co-amb-link"><code id="ambUrl"></code><button type="button" id="ambCopy"><span data-en>Copy</span><span data-es>Copiar</span></button></div>
+          <div class="co-amb-btns">
+            <a class="co-amb-wa" id="ambSelf" href="#" target="_blank" rel="noopener"><span data-en>Send it to my WhatsApp</span><span data-es>Mándamelo a mi WhatsApp</span></a>
+            <a class="co-amb-share" id="ambShare" href="#" target="_blank" rel="noopener"><span data-en>Share it now</span><span data-es>Compártelo ya</span></a>
+          </div>
+          <p class="co-fine"><span data-en>It also comes in your ticket email. Add your bank details at /vende to get paid.</span><span data-es>También llega en el correo de tus boletos. Registra tus datos bancarios en /vende para cobrar.</span></p>
+        </div>
         <p class="co-fine"><span data-en>Keep the email link: it is personal and opens your tickets anytime.</span><span data-es>Guarda el enlace del correo: es personal y abre tus boletos cuando quieras.</span></p>
       </section>
 
@@ -344,6 +354,6 @@
     </div>
   </dialog>
 
-  <script src="/checkout/checkout.js?v=20261203b" defer></script>
+  <script src="/checkout/checkout.js?v=20261205a" defer></script>
 </body>
 </html>

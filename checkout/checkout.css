@@ -345,3 +345,16 @@ button, input { font: inherit; color: inherit; }
 .co-mtotal { display: none; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1.2rem 0 .8rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(7,19,21,.85); font-size: .9rem; color: var(--muted); }
 .co-mtotal b { color: var(--paper); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 901px) { .co-mtotal:not([hidden]) { display: none; } }
+
+/* Ambassador link on the confirmation (every ticket buyer is an ambassador) */
+.co-amb { width: 100%; padding: 1.2rem 1.3rem; border: 1px solid rgba(95,211,154,.45); border-radius: 18px; background: linear-gradient(160deg, rgba(95,211,154,.12), rgba(95,211,154,.02)); display: grid; gap: .8rem; }
+.co-amb-k { margin: 0; font: 400 1.05rem/1.2 var(--display); text-transform: uppercase; color: var(--ok); }
+.co-amb-t { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--paper); }
+.co-amb-t b { color: #FFD65C; }
+.co-amb-link { display: flex; align-items: center; gap: .5rem; padding: .35rem .35rem .35rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(0,0,0,.35); }
+.co-amb-link code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 .95rem/1 var(--body); color: #FFD65C; }
+.co-amb-link button { flex: none; padding: .55rem 1rem; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 .8rem var(--body); cursor: pointer; }
+.co-amb-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+.co-amb-btns a { flex: 1 1 200px; display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: .6rem 1rem; border-radius: 999px; text-decoration: none; font: 700 .9rem var(--body); }
+.co-amb-wa { background: #25D366; color: #04210f; }
+.co-amb-share { border: 1px solid rgba(255,214,92,.7); color: #FFD65C; }

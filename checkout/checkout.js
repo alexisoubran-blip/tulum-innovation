@@ -943,6 +943,31 @@
     $('doneText').textContent = tickets ? t().doneTicketsText(order.buyerEmail || '') : order.category === 'merch' ? t().donePickupText(order.buyerEmail || '') : t().doneConfirmText(order.buyerEmail || '');
     $('ticketsLinkText').textContent = tickets ? t().viewTickets : t().viewPurchase;
     $('ticketsLink').href = `/boleto?t=${encodeURIComponent(state.token)}`;
+    renderAmbassador(order.ambassador);
+  }
+
+  // Every ticket buyer is an ambassador: their personal link, ready to save and share.
+  function renderAmbassador(am) {
+    const box = $('ambBox');
+    if (!box) return;
+    box.hidden = !am?.url;
+    if (!am?.url) return;
+    const es = state.lang === 'es';
+    const short = am.url.replace(/^https?:\/\/(www\.)?/, '');
+    $('ambUrl').textContent = short;
+    const self = es
+      ? `Mi link de embajador de Tulum Innovation Fest (gano 25% por cada boleto): ${am.url}`
+      : `My Tulum Innovation Fest ambassador link (I earn 25% per ticket): ${am.url}`;
+    const pitch = es
+      ? `Ya tengo mi pase para Tulum Innovation Fest 2026 (9–12 dic, IKAL Arena, Tulum). Compra el tuyo aquí y también te vuelves embajador: ${am.url}`
+      : `I got my pass for Tulum Innovation Fest 2026 (Dec 9–12, IKAL Arena, Tulum). Get yours here and become an ambassador too: ${am.url}`;
+    $('ambSelf').href = `https://wa.me/${am.phone || ''}?text=${encodeURIComponent(self)}`;
+    $('ambShare').href = `https://wa.me/?text=${encodeURIComponent(pitch)}`;
+    $('ambCopy').onclick = async () => {
+      try { await navigator.clipboard.writeText(am.url); $('ambCopy').textContent = es ? '¡Copiado!' : 'Copied!'; } catch {}
+      push('ambassador_link_copy', { tif_promo_code: am.code });
+    };
+    ['ambSelf', 'ambShare'].forEach((id) => { $(id).onclick = () => push('ambassador_link_share', { tif_promo_code: am.code, tif_channel: id }); });
   }
 
   function showDone(order) {
