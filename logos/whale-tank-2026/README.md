@@ -4,6 +4,7 @@ Logos originales que mandaron las 23 startups del Whale Tank (Tulum Innovation F
 
 - **Aquí van los originales** (SVG, PNG, PDF, JPG) tal como los mandaron. Esta carpeta no se publica en el sitio.
 - **Lo que usa el sitio** son las versiones en blanco para fondo oscuro en `assets/whale-tank-logos/startups/` (webp de 1200 px). Si una startup manda un logo nuevo, se guarda aquí el original y se regenera su `-blanco.webp`.
+- **`_blanco/`**: el paquete de logos en blanco con transparencia (23 marcas, 30 variantes): `01_PNG_Impresion` (hasta 6144 px, 300 ppp), `02_PNG_Web` (1600 px) y `03_SVG_Vectoriales` (6 marcas con vector). `Vista_previa_fondo_oscuro.jpg` es solo referencia.
 - Los `TIF26_WT_*` (horizontal, square, vertical) son las tarjetas de TIF hechas para cada startup.
 - Se quitaron archivos que no sirven en web: .ai, .eps, .rar, .gif y archivos del sistema.
 
