@@ -486,3 +486,14 @@ body.tif-page .wt-included h3 { margin: 0 0 1.2rem; font-family: var(--sans) !im
 .wt-mentors-grid { grid-template-columns: repeat(12,minmax(0,1fr)); }
 @media (max-width: 1180px) { .wt-mentors-grid { grid-template-columns: repeat(6,minmax(0,1fr)); } .wt-mentors-grid .wt-mentor-card:nth-child(4) { grid-column: span 2; } }
 @media (max-width: 900px) { .wt-mentors-grid .wt-mentor-card, .wt-mentors-grid .wt-mentor-card:nth-child(4), .wt-mentors-grid .wt-mentor-card:last-child { grid-column: span 1; width: auto; justify-self: stretch; } }
+
+/* Cohort 2026: startup logos (same white files as the public vote) */
+.wt-cohort { background: #00080b; border-top: 1px solid var(--line); }
+.wt-cohort-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2rem; }
+.wt-cohort-head .eyebrow { flex-basis: 100%; margin: 0; }
+.wt-cohort-head h2 { margin: 0; font-size: clamp(2.1rem, 4.4vw, 4.4rem); line-height: .95; }
+.wt-cohort-head h2 em { display: block; font-style: normal; color: var(--ember); }
+.wt-cohort-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.wt-cohort-grid li { display: grid; place-items: center; height: 120px; padding: 1rem 1.3rem; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(circle at 50% 0%, rgba(0,236,253,.07), transparent 70%), #04161a; }
+.wt-cohort-grid img { display: block; width: auto; height: auto; max-width: 100%; max-height: 84px; object-fit: contain; }
+@media (max-width: 560px) { .wt-cohort-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .wt-cohort-grid li { height: 92px; padding: .7rem .9rem; } .wt-cohort-grid img { max-height: 62px; } }

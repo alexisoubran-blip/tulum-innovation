@@ -12,12 +12,12 @@
 
 .vt-pick { padding-bottom: 8rem; }
 .vt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
-.vt-st { position: relative; display: grid; grid-template-rows: 120px auto; border: 1px solid var(--ln-line); border-radius: 20px; background: rgba(6,18,21,.86); overflow: hidden; cursor: pointer; transition: border-color .2s, transform .2s, box-shadow .2s; text-align: left; color: inherit; font: inherit; padding: 0; }
+.vt-st { position: relative; display: grid; grid-template-rows: 128px auto; border: 1px solid var(--ln-line); border-radius: 20px; background: rgba(6,18,21,.86); overflow: hidden; cursor: pointer; transition: border-color .2s, transform .2s, box-shadow .2s; text-align: left; color: inherit; font: inherit; padding: 0; }
 .vt-st:hover { transform: translateY(-2px); border-color: rgba(242,241,234,.3); }
 .vt-st:focus-visible { outline: 2px solid var(--ln-ember-2); outline-offset: 2px; }
 .vt-st[aria-pressed="true"] { border-color: var(--ln-ember); box-shadow: 0 0 0 2px var(--ln-ember), 0 20px 50px -20px rgba(255,106,43,.6); }
-.vt-logo { display: grid; place-items: center; padding: 1.2rem 1.4rem; background: radial-gradient(circle at 50% 0%, rgba(0,236,253,.08), transparent 70%), #04161a; }
-.vt-logo img { max-height: 76px; max-width: 100%; width: auto; object-fit: contain; }
+.vt-logo { display: grid; place-items: center; padding: 1rem 1.3rem; background: radial-gradient(circle at 50% 0%, rgba(0,236,253,.08), transparent 70%), #04161a; }
+.vt-logo img { max-height: 92px; max-width: 100%; width: auto; object-fit: contain; }
 .vt-logo .vt-mono { font: 400 1.4rem "Bruno Ace", Sora, sans-serif; color: var(--ln-paper); text-align: center; }
 .vt-body { padding: 1rem 1.1rem 1.1rem; display: grid; gap: .25rem; align-content: start; }
 .vt-body b { font-size: 1.02rem; font-weight: 600; }
@@ -58,5 +58,5 @@
 .vt-ranking .v b { display: block; color: var(--ln-paper); font-size: 1rem; }
 .vt-empty { color: var(--ln-faint); padding: 1rem 0; }
 @media (max-width: 900px) { .vt-hero { min-height: 0; } }
-@media (max-width: 560px) { .vt-live { grid-template-columns: 1fr 1fr; } .vt-grid { grid-template-columns: 1fr 1fr; gap: .6rem; } .vt-st { grid-template-rows: 90px auto; } .vt-logo img { max-height: 56px; } .vt-body { padding: .8rem; } .vt-body b { font-size: .9rem; } #vtVote { min-width: 0; padding: 0 1.2rem; } .vt-bar-in { gap: .6rem; } .vt-dots i { width: 10px; height: 10px; } #vtCount { font-size: .82rem; } }
+@media (max-width: 560px) { .vt-live { grid-template-columns: 1fr 1fr; } .vt-grid { grid-template-columns: 1fr 1fr; gap: .6rem; } .vt-st { grid-template-rows: 96px auto; } .vt-logo { padding: .7rem .9rem; } .vt-logo img { max-height: 70px; } .vt-body { padding: .8rem; } .vt-body b { font-size: .9rem; } #vtVote { min-width: 0; padding: 0 1.2rem; } .vt-bar-in { gap: .6rem; } .vt-dots i { width: 10px; height: 10px; } #vtCount { font-size: .82rem; } }
 .vd-steps strong { color: var(--ln-paper); font-weight: 600; }
