@@ -486,7 +486,8 @@
 
   // ---------------------------------------------------------------- speaker code (Speaker Challenge)
   // The server decides the price; the page only previews it. Codes are not personal data.
-  const promoFits = () => Boolean(state.promo && state.passId && (!state.promo.appliesTo?.length || state.promo.appliesTo.includes(state.passId)));
+  const promoPct = () => !state.promo || !state.passId ? 0 : state.promo.passPct?.[state.passId] != null ? state.promo.passPct[state.passId] : (!state.promo.appliesTo?.length || state.promo.appliesTo.includes(state.passId)) ? state.promo.percentOff : 0;
+  const promoFits = () => promoPct() > 0;
   function renderPromo() {
     const msg = $('promoMsg');
     const form = $('promoForm');
@@ -497,14 +498,14 @@
     if (state.order?.promo) { msg.className = 'is-ok'; msg.textContent = state.order.promo.percentOff > 0 ? t().promoOk(state.order.promo.speaker, state.order.promo.percentOff) : t().promoNa(state.promo?.percentOff || 10, state.order.promo.speaker); return; }
     if (!state.promo) { msg.textContent = ''; return; }
     msg.className = 'is-ok';
-    msg.textContent = promoFits() || !state.passId ? t().promoOk(state.promo.speaker, state.promo.percentOff) : t().promoNa(state.promo.percentOff, state.promo.speaker);
+    msg.textContent = promoFits() ? t().promoOk(state.promo.speaker, promoPct()) : !state.passId ? t().promoOk(state.promo.speaker, state.promo.percentOff) : t().promoNa(state.promo.percentOff, state.promo.speaker);
   }
   async function applyPromo(raw, { quiet = false } = {}) {
     const code = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!code) { state.promo = null; try { sessionStorage.removeItem('tif-promo'); } catch {} renderSummary(); return; }
     const res = await api(`/api/checkout/promo?code=${encodeURIComponent(code)}`);
     if (res.ok) {
-      state.promo = { code: res.code, speaker: res.speaker, percentOff: res.percentOff, appliesTo: res.appliesTo };
+      state.promo = { code: res.code, speaker: res.speaker, percentOff: res.percentOff, appliesTo: res.appliesTo, passPct: res.passPct || {} };
       $('promoInput').value = res.code;
       try { sessionStorage.setItem('tif-promo', res.code); } catch {}
       push('promo_applied', { tif_promo_code: res.code, tif_speaker: res.speaker });
@@ -548,7 +549,7 @@
     let disc = order?.promo ? order.promo.discountMxn : null;
     const promoCode = order?.promo?.code || (!order && promoFits() && priced && !custom ? state.promo.code : null);
     if (!order && promoCode && total != null) {
-      const f = 1 - state.promo.percentOff / 100;
+      const f = 1 - promoPct() / 100;
       const after = inMxn ? Math.ceil(Math.round(p.priceMxn * f * 100) / 100 * qty) : Math.ceil(Math.round(Math.round(unitUsd * f * 100) / 100 * qty * (1 + taxRate) * 100) * rate / 100);
       disc = total - after; total = after;
     }

@@ -32,3 +32,9 @@
   .am-calc { grid-template-columns:minmax(0, 1fr); }
   .am-faces { grid-template-columns:repeat(3, minmax(0, 1fr)); }
 }
+.am-was { opacity:.6; font-weight:400; text-decoration-thickness:2px; text-decoration-color:#FF7A45; }
+.am-guest { margin:1.1rem 0 0; padding:.85rem 1rem; border:1px solid rgba(255,214,92,.45); border-radius:14px; background:rgba(255,214,92,.08); font-size:clamp(1rem, 1.6vw, 1.12rem); line-height:1.45; color:var(--ln-paper, #F2F1EA); }
+.am-guest b { color:#FFD65C; font-weight:600; }
+.am-guest s { opacity:.65; }
+.am-guest [data-guest-of] { font-weight:600; color:#8DFFD2; }
+.ln-btn .am-was, .ln-sticky .am-was { text-decoration-color:currentColor; }

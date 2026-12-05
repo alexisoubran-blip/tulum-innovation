@@ -323,3 +323,15 @@ test('Day Pass: the buyer must pick a festival day; it is stored and shown in th
   const o = await checkout.options();
   assert.deepEqual(o.passes.find((p) => p.id === 'day-pass').content.days.map((d) => d.id), ['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']);
 });
+
+test('Day Pass: any guest / ambassador code takes 50% off the regular price; other passes keep the code rule', async () => {
+  const { checkout, store } = setup();
+  await store.createPromoCode({ code: 'GUESTDP', speaker_name: 'Ana', tier: 'Comunidad', percent_off: 10, applies_to: ['general-access', 'executive-pass'], active: true, sort_order: 1000 });
+  const { order } = await checkout.createOrder({ ...buyer, passId: 'day-pass', festivalDay: '2026-12-10', promoCode: 'GUESTDP' });
+  assert.equal(order.amountMxn, 750);
+  assert.equal(order.promo.percentOff, 50);
+  const plain = await checkout.createOrder({ ...buyer, passId: 'day-pass', festivalDay: '2026-12-10' });
+  assert.equal(plain.order.amountMxn, 1500);
+  const p = await checkout.promo({ code: 'GUESTDP', passId: 'day-pass' });
+  assert.equal(p.passPct['day-pass'], 50);
+});

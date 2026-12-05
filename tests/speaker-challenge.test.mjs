@@ -91,7 +91,7 @@ test('speaker code: invalid, inactive and non-applicable codes are rejected', as
   assert.equal(biz.order.promo.code, 'RON10');
   assert.equal(biz.order.promo.percentOff, 0);
   assert.equal(biz.order.promo.discountMxn, 0);
-  assert.deepEqual(await checkout.promo({ code: 'ron10', passId: 'general-access' }), { code: 'RON10', speaker: 'Ron Oliver', percentOff: 10, appliesTo: ['general-access', 'executive-pass'] });
+  assert.deepEqual(await checkout.promo({ code: 'ron10', passId: 'general-access' }), { code: 'RON10', speaker: 'Ron Oliver', percentOff: 10, appliesTo: ['general-access', 'executive-pass'], passPct: { 'day-pass': 50 } });
   await checkout.setPromoActive({ code: 'RON10', active: false });
   assert.equal((await checkout.promo({ code: 'RON10' }).catch((e) => e)).code, 'promo_invalid');
   const page = await checkout.speakerPage({ code: 'ANA10' });
