@@ -126,7 +126,6 @@ const PAY = { holder: 'Titular Prueba', clabe: '002010077777777771' };
 test('community self-serve code: create, validate, one per email, applies 10%, kept out of speaker ranking', async () => {
   const store = createMemoryStore({ passes, promoCodes });
   const checkout = createCheckout({ store, blokko: null, env, now: () => NOW });
-  await assert.rejects(checkout.createCommunityCode({ name: 'Lu Pérez', email: 'Lu@Mail.com', phone: '+52 984 123 4567', ...PAY }), (e) => e.code === 'ticket_required');
   await bought(store, 'lu@mail.com');
   const made = await checkout.createCommunityCode({ name: 'Lu Pérez', email: 'Lu@Mail.com', phone: '+52 984 123 4567', code: 'ignored-by-system', ...PAY });
   assert.match(made.code, /^LU\d{3}$/); // generated: first name + 3 digits, typed code ignored
@@ -313,6 +312,7 @@ test('ambassador flow: referral link → purchase → buyer becomes ambassador c
   assert.equal(ana.overrideMxn, 0);
   const look = await checkout.myCode({ email: 'ana2@x.com' });
   assert.deepEqual(look.network, { unlocked: false, needBuyers: 1, pct: 5 });
-  // the /vende form is only for people who already bought
-  await assert.rejects(checkout.createCommunityCode({ name: 'Nadie', email: 'nadie@x.com', phone: '+52 984 000 1111', holder: 'Nadie Nadie', abroad: 'Wise · nadie@x.com' }), (e) => e.code === 'ticket_required');
+  // the /vende form stays open: no ticket needed to create a code there
+  const open = await checkout.createCommunityCode({ name: 'Nadie', email: 'nadie@x.com', phone: '+52 984 000 1111', holder: 'Nadie Nadie', abroad: 'Wise · nadie@x.com' });
+  assert.ok(open.code);
 });
