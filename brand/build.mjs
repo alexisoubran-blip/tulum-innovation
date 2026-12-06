@@ -28,7 +28,7 @@ export async function buildBrand(){
     const localLinks=route==='/'?[]:[...oldHeader.matchAll(/<a\b[^>]*href="#([^"]+)"[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);
     const sections=localLinks.length?`<nav class="tif-section-nav" aria-label="Page sections">${localLinks.join('')}</nav>`:'';
     const whale=route==='/whale-tank';
-    const whalePartner=whale?'<img class="tif-arkangeles" src="/assets/whale-tank-logos/arkangeles-blanco.webp" alt="Arkangeles" width="94" height="14" decoding="async">':'';
+    const whalePartner=''; // Arkangeles removed from the Whale Tank header (Tere, Dec 6)
     const header=`<header class="tif-site-header${whale?' wt-brand-header':''}" data-header>
       <div class="wt-brand-lockup"><a class="tif-brand" href="/" aria-label="Tulum Innovation Fest home"><img src="/assets/tulum-innovation-fest-logo.png" alt="Tulum Innovation Fest" width="220" height="46"></a>${STARLINK}${whalePartner}</div>
       <button class="tif-menu-toggle" type="button" aria-controls="tif-navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
