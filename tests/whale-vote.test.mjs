@@ -21,7 +21,7 @@ test('ballot lists only active startups, with founder and https website', async 
   assert.equal(b.open, true);
   assert.equal(b.picks, 5);
   assert.equal(b.startups.length, 7);
-  assert.deepEqual(b.startups[0], { slug: 'aeon', name: 'Aeon', founder: 'Ana', website: 'https://aeon.io', logo: null });
+  assert.deepEqual(b.startups[0], { slug: 'aeon', name: 'Aeon', founder: 'Ana', website: 'https://aeon.io', logo: null, onepager: null });
   assert.ok(!b.startups.some((s) => s.slug === 'retired'));
 });
 
@@ -72,4 +72,15 @@ test('closed after Friday Dec 11, 21:00 Tulum; honeypot and IP flood protection'
   assert.equal((await store.listWhaleVotes()).length, 0);
   for (let i = 0; i < 40; i++) await w.castWhaleVote({ name: 'P' + i, email: `p${i}@x.com`, phone: `55100000${String(i).padStart(2, '0')}`, picks: five }, { ip: '9.9.9.9' });
   await assert.rejects(w.castWhaleVote({ name: 'Quique', email: 'q@x.com', phone: '5519999999', picks: five }, { ip: '9.9.9.9' }), (e) => e.code === 'too_many');
+});
+
+test('admin can set a one page link per startup (https or /assets pdf)', async () => {
+  const { w } = await setup();
+  const a = await w.adminWhaleStartupSave({ slug: 'aeon', name: 'Aeon', onepager: 'drive.google.com/file/d/abc/view' });
+  assert.equal(a.startup.onepager, 'https://drive.google.com/file/d/abc/view');
+  const b = await w.adminWhaleStartupSave({ slug: 'aeon', name: 'Aeon', onepager: '/assets/whale-tank-onepagers/aeon.pdf' });
+  assert.equal(b.startup.onepager, '/assets/whale-tank-onepagers/aeon.pdf');
+  await assert.rejects(() => w.adminWhaleStartupSave({ slug: 'aeon', name: 'Aeon', onepager: 'javascript:alert(1)' }), /invalid_onepager/);
+  const ballot = await w.whaleBallot();
+  assert.equal(ballot.startups.find((s) => s.slug === 'aeon').onepager, '/assets/whale-tank-onepagers/aeon.pdf');
 });

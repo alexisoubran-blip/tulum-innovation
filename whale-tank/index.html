@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=20260812" />
-  <link rel="stylesheet" href="/whale-tank/styles.css?v=20261205" />
+  <link rel="stylesheet" href="/whale-tank/styles.css?v=20261206" />
   <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}</style>
   <script>
     (() => {
@@ -85,7 +85,7 @@
           </h1>
           <p class="wt-hero-intro" data-en="Whale Tank prepares founders to sharpen the company, the story and the fundraising strategy — then puts them in the room with investors and ecosystem leaders." data-es="Whale Tank prepara a founders para afinar la compañía, la historia y la estrategia de fundraising — y después los pone en la sala con inversionistas y líderes del ecosistema.">Whale Tank prepares founders to sharpen the company, the story and the fundraising strategy — then puts them in the room with investors and ecosystem leaders.</p>
           <div class="wt-hero-actions">
-            <a class="btn btn-primary" href="/vota" data-en="🐋 Vote for the 5 finalists" data-es="🐋 Vota por los 5 finalistas">🐋 Vote for the 5 finalists</a>
+            <a class="btn btn-primary" href="/vota" data-en="🐋 Vote for your favorite startup" data-es="🐋 Vota por tu startup favorita">🐋 Vote for your favorite startup</a>
             <a class="btn btn-ghost" href="/tickets" data-en="Be at the Grand Final" data-es="Vive la Gran Final">Be at the Grand Final</a>
             <a class="btn btn-ghost" href="#final" data-en="Investors &amp; partners" data-es="Inversionistas y partners">Investors &amp; partners</a>
           </div>
@@ -611,5 +611,11 @@
   </footer>
   <a class="wt-mobile-cta" href="/tickets"><span data-en="Grand Final · Dec 12" data-es="Gran Final · 12 dic">Grand Final · Dec 12</span><b data-en="Get tickets →" data-es="Boletos →">Get tickets →</b></a>
   <script src="/whale-tank/countdown.js?v=20261024" defer></script>
+  <script>
+  // Cohort grid: each logo opens that startup's one page (set in /admin/votos) when there is one.
+  (function(){var g=document.querySelector('.wt-cohort-grid');if(!g||!window.fetch)return;
+  fetch('/api/whale-tank/vote').then(function(r){return r.json()}).then(function(b){var m={};(b&&b.startups||[]).forEach(function(s){if(s.logo&&s.onepager)m[s.logo]=s});
+  g.querySelectorAll('li > img').forEach(function(img){var s=m[img.getAttribute('src')];if(!s)return;var a=document.createElement('a');a.href=s.onepager;a.target='_blank';a.rel='noopener noreferrer';a.className='wt-one';a.setAttribute('aria-label',s.name+' · one page');img.parentNode.insertBefore(a,img);a.appendChild(img);var t=document.createElement('span');t.className='wt-one-tag';t.textContent='One page ↗';a.appendChild(t)});}).catch(function(){});})();
+  </script>
 </body>
 </html>

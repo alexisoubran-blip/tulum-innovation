@@ -60,3 +60,5 @@
 @media (max-width: 900px) { .vt-hero { min-height: 0; } }
 @media (max-width: 560px) { .vt-live { grid-template-columns: 1fr 1fr; } .vt-grid { grid-template-columns: 1fr 1fr; gap: .6rem; } .vt-st { grid-template-rows: 96px auto; } .vt-logo { padding: .7rem .9rem; } .vt-logo img { max-height: 70px; } .vt-body { padding: .8rem; } .vt-body b { font-size: .9rem; } #vtVote { min-width: 0; padding: 0 1.2rem; } .vt-bar-in { gap: .6rem; } .vt-dots i { width: 10px; height: 10px; } #vtCount { font-size: .82rem; } }
 .vd-steps strong { color: var(--ln-paper); font-weight: 600; }
+
+.vt-one { color: var(--ln-gold, #FFD65C); }

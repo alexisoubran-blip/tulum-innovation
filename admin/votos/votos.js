@@ -4,7 +4,7 @@
   const KEY = 'tifAdminToken';
   const tok = { get() { try { return sessionStorage.getItem(KEY) || ''; } catch { return ''; } }, set(v) { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch {} } };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const ERR = { invalid_name: 'Falta el nombre.', invalid_slug: 'Nombre no válido para la liga.', invalid_website: 'La web debe ser una liga https://…', invalid_logo: 'El logo debe ser una ruta /assets/…', vote_not_found: 'No encontré ese voto.' };
+  const ERR = { invalid_name: 'Falta el nombre.', invalid_slug: 'Nombre no válido para la liga.', invalid_website: 'La web debe ser una liga https://…', invalid_logo: 'El logo debe ser una ruta /assets/…', invalid_onepager: 'El one page debe ser una liga https://… o /assets/….pdf', vote_not_found: 'No encontré ese voto.' };
   let data = null;
 
   async function api(body) {
@@ -36,6 +36,7 @@
       <td><input class="field" name="name" value="${esc(s.name || '')}" placeholder="${isNew ? 'Nueva startup' : ''}"></td>
       <td><input class="field" name="founder" value="${esc(s.founder || '')}" placeholder="Nombre del fundador"></td>
       <td><input class="field" name="website" value="${esc(s.website || '')}" placeholder="https://…"></td>
+      <td><input class="field" name="onepager" value="${esc(s.onepager || '')}" placeholder="One page https://…"></td>
       <td><input class="field" name="logo" value="${esc(s.logo || '')}" placeholder="/assets/…"></td>
       <td><select class="field" name="active"><option value="1" ${s.active !== false ? 'selected' : ''}>Sí</option><option value="0" ${s.active === false ? 'selected' : ''}>No</option></select></td>
       <td><button class="btn mini gold" data-save type="button">${isNew ? 'Agregar' : 'Guardar'}</button></td></tr>`;
@@ -60,7 +61,7 @@
     const b = e.target.closest('[data-save]'); if (!b) return;
     const tr = b.closest('tr'); const f = (n) => tr.querySelector(`[name=${n}]`).value;
     b.disabled = true; $('stMsg').className = 'msg'; $('stMsg').textContent = 'Guardando…';
-    const j = await api({ action: 'whale-startup-save', slug: tr.dataset.slug || undefined, name: f('name'), founder: f('founder'), website: f('website'), logo: f('logo'), sortOrder: f('sortOrder'), active: f('active') === '1' }).catch(() => null);
+    const j = await api({ action: 'whale-startup-save', slug: tr.dataset.slug || undefined, name: f('name'), founder: f('founder'), website: f('website'), onepager: f('onepager'), logo: f('logo'), sortOrder: f('sortOrder'), active: f('active') === '1' }).catch(() => null);
     b.disabled = false;
     if (!j?.ok) { $('stMsg').className = 'msg bad'; $('stMsg').textContent = ERR[j?.error] || 'No se pudo guardar.'; return; }
     $('stMsg').textContent = `Guardado: ${j.startup.name}`; load();
