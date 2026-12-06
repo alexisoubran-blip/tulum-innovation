@@ -296,7 +296,7 @@ test('Whale Tank Executive upgrade: one entry per person, VAT only with invoice,
 
   const opts = await checkout.options({ includePass: pass.id });
   assert.ok(opts.passes.some((p) => p.id === pass.id));
-  clock = Date.parse('2026-12-01T00:00:01-06:00');
+  clock = Date.parse('2026-12-10T00:00:01-05:00');
   assert.equal(await code({}), 'pass_unavailable');
   assert.ok(!(await checkout.options({ includePass: pass.id })).passes.some((p) => p.id === pass.id));
 });
