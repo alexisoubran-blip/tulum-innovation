@@ -1,0 +1,20 @@
+-- One pages WT26 (Ron's Drive folder "One page - WT26"), hosted on the site so the public can open them.
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/aeon.pdf', updated_at = now() where slug = 'aeon';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/airway-shield.pdf', updated_at = now() where slug = 'airway-shield';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/appdoctors.pdf', updated_at = now() where slug = 'appdoctors';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/awaken.pdf', updated_at = now() where slug = 'awaken';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/bam-mobile.pdf', updated_at = now() where slug = 'bam-mobile';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/biotitan-nanotechnology.pdf', updated_at = now() where slug = 'biotitan-nanotechnology';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/colivery.pdf', updated_at = now() where slug = 'colivery';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/cotejo.pdf', updated_at = now() where slug = 'cotejo';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/game-lobby.pdf', updated_at = now() where slug = 'game-lobby';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/hablala.pdf', updated_at = now() where slug = 'hablala';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/htp-human-trust-protocol.pdf', updated_at = now() where slug = 'htp-human-trust-protocol';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/imanku.pdf', updated_at = now() where slug = 'imanku';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/infiniti-digital-assets.pdf', updated_at = now() where slug = 'infiniti-digital-assets';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/infinity-food-systems.pdf', updated_at = now() where slug = 'infinity-food-systems';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/mundus-mutare.pdf', updated_at = now() where slug = 'mundus-mutare';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/nawaiam.pdf', updated_at = now() where slug = 'nawaiam';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/nir-yu.pdf', updated_at = now() where slug = 'nir-yu';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/sirtrack.pdf', updated_at = now() where slug = 'sirtrack';
+update public.whale_startups set onepager = '/assets/whale-tank-onepagers/tincadia.pdf', updated_at = now() where slug = 'tincadia';
