@@ -7,6 +7,20 @@
   "height": 460
  },
  {
+  "name": "Aeon - sin slogan",
+  "variant": true,
+  "file": "/assets/whale-tank-logos/startups/aeon-sin-slogan-blanco.webp",
+  "width": 1200,
+  "height": 359
+ },
+ {
+  "name": "Aeon - variante horizontal",
+  "variant": true,
+  "file": "/assets/whale-tank-logos/startups/aeon-variante-horizontal-blanco.webp",
+  "width": 1200,
+  "height": 262
+ },
+ {
   "name": "Airway Shield",
   "variant": false,
   "file": "/assets/whale-tank-logos/startups/airway-shield-blanco.webp",
@@ -35,11 +49,25 @@
   "height": 295
  },
  {
+  "name": "Black Rock Consultancy",
+  "variant": false,
+  "file": "/assets/whale-tank-logos/startups/black-rock-consultancy-blanco.webp",
+  "width": 800,
+  "height": 659
+ },
+ {
   "name": "Colivery",
   "variant": false,
   "file": "/assets/whale-tank-logos/startups/colivery-blanco.webp",
   "width": 1200,
   "height": 243
+ },
+ {
+  "name": "Colivery - vertical",
+  "variant": true,
+  "file": "/assets/whale-tank-logos/startups/colivery-vertical-blanco.webp",
+  "width": 1200,
+  "height": 1054
  },
  {
   "name": "Cotejo",
@@ -56,11 +84,11 @@
   "height": 693
  },
  {
-  "name": "HTP Human Trust Protocol",
-  "variant": false,
-  "file": "/assets/whale-tank-logos/startups/htp-human-trust-protocol-blanco.webp",
+  "name": "Game Lobby - horizontal",
+  "variant": true,
+  "file": "/assets/whale-tank-logos/startups/game-lobby-horizontal-blanco.webp",
   "width": 1200,
-  "height": 393
+  "height": 282
  },
  {
   "name": "Hablala",
@@ -75,6 +103,20 @@
   "file": "/assets/whale-tank-logos/startups/hitch-blanco.webp",
   "width": 1200,
   "height": 412
+ },
+ {
+  "name": "Hitch - vertical",
+  "variant": true,
+  "file": "/assets/whale-tank-logos/startups/hitch-vertical-blanco.webp",
+  "width": 749,
+  "height": 1200
+ },
+ {
+  "name": "HTP Human Trust Protocol",
+  "variant": false,
+  "file": "/assets/whale-tank-logos/startups/htp-human-trust-protocol-blanco.webp",
+  "width": 1200,
+  "height": 393
  },
  {
   "name": "IDRA Wellness",
@@ -131,40 +173,5 @@
   "file": "/assets/whale-tank-logos/startups/tincadia-blanco.webp",
   "width": 1200,
   "height": 358
- },
- {
-  "name": "Aeon - sin slogan",
-  "variant": true,
-  "file": "/assets/whale-tank-logos/startups/aeon-sin-slogan-blanco.webp",
-  "width": 1200,
-  "height": 359
- },
- {
-  "name": "Aeon - variante horizontal",
-  "variant": true,
-  "file": "/assets/whale-tank-logos/startups/aeon-variante-horizontal-blanco.webp",
-  "width": 1200,
-  "height": 262
- },
- {
-  "name": "Colivery - vertical",
-  "variant": true,
-  "file": "/assets/whale-tank-logos/startups/colivery-vertical-blanco.webp",
-  "width": 1200,
-  "height": 1054
- },
- {
-  "name": "Game Lobby - horizontal",
-  "variant": true,
-  "file": "/assets/whale-tank-logos/startups/game-lobby-horizontal-blanco.webp",
-  "width": 1200,
-  "height": 282
- },
- {
-  "name": "Hitch - vertical",
-  "variant": true,
-  "file": "/assets/whale-tank-logos/startups/hitch-vertical-blanco.webp",
-  "width": 749,
-  "height": 1200
  }
 ]
