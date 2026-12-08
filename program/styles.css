@@ -131,3 +131,4 @@
   .pa-tab { min-height: 40px; padding: 0 .7rem; font-size: .7rem; letter-spacing: .04em; }
   .pa-chip { padding: 0 .7rem; font-size: .66rem; }
 }
+.pa-kids { display: inline-block; margin: 1rem 0 0; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgba(246,210,139,.45); background: rgba(246,210,139,.1); color: #F6D28B; font-size: .86rem; font-weight: 600; }
