@@ -20,6 +20,7 @@ await cp("vende", "dist/vende", { recursive: true });
 await cp("embajador", "dist/embajador", { recursive: true });
 await cp("socios", "dist/socios", { recursive: true });
 await cp("vota", "dist/vota", { recursive: true });
+await cp("mc", "dist/mc", { recursive: true }); // unlisted MC guide: not in nav, sitemap or brand routes
 await cp("terminal", "dist/terminal", { recursive: true });
 await cp("tech-week", "dist/tech-week", { recursive: true });
 await cp("gala", "dist/gala", { recursive: true });
