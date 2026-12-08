@@ -614,7 +614,7 @@
   // Cohort grid: each logo opens that startup's one page (set in /admin/votos) when there is one.
   (function(){var g=document.querySelector('.wt-cohort-grid');if(!g||!window.fetch)return;
   fetch('/api/whale-tank/vote').then(function(r){return r.json()}).then(function(b){var m={};(b&&b.startups||[]).forEach(function(s){if(s.logo&&s.onepager)m[s.logo]=s});
-  g.querySelectorAll('li > img').forEach(function(img){var s=m[img.getAttribute('src')];if(!s)return;var a=document.createElement('a');a.href=s.onepager;a.target='_blank';a.rel='noopener noreferrer';a.className='wt-one';a.setAttribute('aria-label',s.name+' · one page');img.parentNode.insertBefore(a,img);a.appendChild(img);var t=document.createElement('span');t.className='wt-one-tag';t.textContent='One page ↗';a.appendChild(t)});}).catch(function(){});})();
+  g.querySelectorAll('li > img').forEach(function(img){var s=m[img.getAttribute('src')];if(!s)return;var a=document.createElement('a');a.href='/whale-tank/'+encodeURIComponent(s.slug);a.className='wt-one';a.setAttribute('aria-label',s.name+' · one page');img.parentNode.insertBefore(a,img);a.appendChild(img);var t=document.createElement('span');t.className='wt-one-tag';t.textContent='One page ↗';a.appendChild(t)});}).catch(function(){});})();
   </script>
 </body>
 </html>

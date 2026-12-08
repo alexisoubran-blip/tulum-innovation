@@ -47,7 +47,7 @@
       <div class="vt-st" role="button" tabindex="0" aria-pressed="${picks.includes(s.slug)}" data-slug="${esc(s.slug)}">
         <span class="vt-tick" aria-hidden="true">✓</span>
         <div class="vt-logo">${s.logo ? `<img src="${esc(s.logo)}" alt="" loading="lazy" decoding="async">` : `<span class="vt-mono">${esc(s.name)}</span>`}</div>
-        <div class="vt-body"><b>${esc(s.name)}</b>${s.founder ? `<small>${esc(s.founder)}</small>` : ''}${s.website ? `<a class="vt-web" href="${esc(s.website)}" target="_blank" rel="noopener noreferrer">${T('Visit website ↗', 'Ver su web ↗')}</a>` : ''}${s.onepager ? `<a class="vt-web vt-one" href="${esc(s.onepager)}" target="_blank" rel="noopener noreferrer">${T('One page ↗', 'Ver su one page ↗')}</a>` : ''}</div>
+        <div class="vt-body"><b>${esc(s.name)}</b>${s.founder ? `<small>${esc(s.founder)}</small>` : ''}${s.website ? `<a class="vt-web" href="${esc(s.website)}" target="_blank" rel="noopener noreferrer">${T('Visit website ↗', 'Ver su web ↗')}</a>` : ''}${s.onepager ? `<a class="vt-web vt-one" href="/whale-tank/${encodeURIComponent(s.slug)}" target="_blank" rel="noopener">${T('One page ↗', 'Ver su one page ↗')}</a>` : ''}</div>
       </div>`).join('');
   }
   function drawCount() {
