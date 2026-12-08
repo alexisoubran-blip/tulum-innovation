@@ -15,6 +15,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/vendors",
+      "destination": "/checkout?pass=vendor-fee",
+      "permanent": false
+    },
+    {
+      "source": "/vendor",
+      "destination": "/checkout?pass=vendor-fee",
+      "permanent": false
+    },
+    {
       "source": "/GALA",
       "destination": "/gala?utm_source=short&utm_medium=link&utm_campaign=gala",
       "permanent": false
