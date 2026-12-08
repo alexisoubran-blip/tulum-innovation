@@ -31,7 +31,7 @@ await cp("schedule", "dist/schedule", { recursive: true, filter: (src) => !src.e
 await cp("alexis-soubran-tif-cmo", "dist/alexis-soubran-tif-cmo", { recursive: true });
 await cp("alexis-soubran-TIF-CMO", "dist/alexis-soubran-TIF-CMO", { recursive: true });
 await cp("home-v2", "dist/home-v2", { recursive: true });
-await cp("program", "dist/program", { recursive: true });
+await cp("program", "dist/program", { recursive: true, filter: (src) => !src.endsWith("build.mjs") });
 await cp("tickets", "dist/tickets", { recursive: true });
 await cp("speakers", "dist/speakers", { recursive: true });
 await cp("festival-shell.css", "dist/festival-shell.css");
@@ -80,6 +80,9 @@ await buildRoster();
 
 const { buildPartnerships } = await import('./partnerships/build.mjs');
 await buildPartnerships();
+
+const { buildProgram } = await import('./program/build.mjs');
+await buildProgram();
 
 const { buildElFaro } = await import('./el-faro/build.mjs');
 await buildElFaro();
