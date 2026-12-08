@@ -172,3 +172,24 @@
 .ef-purpose-lede { max-width: 680px; margin: 1.4rem 0 0; color: var(--muted); font-size: 1.05rem; }
 .ef-about strong { color: var(--paper); font-weight: 500; }
 .ef-hero-media img { object-position: 50% 60%; }
+
+/* program */
+.ef-program { padding-top: clamp(4rem, 8vw, 6.5rem); }
+.ef-curators { display: block; margin-top: .9rem; color: var(--light); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.ef-day-tabs { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .4rem; margin-bottom: 1.6rem; scrollbar-width: none; }
+.ef-day-tab { flex: 0 0 auto; min-height: 46px; padding: 0 1.3rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--paper); font: 600 .82rem/1 Sora, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.ef-day-tab[aria-selected="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.ef-day-tab:focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
+.ef-day-label { margin: 0 0 .6rem; color: var(--muted); font-size: .8rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.ef-slots { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ef-slot { display: grid; grid-template-columns: 140px 1fr; gap: 1rem 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+.ef-slot time { font-family: var(--display); font-size: 1.15rem; color: var(--light); white-space: nowrap; padding-top: .15rem; }
+.ef-slot h3 { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.35; }
+.ef-slot p { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; max-width: 72ch; }
+.ef-slot .ef-slot-people { color: rgba(242,241,234,.86); }
+.ef-stage { display: inline-block; margin-bottom: .5rem; padding: .22rem .6rem; border-radius: 999px; border: 1px solid rgba(111,211,168,.4); color: var(--signal); font-size: .64rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.ef-slot.is-arena .ef-stage { border-color: rgba(233,122,67,.5); color: var(--ember); }
+.ef-slot.is-arena time { color: var(--ember); }
+.ef-program-note { margin: 1.4rem 0 0; color: var(--faint); font-size: .8rem; }
+@media (max-width: 640px) { .ef-slot { grid-template-columns: 1fr; gap: .4rem; } .ef-slot time { font-size: 1rem; } }
+.ef-day[hidden] { display: none; }

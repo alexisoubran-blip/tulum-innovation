@@ -1,4 +1,4 @@
-// El Faro: renders the local initiatives directory from el-faro/initiatives.json into dist/el-faro/index.html.
+// El Faro: renders the program and the local initiatives directory from el-faro/initiatives.json into dist/el-faro/index.html.
 import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -21,8 +21,26 @@ export async function buildElFaro() {
   const invite = `<a class="ef-init ef-init-invite" data-themes="ecology refi built tech tourism community" href="mailto:innovation@likegroup.io?subject=El%20Faro%20%E2%80%94%20Local%20initiative"><span class="ef-init-plus">+</span><div><h3>${bi(initiatives.length ? 'Add your initiative' : 'The first initiatives are being confirmed', initiatives.length ? 'Suma tu iniciativa' : 'Estamos confirmando las primeras iniciativas')}</h3><p>${bi('Working on regeneration in Tulum or the region? Share your project to be considered for the directory.', '¿Trabajas por la regeneración en Tulum o la región? Comparte tu proyecto para que lo consideremos en el directorio.')}</p><b>${bi('Share an initiative →', 'Compartir iniciativa →')}</b></div></a>`;
   // The directory section is shown only once there are confirmed initiatives (marker present in the page).
   const file = 'dist/el-faro/index.html';
-  const html = await readFile(file, 'utf8');
-  if (!html.includes('<!--INITIATIVES-->')) { console.log('El Faro: directory hidden until initiatives are confirmed.'); return; }
-  await writeFile(file, html.replace('<!--INITIATIVES-->', cards + invite));
-  console.log(`El Faro: ${initiatives.length} confirmed initiatives in the directory.`);
+  let html = await readFile(file, 'utf8');
+  html = html.replace('<!--PROGRAM-->', await renderProgram());
+  if (!html.includes('<!--INITIATIVES-->')) console.log('El Faro: directory hidden until initiatives are confirmed.');
+  else { html = html.replace('<!--INITIATIVES-->', cards + invite); console.log(`El Faro: ${initiatives.length} confirmed initiatives in the directory.`); }
+  await writeFile(file, html);
+}
+
+// El Faro program (el-faro/program.json): day tabs + a session list per day; Arena Stage sessions of the pillar are tagged.
+async function renderProgram() {
+  const { days } = JSON.parse(await readFile('el-faro/program.json', 'utf8'));
+  const both = (o, what) => { assert.ok(o?.es && o?.en, `El Faro program: ${what} needs es + en`); return bi(o.en, o.es); };
+  const stage = { faro: ['El Faro', 'El Faro'], arena: ['Arena Stage', 'Arena Stage'] };
+  const tabs = days.map((d, i) => `<button type="button" role="tab" class="ef-day-tab" id="ef-tab-${d.id}" aria-controls="ef-day-${d.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${both(d.short, d.id)}</button>`).join('');
+  const panels = days.map((d, i) => {
+    const rows = d.sessions.map((s) => {
+      assert.ok(s.time && stage[s.stage], `El Faro program ${d.id}: session needs time + stage (faro|arena)`);
+      return `<li class="ef-slot is-${s.stage}"><time>${esc(s.time)}</time><div><span class="ef-stage">${bi(...stage[s.stage])}</span><h3>${both(s.title, `${d.id} ${s.time} title`)}</h3>${s.people ? `<p class="ef-slot-people">${both(s.people, 'people')}</p>` : ''}${s.desc ? `<p>${both(s.desc, 'desc')}</p>` : ''}</div></li>`;
+    }).join('');
+    return `<div class="ef-day" role="tabpanel" id="ef-day-${d.id}" aria-labelledby="ef-tab-${d.id}"${i ? ' hidden' : ''}><h3 class="ef-day-label">${both(d.label, d.id)}</h3><ol class="ef-slots">${rows}</ol></div>`;
+  }).join('');
+  console.log(`El Faro: program with ${days.reduce((n, d) => n + d.sessions.length, 0)} sessions.`);
+  return `<div class="ef-day-tabs" role="tablist">${tabs}</div>${panels}`;
 }

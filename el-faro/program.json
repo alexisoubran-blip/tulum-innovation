@@ -1,0 +1,102 @@
+{
+  "_source": "Frances Pimentel + Sandra Ponce de León, correcciones al programa oficial, 8 dic 2026. stage: faro = El Faro · Regen & ReFi Stage; arena = Arena Stage (sesiones del pilar de regeneración).",
+  "days": [
+    {
+      "id": "mie-09", "short": { "es": "Mié 09", "en": "Wed 09" }, "label": { "es": "Miércoles 9 de diciembre", "en": "Wednesday, December 9" },
+      "sessions": [
+        { "time": "15:00", "stage": "faro",
+          "title": { "es": "Frecuencias Regenerativas · Apertura de El Faro", "en": "Regenerative Frequencies · Opening El Faro" },
+          "people": { "es": "Amaya Hunab", "en": "Amaya Hunab" },
+          "desc": { "es": "Una experiencia musical inmersiva con Amaya Hunab que explora la resonancia como lenguaje universal de conexión, armonía y transformación.", "en": "An immersive musical experience with Amaya Hunab that explores resonance as a universal language of connection, harmony and transformation." } }
+      ]
+    },
+    {
+      "id": "jue-10", "short": { "es": "Jue 10", "en": "Thu 10" }, "label": { "es": "Jueves 10 de diciembre", "en": "Thursday, December 10" },
+      "sessions": [
+        { "time": "11:00", "stage": "faro",
+          "title": { "es": "Bienvenida a El Faro: Apertura del Espacio", "en": "El Faro Welcome" },
+          "people": { "es": "Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum", "en": "Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum" } },
+        { "time": "11:30–11:50", "stage": "arena",
+          "title": { "es": "¿Qué es la regeneración? ¿Qué es ReFi?", "en": "What Is Regeneration? What Is ReFi?" },
+          "desc": { "es": "Conversación integrada con el panel Despertando el Nuevo Tulum, en colaboración con Tulum Despierta.", "en": "Conversation integrated with the Awakening the New Tulum panel, in collaboration with Tulum Despierta." } },
+        { "time": "12:00", "stage": "faro",
+          "title": { "es": "Guardians of Nature · Soluciones regenerativas del territorio", "en": "Guardians of Nature · Regenerative Solutions for the Territory" },
+          "people": { "es": "Karla Acevedo, Tulum Sostenible · Gerardo Nieto, Tulum Circula · Pepe Blanco, Jardines Urbanos · Karla Gómez, Paul Watson Foundation y Community Tours Sian Ka'an · Modera: Sandra Ponce de León, ReFi Tulum", "en": "Karla Acevedo, Tulum Sostenible · Gerardo Nieto, Tulum Circula · Pepe Blanco, Jardines Urbanos · Karla Gómez, Paul Watson Foundation and Community Tours Sian Ka'an · Moderator: Sandra Ponce de León, ReFi Tulum" } },
+        { "time": "12:50", "stage": "faro",
+          "title": { "es": "Narrativas para la regeneración", "en": "Storytelling for Regeneration" },
+          "people": { "es": "Courtney Barriger, ReFashion Workshop · Barbara Lima, The Weave · Tania Cuevas Martínez, Documental Guardians of Nature · Rachel Flandes, Qubits Studio · Modera: Sandra Ponce de León, ReFi Tulum", "en": "Courtney Barriger, ReFashion Workshop · Barbara Lima, The Weave · Tania Cuevas Martínez, Guardians of Nature Documentary · Rachel Flandes, Qubits Studio · Moderator: Sandra Ponce de León, ReFi Tulum" } },
+        { "time": "13:40", "stage": "faro",
+          "title": { "es": "Iniciativa comunitaria destacada", "en": "Community Spotlight" },
+          "people": { "es": "Miroslava Pineda Landa, Cosmos Explorers", "en": "Miroslava Pineda Landa, Cosmos Explorers" } },
+        { "time": "14:45", "stage": "faro",
+          "title": { "es": "Turismo al servicio del territorio: una mirada regenerativa", "en": "Tourism in Service of the Territory: A Regenerative Perspective" },
+          "people": { "es": "Alejandra Téllez, OGD Isla Cozumel y Parley for the Oceans · Patty de la Torre, Consejo Coordinador Empresarial de Tulum · Anja López, Cozumel Vivo · Modera: Frances Pimentel, CoreHavens Network", "en": "Alejandra Téllez, OGD Isla Cozumel and Parley for the Oceans · Patty de la Torre, Consejo Coordinador Empresarial de Tulum · Anja López, Cozumel Vivo · Moderator: Frances Pimentel, CoreHavens Network" } },
+        { "time": "16:05", "stage": "faro",
+          "title": { "es": "Financiamiento alternativo para ReFi", "en": "Alternative Financing for ReFi" },
+          "people": { "es": "Taller con Sandra Ponce de León, ReFi Tulum · Jonathan Rendón, Xelva Foundation", "en": "Workshop with Sandra Ponce de León, ReFi Tulum · Jonathan Rendón, Xelva Foundation" } },
+        { "time": "17:00", "stage": "faro",
+          "title": { "es": "Espacio abierto", "en": "Open Space" },
+          "desc": { "es": "Conexiones y encuentros comunitarios hasta las 18:00.", "en": "Community connections and conversations through 18:00." } }
+      ]
+    },
+    {
+      "id": "vie-11", "short": { "es": "Vie 11", "en": "Fri 11" }, "label": { "es": "Viernes 11 de diciembre", "en": "Friday, December 11" },
+      "sessions": [
+        { "time": "11:00", "stage": "faro",
+          "title": { "es": "Apertura de El Faro", "en": "El Faro Opening" },
+          "desc": { "es": "Bienvenida a las conversaciones del día.", "en": "A welcome to the day's conversations." } },
+        { "time": "11:15", "stage": "faro",
+          "title": { "es": "Presentación destacada · El flujo es el puente: coordinación cosmolocal, del territorio al planeta", "en": "Spotlight · Flow Is the Bridge: Cosmo-local Coordination, from Place to Planet" },
+          "people": { "es": "Steph Ferrera", "en": "Steph Ferrera" } },
+        { "time": "11:30", "stage": "faro",
+          "title": { "es": "Presentación destacada", "en": "Spotlight" },
+          "people": { "es": "Clara Ojeda, Jungle Karma Quest", "en": "Clara Ojeda, Jungle Karma Quest" } },
+        { "time": "12:15", "stage": "faro",
+          "title": { "es": "Regen World · Conversación", "en": "Regen World · Fireside Chat" },
+          "people": { "es": "Brad Nye, Regen World · Magdalena Sartori, Yin Ventures & Wellist Miami", "en": "Brad Nye, Regen World · Magdalena Sartori, Yin Ventures & Wellist Miami" } },
+        { "time": "12:40", "stage": "faro",
+          "title": { "es": "El futuro del entorno construido", "en": "The Future of the Built Environment" },
+          "people": { "es": "Florijn de Graaf, SmartHoods · Tania Arrayales, Vita Tulum · Paola Barreiro, Devuelve al Bosque la Vida · Francia Rabago, World by Hand · Modera: Frances Pimentel, CoreHavens Network", "en": "Florijn de Graaf, SmartHoods · Tania Arrayales, Vita Tulum · Paola Barreiro, Devuelve al Bosque la Vida · Francia Rabago, World by Hand · Moderator: Frances Pimentel, CoreHavens Network" } },
+        { "time": "14:06–14:51", "stage": "arena",
+          "title": { "es": "Regen Tech · Tecnología para la regeneración planetaria", "en": "Regen Tech · Technology for Planetary Regeneration" },
+          "people": { "es": "Jesús Escoto Faces, Waste Neutral Technologies & Petgas · Jon Wettack, SANDS · Rocío Gómez Perrusquía, MAYMA · Modera: Sandra Ponce de León, ReFi Tulum", "en": "Jesús Escoto Faces, Waste Neutral Technologies & Petgas · Jon Wettack, SANDS · Rocío Gómez Perrusquía, MAYMA · Moderator: Sandra Ponce de León, ReFi Tulum" } },
+        { "time": "14:55", "stage": "faro",
+          "title": { "es": "Presentación destacada · Inversión de impacto", "en": "Impact Investment Spotlight" },
+          "people": { "es": "William Blakey, LATAM IMPACT", "en": "William Blakey, LATAM IMPACT" } },
+        { "time": "15:15", "stage": "faro",
+          "title": { "es": "Presentación destacada", "en": "Spotlight" },
+          "people": { "es": "Sonnie Dean Menzies, My Source Network", "en": "Sonnie Dean Menzies, My Source Network" } },
+        { "time": "15:30", "stage": "faro",
+          "title": { "es": "Spotlights de iniciativas locales", "en": "Local Initiatives Spotlights" },
+          "people": { "es": "Francia Rabago, World by Hand · Fundación Mujeres de Tulum", "en": "Francia Rabago, World by Hand · Fundación Mujeres de Tulum" },
+          "desc": { "es": "Otros participantes por anunciar.", "en": "Other participants to be announced." } },
+        { "time": "16:30–16:45", "stage": "arena",
+          "title": { "es": "Fireside Chat · Impact Investment for Sustainable Real Estate Development", "en": "Fireside Chat · Impact Investment for Sustainable Real Estate Development" },
+          "people": { "es": "Tania Arrayales, Vita Tulum · Con Frances Pimentel, CoreHavens Network", "en": "Tania Arrayales, Vita Tulum · With Frances Pimentel, CoreHavens Network" } },
+        { "time": "16:30", "stage": "faro",
+          "title": { "es": "Cierre de sesiones", "en": "Sessions Close" },
+          "desc": { "es": "Encuentro con las experiencias del festival.", "en": "El Faro joins the festival-wide experiences." } }
+      ]
+    },
+    {
+      "id": "sab-12", "short": { "es": "Sáb 12", "en": "Sat 12" }, "label": { "es": "Sábado 12 de diciembre", "en": "Saturday, December 12" },
+      "sessions": [
+        { "time": "10:00", "stage": "faro",
+          "title": { "es": "Espacio abierto", "en": "Open Space" },
+          "desc": { "es": "Bienestar, comunidad y conexiones.", "en": "Wellbeing, community and connections." } },
+        { "time": "10:30", "stage": "faro",
+          "title": { "es": "BLUR · Inteligencia humana", "en": "BLUR · Human Intelligence" },
+          "desc": { "es": "Conversaciones sobre recuperación y regeneración.", "en": "Conversations on recovery and regeneration." } },
+        { "time": "11:00", "stage": "faro",
+          "title": { "es": "Lenses · Conversación sobre inteligencia humana", "en": "Lenses · Human Intelligence Conversation" },
+          "people": { "es": "Barbara Lima, The Weave · Michael Lande, The Vortex Method", "en": "Barbara Lima, The Weave · Michael Lande, The Vortex Method" } },
+        { "time": "12:00–12:50", "stage": "arena",
+          "title": { "es": "Agua en el territorio, futuros regenerativos", "en": "Water in the Territory, Regenerative Futures" },
+          "people": { "es": "Robbie Schmittner, Proyecto MAYAS · Pepe Blanco, Agua Viva Kuxa'an Ha · Olmo Torres-Talamante, MAYMA · José Urbina Bravo (Pepe Tiburón), Selvame MX · Modera: Frances Pimentel, CoreHavens Network", "en": "Robbie Schmittner, Proyecto MAYAS · Pepe Blanco, Agua Viva Kuxa'an Ha · Olmo Torres-Talamante, MAYMA · José Urbina Bravo (Pepe Tiburón), Selvame MX · Moderator: Frances Pimentel, CoreHavens Network" } },
+        { "time": "13:00–16:00", "stage": "faro",
+          "title": { "es": "Taller regenerativo comunitario · Construyendo futuros regenerativos", "en": "Community Regenerative Workshop · Building Regenerative Futures" },
+          "people": { "es": "Olmo Torres-Talamante · Frances Pimentel · Pepe Blanco", "en": "Olmo Torres-Talamante · Frances Pimentel · Pepe Blanco" } }
+      ]
+    }
+  ]
+}
