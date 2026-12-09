@@ -265,3 +265,30 @@
 .cx-credit-lgm a { display: block; line-height: 0; }
 .cx-presented .cx-credit-lgm img { height: clamp(30px, 3vw, 38px); }
 @media (max-width: 520px) { .cx-presented { gap: 8px 14px; font-size: .6rem; } .cx-presented img { height: 11px; } .cx-credit { gap: 8px; } .cx-credit-lgm { padding-left: 14px; } .cx-presented .cx-credit-lgm img { height: 26px; } }
+
+/* 2026-12-09: live-today pill + cleaner mobile CTAs */
+.cx-live { display: inline-flex; align-items: center; gap: .6rem; max-width: 100%; margin: 0 0 1.2rem; padding: .55rem 1rem .55rem .8rem; border-radius: 999px; border: 1px solid rgba(233,122,67,.55); background: rgba(0,8,11,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--paper, #F2F1EA); font: 500 .8rem/1.35 Sora, sans-serif; text-decoration: none; }
+.cx-live[hidden] { display: none; }
+.cx-live b { color: var(--ember, #E97A43); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.cx-live-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #FF5A36; box-shadow: 0 0 0 0 rgba(255,90,54,.7); animation: cxPulse 1.8s infinite; }
+@keyframes cxPulse { 0% { box-shadow: 0 0 0 0 rgba(255,90,54,.7); } 70% { box-shadow: 0 0 0 10px rgba(255,90,54,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,54,0); } }
+.cx-live:hover { border-color: var(--ember, #E97A43); }
+@media (max-width: 700px) {
+  .cx-live { display: flex; align-items: flex-start; border-radius: 16px; padding: .7rem .9rem; }
+  .cx-live-dot { margin-top: .35rem; }
+  .cx-live-txt { flex: 1 1 auto; }
+  .cx-scene-surface .cx-kicker { font-size: .64rem; letter-spacing: .16em; }
+  .cx-scene-surface .cx-kicker::before { width: 22px; }
+  .cx-scene-surface .cx-actions { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+  .cx-scene-surface .cx-actions .cx-btn { width: 100%; justify-content: center; white-space: nowrap; letter-spacing: .1em; min-height: 54px; padding: 0 1.2rem; }
+  .cx-scene-surface .cx-dive { display: none; }
+  .cx-sched { margin-top: .7rem; min-height: 46px; letter-spacing: .1em; }
+}
+@media (prefers-reduced-motion: reduce) { .cx-live-dot { animation: none; } }
+@media (max-width: 520px) {
+  .cx-presented { flex-wrap: nowrap; gap: 0 12px; letter-spacing: .1em; font-size: .56rem; }
+  .cx-presented img { height: 10px; }
+  .cx-credit { gap: 6px; white-space: nowrap; }
+  .cx-credit-lgm { padding-left: 12px; }
+  .cx-presented .cx-credit-lgm img { height: 22px; }
+}
