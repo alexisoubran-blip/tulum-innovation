@@ -22,6 +22,7 @@ await cp("socios", "dist/socios", { recursive: true });
 await cp("vota", "dist/vota", { recursive: true });
 await cp("mc", "dist/mc", { recursive: true }); // unlisted MC guide: not in nav, sitemap or brand routes
 await cp("menu", "dist/menu", { recursive: true }); // Mera Spiaggia menu, QR target of the printed Menú Express
+await cp("en-vivo", "dist/en-vivo", { recursive: true }); // ISYOÜ live player
 await cp("terminal", "dist/terminal", { recursive: true });
 await cp("tech-week", "dist/tech-week", { recursive: true });
 await cp("gala", "dist/gala", { recursive: true });

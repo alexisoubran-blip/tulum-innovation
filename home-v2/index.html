@@ -2572,6 +2572,7 @@ body .press-logo-link > span { font-size:.625rem; }
     '2026-12-12': ['Whale Tank Grand Final 17:00 · Full Tulum Party 20:00', 'Gran Final de Whale Tank 17:00 · Full Tulum Party 20:00'],
   }[today];
   if (!plan) return;
+  if (today >= '2026-12-09') el.href = '/en-vivo';
   if (plan[2]) { const b = el.querySelector('b'); b.children[0].textContent = plan[2]; b.children[1].textContent = plan[3]; el.querySelector('.cx-live-dot').style.background = '#F6D28B'; el.querySelector('.cx-live-dot').style.animation = 'none'; }
   txt.innerHTML = `<span data-en></span><span data-es></span>`;
   txt.children[0].textContent = plan[0]; txt.children[1].textContent = plan[1];
