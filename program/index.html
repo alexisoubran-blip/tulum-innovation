@@ -17,6 +17,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/program/styles.css?v=20261208b">
+<style>
+.pa-search{margin:0 0 12px;position:relative}
+.pa-search input{width:100%;box-sizing:border-box;font:500 16px Sora,sans-serif;color:#F2F1EA;background:rgba(242,241,234,.06);border:1px solid rgba(242,241,234,.28);border-radius:999px;padding:12px 18px 12px 44px;outline:none;-webkit-appearance:none;appearance:none}
+.pa-search input:focus{border-color:#FF7A45;background:rgba(242,241,234,.1)}
+.pa-search input::placeholder{color:rgba(242,241,234,.55)}
+.pa-search::before{content:"";position:absolute;left:18px;top:23px;width:12px;height:12px;border:2px solid rgba(242,241,234,.7);border-radius:50%;transform:translateY(-50%)}
+.pa-search::after{content:"";position:absolute;left:30px;top:28px;width:7px;height:2px;background:rgba(242,241,234,.7);transform:rotate(45deg)}
+.pa-qcount{font-size:14px;color:rgba(242,241,234,.7);margin:8px 4px 0}.pa-qcount:empty{display:none}
+.pa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.pa-searching .pa-tabs,body.pa-searching .pa-chips{opacity:.35;pointer-events:none}
+body.pa-searching .pa-day .pa-day-head{display:block}
+mark.pa-hit{background:rgba(255,122,69,.35);color:inherit;border-radius:3px;padding:0 1px}
+</style>
 </head><body class="pg-page pa-page">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XJG96K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-header"><a href="/">Tulum Innovation Fest</a></header>
@@ -41,6 +54,7 @@
 <div class="pa-live" id="paLive" hidden><div class="pg-wrap"><b><span data-tif-en>Now at the festival</span><span data-tif-es>Ahora en el festival</span></b><span id="paLiveText"></span></div></div>
 
 <div class="pa-tools"><div class="pg-wrap">
+  <div class="pa-search"><label for="paQ" class="pa-sr"><span data-tif-en>Search talks and speakers</span><span data-tif-es>Busca pláticas y speakers</span></label><input id="paQ" type="search" autocomplete="off" enterkeyhint="search" data-ph-en="Search talks and speakers…" data-ph-es="Busca pláticas o speakers…" placeholder="Busca pláticas o speakers…"><p class="pa-qcount" id="paQCount" aria-live="polite"></p></div>
   <div class="pa-tabs" role="tablist" aria-label="Days"><!--AGENDA-TABS--></div>
   <div class="pa-chips" role="group" aria-label="Filter">
     <button type="button" class="pa-chip" data-filter="all" aria-pressed="true"><span data-tif-en>All</span><span data-tif-es>Todo</span></button>
@@ -87,6 +101,34 @@
     t.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); show(tabs[(i + k + tabs.length) % tabs.length], true); } });
   });
   chips.forEach((c) => c.addEventListener('click', () => { filter = c.dataset.filter; chips.forEach((x) => x.setAttribute('aria-pressed', x === c)); apply(); }));
+  // Search talks and speakers across every day (accent- and case-insensitive).
+  const q = document.getElementById('paQ'), qCount = document.getElementById('paQCount');
+  const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const items = [...document.querySelectorAll('.pa-item')];
+  items.forEach((it) => { it.dataset.q = norm(it.textContent); });
+  const setPh = () => { const l = document.documentElement.dataset.lang === 'en' ? 'en' : 'es'; q.placeholder = q.dataset['ph' + (l === 'en' ? 'En' : 'Es')]; };
+  setPh(); new MutationObserver(setPh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  let sent = 0, timer;
+  const search = () => {
+    const words = norm(q.value).trim().split(/\s+/).filter((w) => w.length > 1);
+    if (!words.length) {
+      document.body.classList.remove('pa-searching'); qCount.textContent = '';
+      const cur = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      show(cur); apply(); return;
+    }
+    document.body.classList.add('pa-searching');
+    let total = 0;
+    days.forEach((d) => {
+      let n = 0;
+      d.querySelectorAll('.pa-item').forEach((it) => { const ok = words.every((w) => it.dataset.q.includes(w)); it.hidden = !ok; if (ok) n++; });
+      d.hidden = n === 0; d.querySelector('.pa-empty').hidden = true; total += n;
+    });
+    const en = document.documentElement.dataset.lang === 'en';
+    qCount.textContent = total ? (en ? `${total} result${total > 1 ? 's' : ''} in the program` : `${total} resultado${total > 1 ? 's' : ''} en el programa`) : (en ? 'No matches. Try a name, a topic or a stage.' : 'Sin resultados. Prueba con un nombre, un tema o un escenario.');
+    clearTimeout(timer); timer = setTimeout(() => { if (sent < 20) { sent++; (window.dataLayer = window.dataLayer || []).push({ event: 'program_search', search_term: q.value.trim().slice(0, 60), search_results: total }); } }, 1200);
+  };
+  q.addEventListener('input', search);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; search(); } });
   // Tulum time (UTC-5, no DST).
   const now = new Date(Date.now() - 5 * 3600e3), today = now.toISOString().slice(0, 10), mins = now.getUTCHours() * 60 + now.getUTCMinutes();
   const m = (s) => { const [h, mm] = s.split(':').map(Number); return h * 60 + mm; };
