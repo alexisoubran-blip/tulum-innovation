@@ -1,5 +1,5 @@
 {
- "_source": "Programa oficial FINAL COPY (Like Group!, mod. 7 dic 2026) + correcciones de El Faro (Frances Pimentel y Sandra Ponce de León, 8 dic 2026) + wellness del Sheet de horarios del equipo.",
+ "_source": "Arena · Programa resumido (Like Group!, 9 dic 2026) + Calle 7 Noche minuto a minuto (9 dic 2026) + programa oficial FINAL COPY (7 dic) para Whale Tank y El Faro + correcciones de El Faro (8 dic) + wellness del Sheet de horarios del equipo.",
  "days": [
   {
    "id": "07",
@@ -45,8 +45,8 @@
     "en": "Wednesday 9 · Grand Opening"
    },
    "lede": {
-    "es": "Registro desde las 13:00, ceremonia de apertura a las 17:00, Scott Page en vivo y Welcome Party.",
-    "en": "Check-in from 13:00, opening ceremony at 17:00, Scott Page live and the Welcome Party."
+    "es": "Registro desde las 13:00, pre-show a las 16:00, ceremonia de apertura a las 17:00, Pink Floyd Music Experience con Scott Page a las 20:30 y Welcome Party.",
+    "en": "Check-in from 13:00, pre-show at 16:00, opening ceremony at 17:00, the Pink Floyd Music Experience with Scott Page at 20:30 and the Welcome Party."
    }
   },
   {
@@ -61,8 +61,8 @@
     "en": "Thursday 10 · Business, capital & gala"
    },
    "lede": {
-    "es": "Amanecer y bienestar, paneles de regulación, pagos y capital en Arena, El Faro todo el día y la Barefoot Luxury Gala.",
-    "en": "Sunrise and wellness, regulation, payments and capital panels at Arena, El Faro all day and the Barefoot Luxury Gala."
+    "es": "Amanecer y bienestar, Tulum Despierta desde las 11:10, paneles de ley, pagos, tokenización y capital en Arena, El Faro todo el día y la Barefoot Luxury Gala.",
+    "en": "Sunrise and wellness, Tulum Despierta from 11:10, law, payments, tokenization and capital panels at Arena, El Faro all day and the Barefoot Luxury Gala."
    }
   },
   {
@@ -77,8 +77,8 @@
     "en": "Friday 11 · Community, technology & pitches"
    },
    "lede": {
-    "es": "Keynotes en Arena, Evan Luthra, voto público de Whale Tank y la noche de comunidades en Calle 7.",
-    "en": "Arena keynotes, Evan Luthra, the Whale Tank public vote and Community Night on Calle 7."
+    "es": "Keynotes en Arena, Evan Luthra a las 14:50, Whale Tank con voto público a las 17:30 y Calle 7 Noche en La Veleta desde las 19:00.",
+    "en": "Arena keynotes, Evan Luthra at 14:50, Whale Tank and the public vote at 17:30, and Calle 7 Night at La Veleta from 19:00."
    }
   },
   {
@@ -93,8 +93,8 @@
     "en": "Saturday 12 · Grand Finale"
    },
    "lede": {
-    "es": "Recovery day, el panel del agua, Álvaro Zúñiga, la Gran Final de Whale Tank y la Full Tulum Party.",
-    "en": "Recovery day, the water panel, Álvaro Zúñiga, the Whale Tank Grand Final and the Full Tulum Party."
+    "es": "Recovery day, el panel del agua, Family Keynotes, Álvaro Zúñiga, la Gran Final de Whale Tank, el cierre cultural México–Perú y la Full Tulum Party.",
+    "en": "Recovery day, the water panel, Family Keynotes, Álvaro Zúñiga, the Whale Tank Grand Final, the Mexico–Peru cultural closing and the Full Tulum Party."
    }
   }
  ],
@@ -186,35 +186,16 @@
    },
    "access": "open",
    "title": {
-    "es": "Registro · QR · pulseras",
-    "en": "Registration · QR check-in · wristbands"
+    "es": "Registro, QR y pulseras · Música y networking",
+    "en": "Registration, QR & wristbands · Music & networking"
+   },
+   "people": {
+    "es": "Gorka · Ambient DJ Set · powered by TEKIO · Holbox Innovation City",
+    "en": "Gorka · Ambient DJ Set · powered by TEKIO · Holbox Innovation City"
    },
    "desc": {
     "es": "Público general, patrocinadores y ponentes.",
     "en": "General public, sponsors and speakers."
-   }
-  },
-  {
-   "day": "09",
-   "start": "13:00",
-   "end": "17:00",
-   "track": "general",
-   "venue": {
-    "es": "IKAL Arena",
-    "en": "IKAL Arena"
-   },
-   "access": "open",
-   "title": {
-    "es": "Networking · Holbox Innovation City",
-    "en": "Networking · Holbox Innovation City"
-   },
-   "people": {
-    "es": "Gorka · powered by TEKIO",
-    "en": "Gorka · powered by TEKIO"
-   },
-   "label": {
-    "es": "Desde 13:00",
-    "en": "From 13:00"
    }
   },
   {
@@ -318,6 +299,29 @@
   },
   {
    "day": "09",
+   "start": "16:00",
+   "end": "17:00",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "MC Pre-show · Música, bienvenida y llamadas",
+    "en": "MC Pre-show · Music, welcome & calls"
+   },
+   "people": {
+    "es": "MC Team · Tere & Stefi",
+    "en": "MC Team · Tere & Stefi"
+   },
+   "kicker": {
+    "es": "Bienvenida",
+    "en": "Welcome"
+   }
+  },
+  {
+   "day": "09",
    "start": "16:30",
    "end": "16:40",
    "track": "wt",
@@ -353,7 +357,7 @@
   {
    "day": "09",
    "start": "17:00",
-   "end": "17:10",
+   "end": "17:25",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -361,12 +365,12 @@
    },
    "access": "open",
    "title": {
-    "es": "Fuego sagrado",
-    "en": "Sacred fire"
+    "es": "Fuego sagrado · Ceremonia maya · Oración multicultural",
+    "en": "Sacred fire · Maya ceremony · Multicultural prayer"
    },
    "desc": {
-    "es": "Acto I · Encuentro comunitario y conexión con la tierra.",
-    "en": "Act I · Community gathering and connection to the earth."
+    "es": "Acto I · Apertura multicultural y siembra de la intención.",
+    "en": "Act I · Multicultural opening and setting the intention."
    },
    "kicker": {
     "es": "Grand Opening · The Future of Human Evolution",
@@ -375,95 +379,7 @@
   },
   {
    "day": "09",
-   "start": "17:10",
-   "end": "17:30",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Ceremonia maya",
-    "en": "Maya ceremony"
-   },
-   "desc": {
-    "es": "Norte, sur, este, oeste, arriba, abajo, al centro y adentro.",
-    "en": "North, south, east, west, above, below, center and within."
-   },
-   "kicker": {
-    "es": "Grand Opening · The Future of Human Evolution",
-    "en": "Grand Opening · The Future of Human Evolution"
-   }
-  },
-  {
-   "day": "09",
-   "start": "17:30",
-   "end": "17:35",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Oración en hebreo",
-    "en": "Hebrew prayer"
-   },
-   "kicker": {
-    "es": "Grand Opening · The Future of Human Evolution",
-    "en": "Grand Opening · The Future of Human Evolution"
-   }
-  },
-  {
-   "day": "09",
-   "start": "17:35",
-   "end": "17:45",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Meditación colectiva",
-    "en": "Collective meditation"
-   },
-   "desc": {
-    "es": "Siembra de la intención.",
-    "en": "Setting the intention."
-   },
-   "kicker": {
-    "es": "Grand Opening · The Future of Human Evolution",
-    "en": "Grand Opening · The Future of Human Evolution"
-   }
-  },
-  {
-   "day": "09",
-   "start": "17:45",
-   "end": "18:00",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Canto comunitario · Apertura del portal",
-    "en": "Community chant · Opening the portal"
-   },
-   "desc": {
-    "es": "One family · One blood · One tribe · One humankind.",
-    "en": "One family · One blood · One tribe · One humankind."
-   },
-   "kicker": {
-    "es": "Grand Opening · The Future of Human Evolution",
-    "en": "Grand Opening · The Future of Human Evolution"
-   }
-  },
-  {
-   "day": "09",
-   "start": "18:00",
+   "start": "17:25",
    "end": "18:10",
    "track": "arena",
    "venue": {
@@ -472,12 +388,16 @@
    },
    "access": "open",
    "title": {
-    "es": "Corte oficial del listón",
-    "en": "Official ribbon-cutting"
+    "es": "Acto oficial y bienvenida institucional",
+    "en": "Official opening & institutional welcome"
+   },
+   "people": {
+    "es": "Jorge Portilla · Aide Pastrana · autoridades invitadas",
+    "en": "Jorge Portilla · Aide Pastrana · invited officials"
    },
    "desc": {
-    "es": "Acto II · Con las autoridades locales.",
-    "en": "Act II · With local authorities."
+    "es": "Acto II · Apertura oficial e institucional.",
+    "en": "Act II · Official and institutional opening."
    },
    "kicker": {
     "es": "Grand Opening · The Future of Human Evolution",
@@ -487,49 +407,7 @@
   {
    "day": "09",
    "start": "18:10",
-   "end": "18:20",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Innovation City · Entrega de llaves",
-    "en": "Innovation City · Keys"
-   },
-   "desc": {
-    "es": "Entrega simbólica, Memorándum y Manifiesto.",
-    "en": "Symbolic handover, Memorandum and Manifesto."
-   },
-   "kicker": {
-    "es": "Grand Opening · The Future of Human Evolution",
-    "en": "Grand Opening · The Future of Human Evolution"
-   }
-  },
-  {
-   "day": "09",
-   "start": "18:20",
-   "end": "18:45",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Palabras de las autoridades",
-    "en": "Official remarks"
-   },
-   "kicker": {
-    "es": "Grand Opening · The Future of Human Evolution",
-    "en": "Grand Opening · The Future of Human Evolution"
-   }
-  },
-  {
-   "day": "09",
-   "start": "18:45",
-   "end": "19:15",
+   "end": "18:35",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -540,9 +418,13 @@
     "es": "Tulum Innovation Fest — Past, Present & Future",
     "en": "Tulum Innovation Fest — Past, Present & Future"
    },
+   "people": {
+    "es": "Fundadores · equipo · aliados · comunidades",
+    "en": "Founders · team · partners · communities"
+   },
    "desc": {
-    "es": "Historia, visión, fundadores, equipo, aliados, patrocinadores y comunidades.",
-    "en": "History, vision, founders, team, partners, sponsors and communities."
+    "es": "Acto III · Historia y visión del festival.",
+    "en": "Act III · The festival's story and vision."
    },
    "kicker": {
     "es": "Grand Opening · The Future of Human Evolution",
@@ -551,8 +433,31 @@
   },
   {
    "day": "09",
-   "start": "19:15",
-   "end": "19:40",
+   "start": "18:35",
+   "end": "18:50",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Innovation City — Vision & Manifesto",
+    "en": "Innovation City — Vision & Manifesto"
+   },
+   "desc": {
+    "es": "The Future Is for Everyone.",
+    "en": "The Future Is for Everyone."
+   },
+   "kicker": {
+    "es": "Grand Opening · The Future of Human Evolution",
+    "en": "Grand Opening · The Future of Human Evolution"
+   }
+  },
+  {
+   "day": "09",
+   "start": "18:50",
+   "end": "19:15",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -568,8 +473,8 @@
     "en": "Luis Miguel Ramírez Ruggeberg"
    },
    "desc": {
-    "es": "Acto III · Realidad, espacio e información cuántica.",
-    "en": "Act III · Reality, space and quantum information."
+    "es": "Acto IV · The Future of Human Evolution.",
+    "en": "Act IV · The Future of Human Evolution."
    },
    "kicker": {
     "es": "Grand Opening · The Future of Human Evolution",
@@ -579,8 +484,8 @@
   },
   {
    "day": "09",
-   "start": "19:40",
-   "end": "20:10",
+   "start": "19:15",
+   "end": "19:35",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -588,16 +493,12 @@
    },
    "access": "open",
    "title": {
-    "es": "AYAGENE — Beyond the Limits of Consciousness",
-    "en": "AYAGENE — Beyond the Limits of Consciousness"
+    "es": "Beyond the Limits of Consciousness · Film Teaser & Keynote",
+    "en": "Beyond the Limits of Consciousness · Film Teaser & Keynote"
    },
    "people": {
-    "es": "Christopher William Mahne — Tiger",
-    "en": "Christopher William Mahne — Tiger"
-   },
-   "desc": {
-    "es": "Teaser, transformación interior, biotecnología e innovación disruptiva.",
-    "en": "Film teaser, inner transformation, biotechnology and disruptive innovation."
+    "es": "Christopher William Mahne — Tiger · AYAGENE",
+    "en": "Christopher William Mahne — Tiger · AYAGENE"
    },
    "kicker": {
     "es": "Grand Opening · The Future of Human Evolution",
@@ -606,8 +507,8 @@
   },
   {
    "day": "09",
-   "start": "20:10",
-   "end": "21:00",
+   "start": "19:35",
+   "end": "20:15",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -615,8 +516,8 @@
    },
    "access": "open",
    "title": {
-    "es": "ADAPT OR DIE — The Future is Now",
-    "en": "ADAPT OR DIE — The Future is Now"
+    "es": "Adapt or Die — The Future Is Now",
+    "en": "Adapt or Die — The Future Is Now"
    },
    "people": {
     "es": "Scott Page",
@@ -634,8 +535,8 @@
   },
   {
    "day": "09",
-   "start": "21:00",
-   "end": "21:30",
+   "start": "20:15",
+   "end": "20:30",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -643,12 +544,12 @@
    },
    "access": "open",
    "title": {
-    "es": "Transición musical",
-    "en": "Musical transition"
+    "es": "Transición musical y técnica",
+    "en": "Musical & technical transition"
    },
    "desc": {
-    "es": "Acto IV · Networking y preparación técnica.",
-    "en": "Act IV · Networking and technical preparation."
+    "es": "Acto V · The Celebration.",
+    "en": "Act V · The Celebration."
    },
    "kicker": {
     "es": "Grand Opening · The Future of Human Evolution",
@@ -657,8 +558,8 @@
   },
   {
    "day": "09",
-   "start": "21:30",
-   "end": "23:00",
+   "start": "20:30",
+   "end": "22:00",
    "track": "night",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -666,16 +567,16 @@
    },
    "access": "open",
    "title": {
+    "es": "Pink Floyd Music Experience",
+    "en": "Pink Floyd Music Experience"
+   },
+   "people": {
     "es": "Scott Page — Live Experience",
     "en": "Scott Page — Live Experience"
    },
-   "people": {
-    "es": "Scott Page",
-    "en": "Scott Page"
-   },
    "desc": {
-    "es": "Pink Floyd Music Experience: música, arte, tecnología y conexión humana.",
-    "en": "Pink Floyd Music Experience: music, art, technology and human connection."
+    "es": "Música, arte, tecnología y conexión humana.",
+    "en": "Music, art, technology and human connection."
    },
    "kicker": {
     "es": "Grand Opening · The Future of Human Evolution",
@@ -685,7 +586,7 @@
   },
   {
    "day": "09",
-   "start": "23:00",
+   "start": "22:00",
    "end": "01:00",
    "track": "night",
    "venue": {
@@ -802,8 +703,8 @@
    },
    "access": "open",
    "title": {
-    "es": "Yoga en IKAL Arena",
-    "en": "Yoga at IKAL Arena"
+    "es": "Yoga Experience",
+    "en": "Yoga Experience"
    }
   },
   {
@@ -866,7 +767,7 @@
   {
    "day": "10",
    "start": "10:00",
-   "end": "12:00",
+   "end": "11:10",
    "track": "general",
    "venue": {
     "es": "IKAL Arena",
@@ -874,8 +775,8 @@
    },
    "access": "open",
    "title": {
-    "es": "Recepción, networking y activaciones",
-    "en": "Reception, networking & activations"
+    "es": "Ambient DJ Set · Música y networking",
+    "en": "Ambient DJ Set · Music & networking"
    },
    "people": {
     "es": "Gorka · powered by TEKIO · Holbox Innovation City",
@@ -926,6 +827,29 @@
   },
   {
    "day": "10",
+   "start": "11:10",
+   "end": "12:00",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Tulum Despierta — Live Interviews & Conversations",
+    "en": "Tulum Despierta — Live Interviews & Conversations"
+   },
+   "people": {
+    "es": "Entrevista ReFi: Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum",
+    "en": "ReFi interview: Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum"
+   },
+   "kicker": {
+    "es": "Pilar de regeneración",
+    "en": "Regeneration pillar"
+   }
+  },
+  {
+   "day": "10",
    "start": "11:15",
    "end": "12:15",
    "track": "wt",
@@ -945,31 +869,8 @@
   },
   {
    "day": "10",
-   "start": "11:30",
-   "end": "11:50",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "¿Qué es la regeneración? ¿Qué es ReFi?",
-    "en": "What Is Regeneration? What Is ReFi?"
-   },
-   "desc": {
-    "es": "Conversación de El Faro integrada con el panel Despertando el Nuevo Tulum, en colaboración con Tulum Despierta.",
-    "en": "El Faro conversation integrated with the Awakening the New Tulum panel, in collaboration with Tulum Despierta."
-   },
-   "kicker": {
-    "es": "Pilar de regeneración",
-    "en": "Regeneration pillar"
-   }
-  },
-  {
-   "day": "10",
    "start": "12:00",
-   "end": "12:30",
+   "end": "12:15",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -977,12 +878,12 @@
    },
    "access": "open",
    "title": {
-    "es": "Diálogo institucional · Tulum, regulación e innovación",
-    "en": "Institutional dialogue · Tulum, regulation & innovation"
+    "es": "Innovation City — The Future Is for Everyone",
+    "en": "Innovation City — The Future Is for Everyone"
    },
-   "desc": {
-    "es": "Autoridades, turismo y ecosistema empresarial.",
-    "en": "Public officials, tourism and the business ecosystem."
+   "people": {
+    "es": "Iván Baray",
+    "en": "Iván Baray"
    }
   },
   {
@@ -1012,6 +913,25 @@
    "day": "10",
    "start": "12:15",
    "end": "13:00",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "From Law to Technology · The Legal Framework of the New Economy",
+    "en": "From Law to Technology · The Legal Framework of the New Economy"
+   },
+   "people": {
+    "es": "Alan Santana · Jesús Contreras Licea",
+    "en": "Alan Santana · Jesús Contreras Licea"
+   }
+  },
+  {
+   "day": "10",
+   "start": "12:15",
+   "end": "13:00",
    "track": "wt",
    "venue": {
     "es": "IKAL Arena · Whale Tank",
@@ -1025,25 +945,6 @@
    "people": {
     "es": "Equipo BLUR",
     "en": "BLUR team"
-   }
-  },
-  {
-   "day": "10",
-   "start": "12:33",
-   "end": "13:13",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "LegalTech, Crowdfunding y Capital para Innovar",
-    "en": "LegalTech, Crowdfunding & Capital for Innovation"
-   },
-   "people": {
-    "es": "Jesús Contreras Licea · Elo Cadenas",
-    "en": "Jesús Contreras Licea · Elo Cadenas"
    }
   },
   {
@@ -1072,6 +973,25 @@
   {
    "day": "10",
    "start": "13:00",
+   "end": "13:35",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Money in Motion · Stablecoins, Payments & Adoption",
+    "en": "Money in Motion · Stablecoins, Payments & Adoption"
+   },
+   "people": {
+    "es": "Rafael Vargas Bornacini · Javier Pérez Moreno · Israel Hernández",
+    "en": "Rafael Vargas Bornacini · Javier Pérez Moreno · Israel Hernández"
+   }
+  },
+  {
+   "day": "10",
+   "start": "13:00",
    "end": "13:30",
    "track": "wt",
    "venue": {
@@ -1086,25 +1006,6 @@
    "people": {
     "es": "Alex Santana · AWS",
     "en": "Alex Santana · AWS"
-   }
-  },
-  {
-   "day": "10",
-   "start": "13:16",
-   "end": "13:56",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Money in Motion · Stablecoins, Payments & Adoption",
-    "en": "Money in Motion · Stablecoins, Payments & Adoption"
-   },
-   "people": {
-    "es": "Rafael Vargas Bornacini · Javier Pérez Moreno · Israel Hernández",
-    "en": "Rafael Vargas Bornacini · Javier Pérez Moreno · Israel Hernández"
    }
   },
   {
@@ -1124,6 +1025,25 @@
    "people": {
     "es": "Matías y mentores",
     "en": "Matías and mentors"
+   }
+  },
+  {
+   "day": "10",
+   "start": "13:35",
+   "end": "14:05",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "From Tokens to Real Assets · RWA & Tokenization",
+    "en": "From Tokens to Real Assets · RWA & Tokenization"
+   },
+   "people": {
+    "es": "Ashton Addison · Marlom Karim Contla · Héctor Sánchez Chávez · Token Honey",
+    "en": "Ashton Addison · Marlom Karim Contla · Héctor Sánchez Chávez · Token Honey"
    }
   },
   {
@@ -1151,27 +1071,8 @@
   },
   {
    "day": "10",
-   "start": "13:59",
-   "end": "14:39",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "From Tokens to Real Assets · RWA & Tokenization",
-    "en": "From Tokens to Real Assets · RWA & Tokenization"
-   },
-   "people": {
-    "es": "Ashton Addison · Marlom Karim Contla · Héctor Sánchez Chávez · Token Honey",
-    "en": "Ashton Addison · Marlom Karim Contla · Héctor Sánchez Chávez · Token Honey"
-   }
-  },
-  {
-   "day": "10",
-   "start": "14:42",
-   "end": "15:27",
+   "start": "14:05",
+   "end": "14:35",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -1213,6 +1114,44 @@
   },
   {
    "day": "10",
+   "start": "14:50",
+   "end": "15:15",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Ibiza Tech Forum & Ecosystem · Digital Twins",
+    "en": "Ibiza Tech Forum & Ecosystem · Digital Twins"
+   },
+   "people": {
+    "es": "Delegación de Ibiza Tech Forum",
+    "en": "Ibiza Tech Forum delegation"
+   }
+  },
+  {
+   "day": "10",
+   "start": "15:15",
+   "end": "16:00",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Building Tulum 3.0",
+    "en": "Building Tulum 3.0"
+   },
+   "people": {
+    "es": "Moi Zonana · Enrique Luna Rodríguez · Ana Luisa Guzmán · Edger Rodríguez · Iván Baray · Israel Hernández · Modera: Patricia de la Torre",
+    "en": "Moi Zonana · Enrique Luna Rodríguez · Ana Luisa Guzmán · Edger Rodríguez · Iván Baray · Israel Hernández · Moderator: Patricia de la Torre"
+   }
+  },
+  {
+   "day": "10",
    "start": "15:15",
    "end": "16:15",
    "track": "wt",
@@ -1228,25 +1167,6 @@
    "people": {
     "es": "Chris Roe",
     "en": "Chris Roe"
-   }
-  },
-  {
-   "day": "10",
-   "start": "15:30",
-   "end": "16:00",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Building Tulum 3.0 + Innovation City",
-    "en": "Building Tulum 3.0 + Innovation City"
-   },
-   "people": {
-    "es": "Iván Baray · Israel Hernández · Modera: Patricia (Pati) de la Torre",
-    "en": "Iván Baray · Israel Hernández · Moderator: Patricia (Pati) de la Torre"
    }
   },
   {
@@ -1283,16 +1203,16 @@
    },
    "access": "open",
    "title": {
-    "es": "Business Dating + Laughter Experience",
-    "en": "Business Dating + Laughter Experience"
+    "es": "Business Dating & Laughter Experience",
+    "en": "Business Dating & Laughter Experience"
    },
    "people": {
-    "es": "Alan, «El Rey de la Risa»",
-    "en": "Alan, the “King of Laughter”"
+    "es": "Alan Santana",
+    "en": "Alan Santana"
    },
    "desc": {
-    "es": "Encuentro rotativo de negocios y risoterapia. Abierto a la comunidad y a Whale Tank.",
-    "en": "Rotating business introductions meet laughter therapy. Open to the community and Whale Tank."
+    "es": "Experiencia de networking fuera del Main Stage: encuentro rotativo de negocios y risoterapia. Abierto a la comunidad y a Whale Tank.",
+    "en": "Networking experience off the Main Stage: rotating business introductions meet laughter therapy. Open to the community and Whale Tank."
    }
   },
   {
@@ -1565,8 +1485,8 @@
    },
    "access": "open",
    "title": {
-    "es": "Recepción, networking y activaciones",
-    "en": "Reception, networking & activations"
+    "es": "Ambient DJ Set · Música y networking",
+    "en": "Ambient DJ Set · Music & networking"
    },
    "people": {
     "es": "Gorka · powered by TEKIO · Holbox Innovation City",
@@ -1714,8 +1634,8 @@
    },
    "access": "open",
    "title": {
-    "es": "XIELTUN · Project Keynote",
-    "en": "XIELTUN · Project Keynote"
+    "es": "XIELTUN — Project Keynote",
+    "en": "XIELTUN — Project Keynote"
    },
    "people": {
     "es": "Patty Romero · Mario Behar · Marito Behar",
@@ -1743,25 +1663,6 @@
    "label": {
     "es": "12:15",
     "en": "12:15"
-   }
-  },
-  {
-   "day": "11",
-   "start": "12:30",
-   "end": "12:55",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Tulum Delegation to Ibiza · Ibiza Tech Forum",
-    "en": "Tulum Delegation to Ibiza · Ibiza Tech Forum"
-   },
-   "people": {
-    "es": "Comitiva de Ibiza Tech Forum",
-    "en": "Ibiza Tech Forum delegation"
    }
   },
   {
@@ -1798,8 +1699,8 @@
    },
    "access": "open",
    "title": {
-    "es": "Human Intelligence · Lo que la tecnología no reemplaza",
-    "en": "Human Intelligence · What Technology Cannot Replace"
+    "es": "Human Intelligence — Lo que la tecnología no puede reemplazar",
+    "en": "Human Intelligence — What Technology Cannot Replace"
    },
    "people": {
     "es": "Elena Kim · Joaquín Martínez · Naiara Porras",
@@ -1808,8 +1709,8 @@
   },
   {
    "day": "11",
-   "start": "13:23",
-   "end": "14:03",
+   "start": "13:20",
+   "end": "14:05",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -1827,8 +1728,8 @@
   },
   {
    "day": "11",
-   "start": "14:06",
-   "end": "14:51",
+   "start": "14:05",
+   "end": "14:50",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -1869,8 +1770,8 @@
   },
   {
    "day": "11",
-   "start": "14:54",
-   "end": "15:29",
+   "start": "14:50",
+   "end": "15:30",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -1882,8 +1783,8 @@
     "en": "Venture Building & Adoption"
    },
    "people": {
-    "es": "Evan Luthra · entrevista de Karen Nieves",
-    "en": "Evan Luthra · hosted by Karen Nieves"
+    "es": "Evan Luthra · Host: Karen Nieves",
+    "en": "Evan Luthra · Host: Karen Nieves"
    },
    "featured": true
   },
@@ -1959,6 +1860,25 @@
   {
    "day": "11",
    "start": "15:30",
+   "end": "16:00",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "AI Beyond the Hype",
+    "en": "AI Beyond the Hype"
+   },
+   "people": {
+    "es": "Alex Nassarius · Nik Vassev · Esteban Gorupicz",
+    "en": "Alex Nassarius · Nik Vassev · Esteban Gorupicz"
+   }
+  },
+  {
+   "day": "11",
+   "start": "15:30",
    "end": "16:30",
    "track": "faro",
    "venue": {
@@ -1985,8 +1905,8 @@
   },
   {
    "day": "11",
-   "start": "15:32",
-   "end": "16:00",
+   "start": "16:00",
+   "end": "16:30",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -1994,12 +1914,12 @@
    },
    "access": "open",
    "title": {
-    "es": "AI Beyond the Hype",
-    "en": "AI Beyond the Hype"
+    "es": "Heart Moves",
+    "en": "Heart Moves"
    },
    "people": {
-    "es": "Alex Nassarius · Nik Vassev · Esteban Gorupicz",
-    "en": "Alex Nassarius · Nik Vassev · Esteban Gorupicz"
+    "es": "Vandana Hart",
+    "en": "Vandana Hart"
    }
   },
   {
@@ -2046,29 +1966,6 @@
   },
   {
    "day": "11",
-   "start": "16:05",
-   "end": "16:30",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Heart Moves",
-    "en": "Heart Moves"
-   },
-   "people": {
-    "es": "Vandana Hart",
-    "en": "Vandana Hart"
-   },
-   "desc": {
-    "es": "Intervención especial de inteligencia humana.",
-    "en": "Human Intelligence special session."
-   }
-  },
-  {
-   "day": "11",
    "start": "16:30",
    "end": "16:45",
    "track": "arena",
@@ -2078,16 +1975,16 @@
    },
    "access": "open",
    "title": {
-    "es": "Fireside Chat · Impact Investment for Sustainable Real Estate Development",
-    "en": "Fireside Chat · Impact Investment for Sustainable Real Estate Development"
+    "es": "Impact Investment for Sustainable Real Estate Development",
+    "en": "Impact Investment for Sustainable Real Estate Development"
    },
    "people": {
-    "es": "Tania Arrayales, Vita Tulum · con Frances Pimentel, CoreHavens Network",
-    "en": "Tania Arrayales, Vita Tulum · with Frances Pimentel, CoreHavens Network"
+    "es": "Tania Arrayales, Vita Tulum · Frances Pimentel, CoreHavens Network",
+    "en": "Tania Arrayales, Vita Tulum · Frances Pimentel, CoreHavens Network"
    },
    "kicker": {
-    "es": "Pilar de regeneración",
-    "en": "Regeneration pillar"
+    "es": "El Faro en el Main Stage",
+    "en": "El Faro on the Main Stage"
    }
   },
   {
@@ -2130,50 +2027,22 @@
   },
   {
    "day": "11",
-   "start": "17:30",
-   "end": "17:45",
-   "track": "arena",
+   "start": "16:45",
+   "end": "17:30",
+   "track": "general",
    "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
+    "es": "IKAL Arena",
+    "en": "IKAL Arena"
    },
    "access": "open",
    "title": {
-    "es": "Whale Tank · Presentación de pitches",
-    "en": "Whale Tank · Pitch introduction"
-   },
-   "people": {
-    "es": "Ron Oliver · Chris Roe",
-    "en": "Ron Oliver · Chris Roe"
-   },
-   "desc": {
-    "es": "Cómo funciona el voto.",
-    "en": "How the vote works."
+    "es": "Networking · Música · Experiencias",
+    "en": "Networking · Music · Experiences"
    }
   },
   {
    "day": "11",
-   "start": "17:45",
-   "end": "18:45",
-   "track": "arena",
-   "venue": {
-    "es": "IKAL Arena · Arena Stage",
-    "en": "IKAL Arena · Arena Stage"
-   },
-   "access": "open",
-   "title": {
-    "es": "Founder Lightning Pitch · Voto público",
-    "en": "Founder Lightning Pitch · Public vote"
-   },
-   "desc": {
-    "es": "Las startups de Whale Tank presentan ante público e inversionistas, y el público vota.",
-    "en": "Whale Tank startups pitch to the audience and investors, and the audience votes."
-   },
-   "featured": true
-  },
-  {
-   "day": "11",
-   "start": "18:45",
+   "start": "17:30",
    "end": "19:00",
    "track": "arena",
    "venue": {
@@ -2182,9 +2051,18 @@
    },
    "access": "open",
    "title": {
-    "es": "Cierre de ronda y salida a La Veleta",
-    "en": "Pitch close & departure to La Veleta"
-   }
+    "es": "Whale Tank · Founder Lightning Pitch y votación pública",
+    "en": "Whale Tank · Founder Lightning Pitch & public vote"
+   },
+   "people": {
+    "es": "Ron Oliver · Chris Roe · startups",
+    "en": "Ron Oliver · Chris Roe · startups"
+   },
+   "desc": {
+    "es": "Las startups de Whale Tank presentan ante público e inversionistas, el público vota y se cierra la ronda.",
+    "en": "Whale Tank startups pitch to the audience and investors, the audience votes and the round closes."
+   },
+   "featured": true
   },
   {
    "day": "11",
@@ -2192,17 +2070,21 @@
    "end": "20:00",
    "track": "night",
    "venue": {
-    "es": "IKAL Arena",
-    "en": "IKAL Arena"
+    "es": "Calle 7 · El Agavero",
+    "en": "Calle 7 · El Agavero"
    },
    "access": "capacity",
    "title": {
-    "es": "Traslado IKAL Arena → La Veleta",
-    "en": "Transfer IKAL Arena → La Veleta"
+    "es": "Recepción de bienvenida",
+    "en": "Welcome reception"
+   },
+   "desc": {
+    "es": "Bebidas de bienvenida, degustación de mezcal y llegada de invitados desde IKAL Arena.",
+    "en": "Welcome drinks, mezcal tasting and guest arrival from IKAL Arena."
    },
    "kicker": {
-    "es": "Calle 7 · Noche de comunidades",
-    "en": "Calle 7 · Community Night"
+    "es": "Calle 7 Noche · La Veleta",
+    "en": "Calle 7 Night · La Veleta"
    }
   },
   {
@@ -2216,68 +2098,49 @@
    },
    "access": "capacity",
    "title": {
-    "es": "10 Community Pitches",
-    "en": "10 Community Pitches"
+    "es": "Panel comunitario · 10 voces de Tulum",
+    "en": "Community speakers · 10 Tulum voices"
+   },
+   "people": {
+    "es": "Fernando Córdova · Alonzo Soto (Tulum Despierta) · Shivan Dharma (Innovation City) · Narayani Golden (Yoga Music Fest México) · Teresa Castagnino (Tulum Innovation Fest) · Pamela Jramoy (33N Ventures) · Ale Bustos (ADDventures) · Carlos Torres (LIP Capital) · Amaya Balino Sanz (Angel Ventures) · Paulina de la Garza (Tienda Nube)",
+    "en": "Fernando Córdova · Alonzo Soto (Tulum Despierta) · Shivan Dharma (Innovation City) · Narayani Golden (Yoga Music Fest México) · Teresa Castagnino (Tulum Innovation Fest) · Pamela Jramoy (33N Ventures) · Ale Bustos (ADDventures) · Carlos Torres (LIP Capital) · Amaya Balino Sanz (Angel Ventures) · Paulina de la Garza (Tienda Nube)"
    },
    "desc": {
-    "es": "Diez comunidades de Tulum presentan ante el jurado de Whale Tank, inversionistas y público. Cata de mezcal, trago de bienvenida y música.",
-    "en": "Ten Tulum communities pitch to Whale Tank judges, investors and visitors. Mezcal tasting, welcome drink and music."
+    "es": "Diez ponentes, 4 minutos cada uno, y un diálogo abierto al final. Orden propuesto, sujeto a confirmación.",
+    "en": "Ten speakers, 4 minutes each, then an open conversation. Proposed order, subject to confirmation."
    },
    "kicker": {
-    "es": "Calle 7 · Noche de comunidades",
-    "en": "Calle 7 · Community Night"
+    "es": "Calle 7 Noche · La Veleta",
+    "en": "Calle 7 Night · La Veleta"
    },
    "featured": true
   },
   {
    "day": "11",
    "start": "21:00",
-   "end": "21:30",
+   "end": "22:00",
    "track": "night",
    "venue": {
-    "es": "Calle 7 · La Veleta",
-    "en": "Calle 7 · La Veleta"
+    "es": "Calle 7 · La Pizzine + RAUM",
+    "en": "Calle 7 · La Pizzine + RAUM"
    },
    "access": "capacity",
    "title": {
-    "es": "Caminata a La Pizzine y Veleta Market",
-    "en": "Walk to La Pizzine & Veleta Market"
-   },
-   "kicker": {
-    "es": "Calle 7 · Noche de comunidades",
-    "en": "Calle 7 · Community Night"
-   }
-  },
-  {
-   "day": "11",
-   "start": "21:30",
-   "end": "23:00",
-   "track": "night",
-   "venue": {
-    "es": "Calle 7 · La Pizzine",
-    "en": "Calle 7 · La Pizzine"
-   },
-   "access": "capacity",
-   "title": {
-    "es": "Pizzas para la comunidad",
-    "en": "Community pizza offer"
+    "es": "Fiesta de Calle 7",
+    "en": "Calle 7 Street Party"
    },
    "desc": {
-    "es": "Paquete especial para la comunidad del festival.",
-    "en": "A special package for the festival community."
-   },
-   "label": {
-    "es": "Desde 21:30",
-    "en": "From 21:30"
+    "es": "Recorrido por los locales del barrio, gastronomía y conexiones comunitarias.",
+    "en": "Neighborhood circuit through local venues, food and connections."
    },
    "kicker": {
-    "es": "Calle 7 · Noche de comunidades",
-    "en": "Calle 7 · Community Night"
+    "es": "Calle 7 Noche · La Veleta",
+    "en": "Calle 7 Night · La Veleta"
    }
   },
   {
    "day": "11",
-   "start": "21:30",
+   "start": "22:00",
    "end": "01:00",
    "track": "night",
    "venue": {
@@ -2286,16 +2149,20 @@
    },
    "access": "capacity",
    "title": {
-    "es": "Community Night Party",
-    "en": "Community Night Party"
+    "es": "DJs + fiesta de cierre",
+    "en": "DJs + closing party"
+   },
+   "people": {
+    "es": "Skyewalker + DJ invitado",
+    "en": "Skyewalker + guest DJ"
    },
    "desc": {
-    "es": "Música, DJs, barra y cócteles de bienvenida.",
-    "en": "Music, DJs, bar and welcome cocktails."
+    "es": "Cierre a la 01:00 o 02:00, por confirmar.",
+    "en": "Closing at 01:00 or 02:00, to be confirmed."
    },
    "kicker": {
-    "es": "Calle 7 · Noche de comunidades",
-    "en": "Calle 7 · Community Night"
+    "es": "Calle 7 Noche · La Veleta",
+    "en": "Calle 7 Night · La Veleta"
    },
    "featured": true
   },
@@ -2504,8 +2371,8 @@
    },
    "access": "open",
    "title": {
-    "es": "Recovery, activaciones y comunidad",
-    "en": "Recovery, activations & community"
+    "es": "Recovery · Extended Ambient DJ Set",
+    "en": "Recovery · Extended Ambient DJ Set"
    },
    "people": {
     "es": "Gorka · powered by TEKIO · Holbox Innovation City",
@@ -2630,7 +2497,7 @@
   {
    "day": "12",
    "start": "13:00",
-   "end": "13:25",
+   "end": "13:20",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -2638,16 +2505,12 @@
    },
    "access": "open",
    "title": {
-    "es": "The Wealth of the Future",
-    "en": "The Wealth of the Future"
+    "es": "Family Keynotes",
+    "en": "Family Keynotes"
    },
    "people": {
-    "es": "David Varela · Kabbalah Centre",
-    "en": "David Varela · Kabbalah Centre"
-   },
-   "desc": {
-    "es": "Lo que la inteligencia artificial amplifica y lo que nos toca transformar.",
-    "en": "What artificial intelligence amplifies and what we must transform."
+    "es": "Aaron Coning",
+    "en": "Aaron Coning"
    }
   },
   {
@@ -2690,6 +2553,25 @@
   },
   {
    "day": "12",
+   "start": "13:20",
+   "end": "13:40",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Family Keynotes",
+    "en": "Family Keynotes"
+   },
+   "people": {
+    "es": "Don",
+    "en": "Don"
+   }
+  },
+  {
+   "day": "12",
    "start": "14:30",
    "end": "15:00",
    "track": "arena",
@@ -2699,14 +2581,22 @@
    },
    "access": "open",
    "title": {
-    "es": "Encuentro y preparación del bloque final",
-    "en": "Gathering & final-block preparation"
+    "es": "The Wealth of the Future",
+    "en": "The Wealth of the Future"
+   },
+   "people": {
+    "es": "David Varela · Kabbalah Centre",
+    "en": "David Varela · Kabbalah Centre"
+   },
+   "desc": {
+    "es": "Lo que la inteligencia artificial amplifica y lo que nos toca transformar.",
+    "en": "What artificial intelligence amplifies and what we must transform."
    }
   },
   {
    "day": "12",
    "start": "15:00",
-   "end": "15:45",
+   "end": "15:30",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -2716,6 +2606,10 @@
    "title": {
     "es": "What Is a Startup?",
     "en": "What Is a Startup?"
+   },
+   "people": {
+    "es": "Andrés Nájera · Ale Bustos · Mario García · Modera: William Blakey",
+    "en": "Andrés Nájera · Ale Bustos · Mario García · Moderator: William Blakey"
    }
   },
   {
@@ -2729,8 +2623,12 @@
    },
    "access": "open",
    "title": {
-    "es": "Presentación del keynote internacional",
-    "en": "International keynote introduction"
+    "es": "Future Networking",
+    "en": "Future Networking"
+   },
+   "people": {
+    "es": "Jorge Benito · FuXion",
+    "en": "Jorge Benito · FuXion"
    }
   },
   {
@@ -2744,8 +2642,8 @@
    },
    "access": "open",
    "title": {
-    "es": "International Keynote",
-    "en": "International Keynote"
+    "es": "International Keynote · Transformation, Wellbeing & Global Business Community",
+    "en": "International Keynote · Transformation, Wellbeing & Global Business Community"
    },
    "people": {
     "es": "Álvaro Zúñiga · FuXion 360",
@@ -2807,8 +2705,8 @@
    },
    "access": "open",
    "title": {
-    "es": "Ceremonia de clausura · México y Perú",
-    "en": "Closing ceremony · Mexico & Peru"
+    "es": "Mexico–Peru Cultural Closing · Ceremonia de clausura",
+    "en": "Mexico–Peru Cultural Closing"
    },
    "desc": {
     "es": "Un chamán maya y un chamán de Perú celebran la unión de los territorios.",

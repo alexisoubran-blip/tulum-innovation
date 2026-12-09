@@ -1,5 +1,5 @@
 {
-  "_source": "Frances Pimentel + Sandra Ponce de León, correcciones al programa oficial, 8 dic 2026. stage: faro = El Faro · Regen & ReFi Stage; arena = Arena Stage (sesiones del pilar de regeneración).",
+  "_source": "Frances Pimentel + Sandra Ponce de León, correcciones al programa oficial, 8 dic 2026; horarios de Arena según el programa resumido del 9 dic 2026. stage: faro = El Faro · Regen & ReFi Stage; arena = Arena Stage (sesiones del pilar de regeneración).",
   "days": [
     {
       "id": "mie-09", "short": { "es": "Mié 09", "en": "Wed 09" }, "label": { "es": "Miércoles 9 de diciembre", "en": "Wednesday, December 9" },
@@ -16,9 +16,10 @@
         { "time": "11:00", "stage": "faro",
           "title": { "es": "Bienvenida a El Faro: Apertura del Espacio", "en": "El Faro Welcome" },
           "people": { "es": "Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum", "en": "Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum" } },
-        { "time": "11:30–11:50", "stage": "arena",
-          "title": { "es": "¿Qué es la regeneración? ¿Qué es ReFi?", "en": "What Is Regeneration? What Is ReFi?" },
-          "desc": { "es": "Conversación integrada con el panel Despertando el Nuevo Tulum, en colaboración con Tulum Despierta.", "en": "Conversation integrated with the Awakening the New Tulum panel, in collaboration with Tulum Despierta." } },
+        { "time": "11:10–12:00", "stage": "arena",
+          "title": { "es": "Tulum Despierta · Entrevista ReFi en vivo", "en": "Tulum Despierta · Live ReFi Interview" },
+          "people": { "es": "Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum", "en": "Frances Pimentel, CoreHavens Network · Sandra Ponce de León, ReFi Tulum" },
+          "desc": { "es": "¿Qué es la regeneración? ¿Qué es ReFi? Entrevistas y conversaciones en vivo con Tulum Despierta.", "en": "What is regeneration? What is ReFi? Live interviews and conversations with Tulum Despierta." } },
         { "time": "12:00", "stage": "faro",
           "title": { "es": "Guardians of Nature · Soluciones regenerativas del territorio", "en": "Guardians of Nature · Regenerative Solutions for the Territory" },
           "people": { "es": "Karla Acevedo, Tulum Sostenible · Gerardo Nieto, Tulum Circula · Pepe Blanco, Jardines Urbanos · Karla Gómez, Paul Watson Foundation y Community Tours Sian Ka'an · Modera: Sandra Ponce de León, ReFi Tulum", "en": "Karla Acevedo, Tulum Sostenible · Gerardo Nieto, Tulum Circula · Pepe Blanco, Jardines Urbanos · Karla Gómez, Paul Watson Foundation and Community Tours Sian Ka'an · Moderator: Sandra Ponce de León, ReFi Tulum" } },
@@ -57,7 +58,7 @@
         { "time": "12:40", "stage": "faro",
           "title": { "es": "El futuro del entorno construido", "en": "The Future of the Built Environment" },
           "people": { "es": "Florijn de Graaf, SmartHoods · Tania Arrayales, Vita Tulum · Paola Barreiro, Devuelve al Bosque la Vida · Francia Rabago, World by Hand · Modera: Frances Pimentel, CoreHavens Network", "en": "Florijn de Graaf, SmartHoods · Tania Arrayales, Vita Tulum · Paola Barreiro, Devuelve al Bosque la Vida · Francia Rabago, World by Hand · Moderator: Frances Pimentel, CoreHavens Network" } },
-        { "time": "14:06–14:51", "stage": "arena",
+        { "time": "14:05–14:50", "stage": "arena",
           "title": { "es": "Regen Tech · Tecnología para la regeneración planetaria", "en": "Regen Tech · Technology for Planetary Regeneration" },
           "people": { "es": "Jesús Escoto Faces, Waste Neutral Technologies & Petgas · Jon Wettack, SANDS · Rocío Gómez Perrusquía, MAYMA · Modera: Sandra Ponce de León, ReFi Tulum", "en": "Jesús Escoto Faces, Waste Neutral Technologies & Petgas · Jon Wettack, SANDS · Rocío Gómez Perrusquía, MAYMA · Moderator: Sandra Ponce de León, ReFi Tulum" } },
         { "time": "14:55", "stage": "faro",
