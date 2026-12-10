@@ -392,8 +392,8 @@
     "en": "Official opening & institutional welcome"
    },
    "people": {
-    "es": "Jorge Portilla · Aide Pastrana · autoridades invitadas",
-    "en": "Jorge Portilla · Aide Pastrana · invited officials"
+    "es": "Aide Pastrana · autoridades invitadas",
+    "en": "Aide Pastrana · invited officials"
    },
    "desc": {
     "es": "Acto II · Apertura oficial e institucional.",
@@ -924,8 +924,8 @@
     "en": "From Law to Technology · The Legal Framework of the New Economy"
    },
    "people": {
-    "es": "Alan Santana · Jesús Contreras Licea",
-    "en": "Alan Santana · Jesús Contreras Licea"
+    "es": "Jesús Contreras Licea",
+    "en": "Jesús Contreras Licea"
    }
   },
   {
@@ -1205,10 +1205,6 @@
    "title": {
     "es": "Business Dating & Laughter Experience",
     "en": "Business Dating & Laughter Experience"
-   },
-   "people": {
-    "es": "Alan Santana",
-    "en": "Alan Santana"
    },
    "desc": {
     "es": "Experiencia de networking fuera del Main Stage: encuentro rotativo de negocios y risoterapia. Abierto a la comunidad y a Whale Tank.",
