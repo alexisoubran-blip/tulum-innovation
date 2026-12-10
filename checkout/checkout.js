@@ -236,6 +236,28 @@
       btn.addEventListener('click', () => openDetail(p.id));
       box.appendChild(btn);
     });
+    // Gala cross-sell: the Barefoot Luxury Gala shows in every category until it ends (Thu Dec 10, 20:00–01:00 Tulum).
+    const gala = product('party-gala');
+    if (gala && gala.category !== state.category && !gala.pricePending && Date.now() < Date.parse('2026-12-11T06:00:00Z')) {
+      const [c1, c2] = colorsOf(gala);
+      const btn = el('button', 'co-pass');
+      btn.type = 'button';
+      btn.style.setProperty('--pass', c1);
+      btn.style.setProperty('--pass-2', c2);
+      const art = el('div', 'co-pass-art');
+      if (gala.content?.art) { const img = el('img'); img.src = gala.content.art; img.alt = ''; img.loading = 'lazy'; art.appendChild(img); }
+      const body = el('div');
+      body.append(el('p', 'co-pass-name', state.lang === 'es' ? 'Barefoot Luxury Gala · hoy 20:00' : 'Barefoot Luxury Gala · tonight 8 pm'));
+      body.append(el('p', 'co-pass-tag', state.lang === 'es' ? 'Rooftop de Motto by Hilton · agrégala a tu experiencia' : 'Motto by Hilton rooftop · add it to your experience'));
+      const price = el('p', 'co-pass-price');
+      price.append(el('strong', null, usd(gala.priceUsd)));
+      if (gala.priceMxn) price.append(el('span', null, mxn(gala.priceMxn)));
+      body.append(price);
+      body.append(el('span', 'co-pass-more', state.lang === 'es' ? 'Ver detalles' : 'View details'));
+      btn.append(art, body, Object.assign(el('span', 'co-pass-check'), { ariaHidden: 'true' }));
+      btn.addEventListener('click', () => { (window.dataLayer = window.dataLayer || []).push({ event: 'gala_crosssell_click', from_category: state.category }); openDetail('party-gala'); renderCats(); renderPasses(); });
+      box.appendChild(btn);
+    }
   }
 
   // ---------------------------------------------------------------- product detail
