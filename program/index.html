@@ -84,7 +84,7 @@ mark.pa-hit{background:rgba(255,122,69,.35);color:inherit;border-radius:3px;padd
   const apply = () => days.forEach((d) => {
     let n = 0;
     d.querySelectorAll('.pa-item').forEach((it) => {
-      const ok = filter === 'all' ? it.dataset.access !== 'wt' : it.dataset.track === filter;
+      const ok = filter === 'all' || it.dataset.track === filter;
       it.hidden = !ok; if (ok) n++;
     });
     d.querySelector('.pa-empty').hidden = n > 0;
