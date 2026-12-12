@@ -26,6 +26,11 @@
       .map(([k, v, c]) => `<div class="kpi ${c || ''}"><span>${k}</span><b>${v}</b></div>`).join('');
     const max = Math.max(1, ...j.ranking.map((r) => r.votes));
     $('rank').innerHTML = j.ranking.map((r) => `<tr class="${r.rank <= 5 && r.votes ? 'top' : ''}"><td>${r.rank}</td><td><b>${esc(r.name)}</b>${r.founder ? `<span class="sub">${esc(r.founder)}</span>` : ''}</td><td style="width:40%"><div class="bar"><i style="width:${Math.round(r.votes / max * 100)}%"></i></div></td><td class="num"><b>${r.votes}</b></td><td class="num">${r.pct}%</td></tr>`).join('');
+    const jr = j.jury || { voters: 0, of: 0, ranking: [], votes: [] };
+    const nm = new Map(j.startups.map((s) => [s.slug, s.name]));
+    $('juryOf').textContent = `· ${jr.voters} de ${jr.of} han votado`;
+    $('juryRank').innerHTML = jr.ranking.map((r, i) => `<tr class="${i < 5 && r.votes ? 'top' : ''}"><td>${i + 1}</td><td><b>${esc(r.name)}</b></td><td class="num"><b>${r.votes}</b></td></tr>`).join('');
+    $('juryVotes').innerHTML = jr.votes.length ? jr.votes.slice().reverse().map((v) => `<tr><td>${new Date(v.createdAt).toLocaleString('es-MX', { timeZone: 'America/Cancun' })}</td><td><b>${esc(v.name)}</b></td><td>${v.role === 'investor' ? 'Inversionista' : 'Mentor'}</td><td>${esc(v.email)}</td><td>${esc(v.phone)}</td><td>${(v.picks || []).map((p) => esc(nm.get(p) || p)).join(', ')}</td></tr>`).join('') : '<tr><td colspan="6" class="sub">Todavía no vota nadie del jurado.</td></tr>';
     drawStartups(); drawVotes();
   }
 

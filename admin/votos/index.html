@@ -79,6 +79,10 @@ tr.top td:first-child { color: var(--ember); font-weight: 700; }
   <div class="tbl"><table><thead><tr><th>#</th><th>Startup</th><th></th><th class="num">Votos</th><th class="num">% de votantes</th></tr></thead><tbody id="rank"></tbody></table></div>
   <p class="note">El público pesa 50% de la decisión; la otra mitad es la calificación de mentores e inversionistas, que se suma aparte. Los empates comparten lugar.</p>
 
+  <div class="tools"><h2>Jurado · mentores e inversionistas <small id="juryOf" class="sub"></small></h2><a class="btn" href="/vota/jurado-k7m2q9" target="_blank" rel="noopener">Link privado del jurado ↗</a></div>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Startup</th><th class="num">Votos del jurado</th></tr></thead><tbody id="juryRank"></tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>Fecha</th><th>Jurado</th><th>Rol</th><th>Correo</th><th>WhatsApp</th><th>Votó por</th></tr></thead><tbody id="juryVotes"></tbody></table></div>
+
   <div class="tools"><h2>Startups en la boleta</h2><span class="msg" id="stMsg"></span></div>
   <div class="tbl"><table class="edit"><thead><tr><th>Orden</th><th>Logo</th><th>Startup</th><th>Fundador(es)</th><th>Web</th><th>One page</th><th>Logo (ruta)</th><th>En boleta</th><th></th></tr></thead><tbody id="startups"></tbody></table></div>
   <p class="note">Edita y guarda fila por fila. Para agregar una startup, llena la última fila. La web debe empezar con https://. El logo es una ruta del sitio (/assets/…); si no tiene, se muestra su nombre.</p>
@@ -87,6 +91,6 @@ tr.top td:first-child { color: var(--ember); font-weight: 700; }
   <div class="tbl"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>Votó por</th><th>Noticias</th><th>Estado</th><th></th></tr></thead><tbody id="votes"></tbody></table></div>
   <p class="note">"Noticias" = aceptó recibir comunicación de TIF. Usa solo esos contactos para mailing. Anular un voto lo saca del conteo (se puede restaurar).</p>
 </main>
-<script src="/admin/votos/votos.js?v=1" defer></script>
+<script src="/admin/votos/votos.js?v=2" defer></script>
 </body>
 </html>
