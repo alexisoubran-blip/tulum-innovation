@@ -93,8 +93,8 @@
     "en": "Saturday 12 · Grand Finale"
    },
    "lede": {
-    "es": "Recovery day, el panel del agua, Family Keynotes, Álvaro Zúñiga, la Gran Final de Whale Tank, el cierre cultural México–Perú y la Full Tulum Party.",
-    "en": "Recovery day, the water panel, Family Keynotes, Álvaro Zúñiga, the Whale Tank Grand Final, the Mexico–Peru cultural closing and the Full Tulum Party."
+    "es": "BLUR abre el Arena a las 12:00, Family Keynotes, el panel del agua, Álvaro Zúñiga, la Gran Final de Whale Tank a las 17:00, el cierre México–Perú y la Full Tulum Party con Selva, J.Pool y Yaku Means Water.",
+    "en": "BLUR opens the Arena at 12:00, Family Keynotes, the water panel, Álvaro Zúñiga, the Whale Tank Grand Final at 17:00, the Mexico–Peru closing and the Full Tulum Party with Selva, J.Pool and Yaku Means Water."
    }
   }
  ],
@@ -2321,7 +2321,7 @@
   {
    "day": "12",
    "start": "10:00",
-   "end": "10:30",
+   "end": "12:00",
    "track": "faro",
    "venue": {
     "es": "IKAL Arena · El Faro",
@@ -2335,10 +2335,6 @@
    "desc": {
     "es": "Bienestar, comunidad y conexiones.",
     "en": "Wellbeing, community and connections."
-   },
-   "label": {
-    "es": "10:00",
-    "en": "10:00"
    }
   },
   {
@@ -2377,52 +2373,6 @@
   },
   {
    "day": "12",
-   "start": "10:30",
-   "end": "11:00",
-   "track": "faro",
-   "venue": {
-    "es": "IKAL Arena · El Faro",
-    "en": "IKAL Arena · El Faro"
-   },
-   "access": "open",
-   "title": {
-    "es": "BLUR · Inteligencia humana",
-    "en": "BLUR · Human Intelligence"
-   },
-   "desc": {
-    "es": "Conversaciones sobre recuperación y regeneración.",
-    "en": "Conversations on recovery and regeneration."
-   },
-   "label": {
-    "es": "10:30",
-    "en": "10:30"
-   }
-  },
-  {
-   "day": "12",
-   "start": "11:00",
-   "end": "12:00",
-   "track": "faro",
-   "venue": {
-    "es": "IKAL Arena · El Faro",
-    "en": "IKAL Arena · El Faro"
-   },
-   "access": "open",
-   "title": {
-    "es": "Lenses · Conversación sobre inteligencia humana",
-    "en": "Lenses · Human Intelligence Conversation"
-   },
-   "people": {
-    "es": "Barbara Lima, The Weave · Michael Lande, The Vortex Method",
-    "en": "Barbara Lima, The Weave · Michael Lande, The Vortex Method"
-   },
-   "label": {
-    "es": "11:00",
-    "en": "11:00"
-   }
-  },
-  {
-   "day": "12",
    "start": "11:00",
    "end": "13:00",
    "track": "wt",
@@ -2447,7 +2397,7 @@
   {
    "day": "12",
    "start": "12:00",
-   "end": "12:50",
+   "end": "12:30",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -2455,16 +2405,35 @@
    },
    "access": "open",
    "title": {
-    "es": "Agua en el territorio, futuros regenerativos",
-    "en": "Water in the Territory, Regenerative Futures"
+    "es": "BLUR: Intro & Lenses · Conversación sobre inteligencia humana",
+    "en": "BLUR: Intro & Lenses · Human Intelligence Conversation"
    },
    "people": {
-    "es": "Robbie Schmittner, Proyecto MAYAS · Pepe Blanco, Agua Viva Kuxa'an Ha · Olmo Torres-Talamante, MAYMA · José Urbina Bravo (Pepe Tiburón), Selvame MX · Modera: Frances Pimentel, CoreHavens Network",
-    "en": "Robbie Schmittner, Proyecto MAYAS · Pepe Blanco, Agua Viva Kuxa'an Ha · Olmo Torres-Talamante, MAYMA · José Urbina Bravo (Pepe Tiburón), Selvame MX · Moderator: Frances Pimentel, CoreHavens Network"
+    "es": "Barbara Lima, The Weave · Michael Lande, The Vortex Method",
+    "en": "Barbara Lima, The Weave · Michael Lande, The Vortex Method"
    },
-   "kicker": {
-    "es": "Pilar de regeneración",
-    "en": "Regeneration pillar"
+   "desc": {
+    "es": "Apertura del día con BLUR, que une sus conversaciones en el Arena.",
+    "en": "The day opens with BLUR, bringing its conversations to the Arena."
+   }
+  },
+  {
+   "day": "12",
+   "start": "12:00",
+   "end": "14:30",
+   "track": "faro",
+   "venue": {
+    "es": "IKAL Arena · El Faro",
+    "en": "IKAL Arena · El Faro"
+   },
+   "access": "open",
+   "title": {
+    "es": "Showcase en Arena Stage",
+    "en": "Showcase on Arena Stage"
+   },
+   "desc": {
+    "es": "El Faro sube al Arena: BLUR y el panel del agua.",
+    "en": "El Faro moves to the Arena: BLUR and the water panel."
    }
   },
   {
@@ -2492,8 +2461,8 @@
   },
   {
    "day": "12",
-   "start": "13:00",
-   "end": "13:20",
+   "start": "12:30",
+   "end": "12:50",
    "track": "arena",
    "venue": {
     "es": "IKAL Arena · Arena Stage",
@@ -2501,31 +2470,31 @@
    },
    "access": "open",
    "title": {
-    "es": "Family Keynotes",
-    "en": "Family Keynotes"
+    "es": "Future of Post-Quantum",
+    "en": "Future of Post-Quantum"
    },
    "people": {
-    "es": "Aaron Coning",
-    "en": "Aaron Coning"
+    "es": "Brandon",
+    "en": "Brandon"
    }
   },
   {
    "day": "12",
-   "start": "13:00",
-   "end": "16:00",
-   "track": "faro",
+   "start": "12:50",
+   "end": "13:10",
+   "track": "arena",
    "venue": {
-    "es": "IKAL Arena · El Faro",
-    "en": "IKAL Arena · El Faro"
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
    },
    "access": "open",
    "title": {
-    "es": "Taller regenerativo comunitario · Construyendo futuros regenerativos",
-    "en": "Community Regenerative Workshop · Building Regenerative Futures"
+    "es": "Unite Earth",
+    "en": "Unite Earth"
    },
    "people": {
-    "es": "Olmo Torres-Talamante · Frances Pimentel · Pepe Blanco",
-    "en": "Olmo Torres-Talamante · Frances Pimentel · Pepe Blanco"
+    "es": "Vish Moda · Co-Founder",
+    "en": "Vish Moda · Co-Founder"
    }
   },
   {
@@ -2549,7 +2518,26 @@
   },
   {
    "day": "12",
-   "start": "13:20",
+   "start": "13:10",
+   "end": "13:25",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Family Keynotes",
+    "en": "Family Keynotes"
+   },
+   "people": {
+    "es": "Aaron Coning",
+    "en": "Aaron Coning"
+   }
+  },
+  {
+   "day": "12",
+   "start": "13:25",
    "end": "13:40",
    "track": "arena",
    "venue": {
@@ -2564,6 +2552,29 @@
    "people": {
     "es": "Don",
     "en": "Don"
+   }
+  },
+  {
+   "day": "12",
+   "start": "13:40",
+   "end": "14:30",
+   "track": "arena",
+   "venue": {
+    "es": "IKAL Arena · Arena Stage",
+    "en": "IKAL Arena · Arena Stage"
+   },
+   "access": "open",
+   "title": {
+    "es": "Agua en el territorio, futuros regenerativos",
+    "en": "Water in the Territory, Regenerative Futures"
+   },
+   "people": {
+    "es": "Robbie Schmittner, Proyecto MAYAS · Pepe Blanco, Agua Viva Kuxa'an Ha · Olmo Torres-Talamante, MAYMA · José Urbina Bravo (Pepe Tiburón), Selvame MX · Modera: Frances Pimentel, CoreHavens Network",
+    "en": "Robbie Schmittner, Proyecto MAYAS · Pepe Blanco, Agua Viva Kuxa'an Ha · Olmo Torres-Talamante, MAYMA · José Urbina Bravo (Pepe Tiburón), Selvame MX · Moderator: Frances Pimentel, CoreHavens Network"
+   },
+   "kicker": {
+    "es": "Pilar de regeneración",
+    "en": "Regeneration pillar"
    }
   },
   {
@@ -2591,6 +2602,29 @@
   },
   {
    "day": "12",
+   "start": "14:40",
+   "end": "17:00",
+   "track": "faro",
+   "venue": {
+    "es": "IKAL Arena · El Faro",
+    "en": "IKAL Arena · El Faro"
+   },
+   "access": "open",
+   "title": {
+    "es": "Community spotlights y taller regenerativo",
+    "en": "Community spotlights & regenerative workshop"
+   },
+   "people": {
+    "es": "Olmo Torres-Talamante · Frances Pimentel · Pepe Blanco",
+    "en": "Olmo Torres-Talamante · Frances Pimentel · Pepe Blanco"
+   },
+   "label": {
+    "es": "Desde 14:40",
+    "en": "From 14:40"
+   }
+  },
+  {
+   "day": "12",
    "start": "15:00",
    "end": "15:30",
    "track": "arena",
@@ -2604,13 +2638,13 @@
     "en": "What Is a Startup?"
    },
    "people": {
-    "es": "Andrés Nájera · Ale Bustos · Mario García · Modera: William Blakey",
-    "en": "Andrés Nájera · Ale Bustos · Mario García · Moderator: William Blakey"
+    "es": "Andrés Nájera, REVU · Ale Bustos, ADDventures · Mario García · Modera: William Blakey, LATAM Impact",
+    "en": "Andrés Nájera, REVU · Ale Bustos, ADDventures · Mario García · Moderator: William Blakey, LATAM Impact"
    }
   },
   {
    "day": "12",
-   "start": "15:45",
+   "start": "15:30",
    "end": "16:00",
    "track": "arena",
    "venue": {
@@ -2619,12 +2653,12 @@
    },
    "access": "open",
    "title": {
-    "es": "Future Networking",
-    "en": "Future Networking"
+    "es": "Mente Capital",
+    "en": "Mente Capital"
    },
    "people": {
-    "es": "Jorge Benito · FuXion",
-    "en": "Jorge Benito · FuXion"
+    "es": "Mujer Capital",
+    "en": "Mujer Capital"
    }
   },
   {
@@ -2707,16 +2741,12 @@
    "desc": {
     "es": "Un chamán maya y un chamán de Perú celebran la unión de los territorios.",
     "en": "A Mayan shaman and a shaman from Peru celebrate the connection between the two lands."
-   },
-   "label": {
-    "es": "Desde 19:00",
-    "en": "From 19:00"
    }
   },
   {
    "day": "12",
    "start": "20:00",
-   "end": "01:00",
+   "end": "21:30",
    "track": "night",
    "venue": {
     "es": "IKAL Arena",
@@ -2724,20 +2754,55 @@
    },
    "access": "open",
    "title": {
+    "es": "Selva (live)",
+    "en": "Selva (live)"
+   },
+   "kicker": {
     "es": "Full Tulum Party · Grand Finale",
     "en": "Full Tulum Party · Grand Finale"
    },
+   "featured": true
+  },
+  {
+   "day": "12",
+   "start": "21:30",
+   "end": "23:30",
+   "track": "night",
+   "venue": {
+    "es": "IKAL Arena",
+    "en": "IKAL Arena"
+   },
+   "access": "open",
+   "title": {
+    "es": "J.Pool (DJ set)",
+    "en": "J.Pool (DJ set)"
+   },
+   "kicker": {
+    "es": "Full Tulum Party · Grand Finale",
+    "en": "Full Tulum Party · Grand Finale"
+   }
+  },
+  {
+   "day": "12",
+   "start": "23:30",
+   "end": "02:00",
+   "track": "night",
+   "venue": {
+    "es": "IKAL Arena",
+    "en": "IKAL Arena"
+   },
+   "access": "open",
+   "title": {
+    "es": "Yaku Means Water (hybrid set)",
+    "en": "Yaku Means Water (hybrid set)"
+   },
    "people": {
-    "es": "DJ Paul · Selva · Magnetic · Yaku Means Water",
-    "en": "DJ Paul · Selva · Magnetic · Yaku Means Water"
+    "es": "ft. Alexis Soubran (guitarra)",
+    "en": "ft. Alexis Soubran (guitar)"
    },
-   "desc": {
-    "es": "Orden y horarios de sets sujetos a dirección artística.",
-    "en": "Set order and times confirmed by the music director."
-   },
-   "label": {
-    "es": "Desde 20:00",
-    "en": "From 20:00"
+   "kicker": {
+    "es": "Full Tulum Party · Grand Finale",
+    "en": "Full Tulum Party · Grand Finale"
    },
    "featured": true
   }
