@@ -115,7 +115,7 @@ h3 { margin: 26px 0 10px; font: 600 12px Sora; letter-spacing: .14em; text-trans
     <p class="note" style="margin:0 0 12px">Cada socio entra con su liga personal a <b>/socios</b>: ve sus afiliados, cuántos boletos llevan y crea ligas nuevas (comisión estándar). No puede pagar, cambiar comisiones, apagar ligas ni ver compradores o cuentas bancarias. «Solo su equipo» ve los afiliados que creó o que le asignes en la columna Socio; «Todos» ve a toda la comunidad.</p>
     <form id="partnerForm" class="row">
       <input class="field" name="name" placeholder="Nombre del socio (ej. Shivan)" required maxlength="60">
-      <select class="field" name="scope" style="flex:0 1 220px"><option value="own">Solo su equipo</option><option value="all">Todos los afiliados</option></select>
+      <select class="field" name="scope" style="flex:0 1 220px"><option value="own">Solo su equipo</option><option value="all">Todos los afiliados</option><option value="whale">Resultados Whale Tank (solo /admin/whale-resultados)</option></select>
       <button class="btn primary" type="submit">Crear acceso</button>
     </form>
     <div class="msg" id="partnerMsg"></div>
@@ -149,6 +149,6 @@ h3 { margin: 26px 0 10px; font: 600 12px Sora; letter-spacing: .14em; text-trans
     <tbody id="payouts"></tbody>
   </table></div>
 </div>
-<script src="/admin/vendedores/vendedores.js?v=6"></script>
+<script src="/admin/vendedores/vendedores.js?v=7"></script>
 </body>
 </html>

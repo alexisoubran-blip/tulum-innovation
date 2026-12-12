@@ -34,7 +34,7 @@
     $('partnersCard').hidden = !partners;
     if (!partners) return;
     $('partners').innerHTML = partners.map((p) => `<tr class="${p.active ? '' : 'off'}"><td><b>${esc(p.name)}</b><br><small style="color:var(--faint)">${esc(p.slug)}</small></td>
-      <td><select class="field own" data-pscope="${esc(p.slug)}"><option value="own"${p.scope === 'own' ? ' selected' : ''}>Solo su equipo</option><option value="all"${p.scope === 'all' ? ' selected' : ''}>Todos</option></select></td>
+      <td><select class="field own" data-pscope="${esc(p.slug)}"><option value="own"${p.scope === 'own' ? ' selected' : ''}>Solo su equipo</option><option value="all"${p.scope === 'all' ? ' selected' : ''}>Todos</option><option value="whale"${p.scope === 'whale' ? ' selected' : ''}>Resultados Whale Tank</option></select></td>
       <td class="num">${p.affiliates}</td><td>${p.lastSeenAt ? new Date(p.lastSeenAt).toLocaleString('es-MX') : '<small style="color:var(--faint)">Nunca</small>'}</td>
       <td><button class="sw" role="switch" aria-checked="${p.active}" data-pact="${esc(p.slug)}"></button></td>
       <td><button class="btn mini" data-prot="${esc(p.slug)}">Nueva liga de acceso</button></td></tr>`).join('') || '<tr><td colspan="6" style="color:var(--faint)">Aún no hay socios con acceso.</td></tr>';

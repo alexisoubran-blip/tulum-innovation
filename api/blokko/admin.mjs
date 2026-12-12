@@ -52,6 +52,20 @@ export async function POST(request) {
   if (auth.error) return json(401, { ok: false, error: 'unauthorized', reason: auth.error });
   let body = {};
   try { body = await request.json(); } catch { return json(400, { ok: false, error: 'invalid_json' }); }
+  if (auth.role === 'partner' && auth.partner.scope === 'whale') {
+    if (body.action !== 'whale-results') return json(403, { ok: false, error: 'not_allowed', role: 'whale' });
+    try {
+      const w = await (await getWhaleVote()).adminWhale();
+      const { votes, startups, ...rest } = w; // no public voter contacts
+      return json(200, { ok: true, role: 'whale', name: auth.partner.name, ...rest,
+        jury: { ...w.jury, votes: w.jury.votes.map(({ email, phone, ...v }) => v) } });
+    } catch { return json(500, { ok: false, error: 'server_error' }); }
+  }
+  if (body.action === 'whale-results' && auth.role === 'admin') {
+    const w = await (await getWhaleVote()).adminWhale();
+    const { votes, startups, ...rest } = w;
+    return json(200, { ok: true, role: 'admin', ...rest, jury: { ...w.jury, votes: w.jury.votes.map(({ email, phone, ...v }) => v) } });
+  }
   if (auth.role === 'partner') {
     if (!PARTNER_ACTIONS.has(body.action)) return json(403, { ok: false, error: 'not_allowed', role: 'partner' });
     return runPartner(body, auth.partner);
