@@ -69,14 +69,14 @@ tr.top td:first-child { color: var(--ember); font-weight: 700; }
   <p class="err" id="loginErr"></p>
 </section>
 <main class="wrap" id="app" hidden>
-  <header><h1>Resultados Whale Tank<small id="upd"></small></h1><div style="display:flex;gap:8px"><button class="btn" id="csv" type="button">Descargar CSV</button><button class="btn" id="refresh" type="button">Actualizar</button><button class="btn" id="logout" type="button">Salir</button></div></header>
+  <header><h1>Resultados Whale Tank<small id="upd"></small></h1><div style="display:flex;gap:8px"><button class="btn" id="csv" type="button">Descargar CSV</button><button class="btn" id="refresh" type="button">Actualizar</button></div></header>
   <div class="kpis" id="kpis"></div>
 
   <h2>Calculadora del puntaje final</h2>
   <div class="ctl">
     <label>Peso del público: <b id="wPubV"></b> · jurado: <b id="wJurV"></b><input type="range" id="wPub" min="0" max="100" step="5" value="50"></label>
     <label>Dentro del jurado · inversionistas: <b id="wInvV"></b> · mentores: <b id="wMenV"></b><input type="range" id="wInv" min="0" max="100" step="5" value="50"></label>
-    <label>Cómo se compara cada grupo<select class="field" id="mode"><option value="pct">% de votantes que la eligieron (recomendado)</option><option value="borda">Posición en el ranking (Borda: 1.º = N puntos)</option><option value="share">% del total de votos del grupo</option></select></label>
+    <label>Cómo se compara cada grupo<select class="field" id="mode"><option value="pct">% de votantes que la eligieron (recomendado)</option><option value="share">% del total de votos del grupo</option></select></label>
     <label>Finalistas a resaltar<select class="field" id="topN"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
   </div>
   <p class="note" id="how"></p>
@@ -93,6 +93,6 @@ tr.top td:first-child { color: var(--ember); font-weight: 700; }
   <div class="tbl"><table><thead><tr><th>Jurado</th><th>Rol</th><th>Votó por</th><th>Hora</th></tr></thead><tbody id="jv"></tbody></table></div>
   <p class="note" id="missing"></p>
 </main>
-<script src="/admin/whale-resultados/resultados.js?v=1" defer></script>
+<script src="/admin/whale-resultados/resultados.js?v=2" defer></script>
 </body>
 </html>

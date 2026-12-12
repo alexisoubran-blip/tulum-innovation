@@ -11,8 +11,7 @@
 
   function show(err = '') { $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = err; }
   async function load() {
-    if (!tok.get()) return show();
-    const r = await fetch('/api/blokko/admin', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok.get() }, body: JSON.stringify({ action: 'whale-results' }) }).catch(() => null);
+    const r = await fetch('/api/whale-tank/results-full', { cache: 'no-store' }).catch(() => null);
     if (!r) return show('Sin conexión.');
     if (r.status === 401) { tok.set(''); return show('Clave incorrecta.'); }
     const j = await r.json().catch(() => null);
@@ -83,7 +82,7 @@
   ['mode', 'topN'].forEach((id) => $(id).addEventListener('change', () => D && draw()));
   $('loginForm').addEventListener('submit', (e) => { e.preventDefault(); tok.set($('key').value.trim()); $('key').value = ''; load(); });
   $('refresh').addEventListener('click', load);
-  $('logout').addEventListener('click', () => { tok.set(''); show(); });
+  $('logout')?.addEventListener('click', () => { tok.set(''); show(); });
   $('csv').addEventListener('click', () => D && csv());
   setInterval(() => { if (D && !document.hidden) load(); }, 60000);
   load();
