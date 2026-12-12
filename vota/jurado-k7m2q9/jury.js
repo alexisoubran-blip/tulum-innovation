@@ -4,7 +4,7 @@
   const es = () => (document.documentElement.getAttribute('data-lang') || 'es') === 'es';
   const T = (e, s) => (es() ? s : e);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const KEY = 'tifWhaleJuryVote';
+  const KEY = 'tifWhaleJuryVote2';
   const mem = { get() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
   const ERR = {
     invalid_name: ['Write your name.', 'Escribe tu nombre.'],
