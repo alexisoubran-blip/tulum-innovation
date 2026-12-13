@@ -224,6 +224,7 @@ tr.detail td { height: auto; padding: 16px; white-space: normal; background: rgb
       </div>
       <input class="field search" id="q" type="search" placeholder="Buscar nombre, correo, autorización, orden BlissCore, últimos 4…">
       <button class="btn" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>CSV</button>
+      <button class="btn" id="csv-mail" title="Compradores y asistentes con pago confirmado, sin duplicados, para el correo de gracias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Lista correo de gracias</button>
     </div>
 
     <section class="kpis" id="kpis"></section>
@@ -481,6 +482,27 @@ tr.detail td { height: auto; padding: 16px; white-space: normal; background: rgb
   ['status', 'method', 'channel', 'product'].forEach((id) => $(id).addEventListener('change', render));
   $('q').addEventListener('input', render);
   $('csv').addEventListener('click', csv);
+  // Thank-you mailing list: every paid buyer plus named attendees, one row per email (all loaded orders, ignores filters).
+  $('csv-mail').addEventListener('click', () => {
+    const seen = new Map();
+    const add = (email, name, lang, product, role, company) => {
+      const e = String(email || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return;
+      const prev = seen.get(e);
+      if (prev) { if (!prev.products.includes(product)) prev.products.push(product); return; }
+      seen.set(e, { email: e, name: name || '', first: String(name || '').trim().split(/\s+/)[0] || '', lang: lang === 'en' ? 'en' : 'es', products: [product], role, company: company || '' });
+    };
+    all.filter((s) => s.status === 'paid').forEach((s) => {
+      add(s.buyerEmail, s.buyerName, s.locale, s.passName, 'comprador', s.company);
+      (s.attendees || []).forEach((a) => add(a.email, a.name, s.locale, s.passName, 'asistente', a.startup));
+    });
+    const q = (v) => { const t = String(v ?? ''); return /[",\n;]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const rows = [...seen.values()];
+    const body = ['EMAIL,NOMBRE,PRIMER_NOMBRE,IDIOMA,PRODUCTOS,ROL,EMPRESA', ...rows.map((r) => [r.email, r.name, r.first, r.lang, r.products.join(' + '), r.role, r.company].map(q).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + body], { type: 'text/csv;charset=utf-8' }));
+    a.download = `tif2026-lista-correo-gracias-${rows.length}.csv`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => all.length && render(), 200); });
   tok.get() ? load() : showLogin();
 })();
