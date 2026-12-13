@@ -15,7 +15,7 @@ const promoCodes = [
 const setup = () => {
   const store = createMemoryStore({ passes, promoCodes });
   const blokko = { getPaymentMethods: async () => [] };
-  return { store, checkout: createCheckout({ store, blokko, env }) };
+  return { store, checkout: createCheckout({ salesClosedAt: Infinity, store, blokko, env }) };
 };
 const req = (token) => new Request('https://x.test/api', { headers: { authorization: `Bearer ${token}` } });
 
@@ -92,7 +92,7 @@ test('partner VIP network: VIP with /vende/CODE team link, team sign-ups show in
 test('partner brief: only known pages, cleans answers, emails the team, admin reads it', async () => {
   const sent = [];
   const store = createMemoryStore({ passes, promoCodes });
-  const checkout = createCheckout({ store, blokko: { getPaymentMethods: async () => [] }, env, sendEmail: async (m) => { sent.push(m); return { sent: true }; } });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: { getPaymentMethods: async () => [] }, env, sendEmail: async (m) => { sent.push(m); return { sent: true }; } });
   await assert.rejects(checkout.savePartnerBrief({ slug: 'nope', answers: { a: 'x', b: 'y' } }), /invalid_brief/);
   await assert.rejects(checkout.savePartnerBrief({ slug: 'la-fortaleza-del-tigre', answers: { origin: '  ' } }), /brief_empty/);
   const r = await checkout.savePartnerBrief({ slug: 'la-fortaleza-del-tigre', answers: { origin: 'Una historia', talk_topics: ['fractional', 'nature'], 'bad key!': 'x', offer: 'y'.repeat(5000) } });
@@ -109,7 +109,7 @@ test('partner brief: only known pages, cleans answers, emails the team, admin re
 test('terminal VA request: saved as a brief, team email carries the details, honeypot is silent', async () => {
   const sent = [];
   const store = createMemoryStore({ passes, promoCodes });
-  const checkout = createCheckout({ store, blokko: { getPaymentMethods: async () => [] }, env, sendEmail: async (m) => { sent.push(m); return { sent: true }; } });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: { getPaymentMethods: async () => [] }, env, sendEmail: async (m) => { sent.push(m); return { sent: true }; } });
   assert.deepEqual(await checkout.savePartnerBrief({ slug: 'terminal-va', answers: { business: 'Bot', website_hp: 'x' } }), { saved: true, answers: 0 });
   assert.equal(sent.length, 0);
   const r = await checkout.savePartnerBrief({ slug: 'terminal-va', answers: { business: 'Taquería <Luna>', name: 'Ana', email: 'ana@luna.mx', whatsapp: '+52 984 000 0000', terminals: '2' } });

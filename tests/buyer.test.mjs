@@ -35,7 +35,7 @@ test('email domain check: rejects domains that do not exist, fails open on DNS t
 
 test('createOrder: name in parts, confirmed email, required phone, company and invoice in the order', async () => {
   const store = createMemoryStore({ passes: [{ id: 'executive-pass', name: 'Executive', price_usd: 1500 }], rate: 18.5 });
-  const checkout = createCheckout({
+  const checkout = createCheckout({ salesClosedAt: Infinity,
     store, blokko: { async getPaymentMethods() { return []; } }, env: { ORDER_TOKEN_SECRET: 'x'.repeat(40) },
     emailDomainOk: async (e) => !e.endsWith('@gmial.con'), sendEmail: async () => ({ sent: true }),
   });

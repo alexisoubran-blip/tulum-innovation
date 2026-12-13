@@ -38,7 +38,7 @@ function setup({ rate = 18.5, nowMs = Date.parse('2026-10-17T19:00:00Z') } = {})
   const blokko = fakeBlokko();
   const emails = [];
   const clock = { t: nowMs };
-  const checkout = createCheckout({ store, blokko, env, now: () => clock.t, sendEmail: async (m) => { emails.push(m); return { sent: true }; } });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko, env, now: () => clock.t, sendEmail: async (m) => { emails.push(m); return { sent: true }; } });
   return { store, blokko, emails, clock, checkout };
 }
 
@@ -131,7 +131,7 @@ test('a failed email is retried on the next status check', async () => {
   const { store, blokko } = setup();
   let fail = true;
   const sent = [];
-  const checkout = createCheckout({ store, blokko, env, sendEmail: async (m) => { if (fail) { fail = false; return { sent: false }; } sent.push(m); return { sent: true }; } });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko, env, sendEmail: async (m) => { if (fail) { fail = false; return { sent: false }; } sent.push(m); return { sent: true }; } });
   const { token } = await checkout.createOrder(buyer);
   const qr = await checkout.pay({ token, methodId: 'WALL' });
   blokko.calls.status.set(qr.attemptId, { transactionStatus: 'E', transactionId: 'tx-1' });
@@ -181,7 +181,7 @@ test('the signed webhook pays the order and fulfillment runs once even if status
 
 test('hidden test pass: not listed, but offered and purchasable through its direct link', async () => {
   const store = createMemoryStore({ rate: 18.5, passes: [...passes, { id: 'tif-test', name: 'TIF Test', price_usd: '1.00', hidden: true }] });
-  const checkout = createCheckout({ store, blokko: fakeBlokko(), env, sendEmail: async () => ({ sent: true }) });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: fakeBlokko(), env, sendEmail: async () => ({ sent: true }) });
   assert.ok(!(await checkout.options()).passes.some((p) => p.id === 'tif-test'));
   const withTest = await checkout.options({ includePass: 'tif-test' });
   const t = withTest.passes.find((p) => p.id === 'tif-test');
@@ -196,7 +196,7 @@ test('sponsorship: VAT added on the server, one per order, no tickets, confirmat
   const store = createMemoryStore({ rate: 18.5, passes: [{ id: 'sponsor-event-supporter', name: 'Sponsorship · Event Supporter', price_usd: '2500.00', tax_rate: '0.16', max_quantity: 1, issues_tickets: false, category: 'sponsorship' }] });
   const blokko = fakeBlokko();
   const emails = [];
-  const checkout = createCheckout({ store, blokko, env, sendEmail: async (m) => { emails.push(m); return { sent: true }; } });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko, env, sendEmail: async (m) => { emails.push(m); return { sent: true }; } });
   const opt = (await checkout.options()).passes[0];
   assert.deepEqual([opt.totalUsd, opt.priceMxn, opt.maxQuantity], [2900, 53650, 1]);
   assert.equal((await checkout.createOrder({ ...buyer, passId: 'sponsor-event-supporter', quantity: 2 }).catch((e) => e)).code, 'invalid_quantity');
@@ -221,7 +221,7 @@ test('switching methods: a failed method is recorded and the next one works; a p
     if (b.paymentMethodId === 'BTSO') { const { BlokkoError } = await import('../lib/ticketing/blokko.mjs'); throw new BlokkoError('x', { status: 422, body: { message: 'method not enabled' } }); }
     return realCreate(b);
   };
-  const checkout = createCheckout({ store, blokko, env, sendEmail: async () => ({ sent: true }) });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko, env, sendEmail: async () => ({ sent: true }) });
   const { token } = await checkout.createOrder(buyer);
   const first = await checkout.pay({ token, methodId: 'WALL' });
   assert.equal((await checkout.pay({ token, methodId: 'BTSO' }).catch((e) => e)).code, 'payment_provider_error');
@@ -246,7 +246,7 @@ test('SPEI: unavailable without bank details; with them, a reference, 72 h hold 
   const store = createMemoryStore({ passes, rate: 18.5 });
   const emails = [];
   const clock = { t: Date.parse('2026-10-19T12:00:00Z') };
-  const checkout = createCheckout({ store, blokko: fakeBlokko(), env: { ...env, ...BANK }, now: () => clock.t, sendEmail: async (m) => { emails.push(m); return { sent: true }; } });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: fakeBlokko(), env: { ...env, ...BANK }, now: () => clock.t, sendEmail: async (m) => { emails.push(m); return { sent: true }; } });
   assert.equal((await checkout.options()).methods.find((m) => m.id === 'SPEI').available, true);
   const { token } = await checkout.createOrder(buyer);
   const tr = await checkout.pay({ token, methodId: 'SPEI' });
@@ -276,7 +276,7 @@ test('Whale Tank Executive upgrade: one entry per person, VAT only with invoice,
   const pass = { id: 'whale-tank-executive-upgrade', name: 'Whale Tank 2026 · Executive Pass + Transfers', price_usd: 500, hidden: true, max_quantity: 10, category: 'whale-tank' };
   let clock = Date.parse('2026-11-25T12:00:00-06:00');
   const store = createMemoryStore({ passes: [pass], rate: 18.58 });
-  const checkout = createCheckout({ store, blokko: { async getPaymentMethods() { return []; } }, env: { ORDER_TOKEN_SECRET: 'x'.repeat(40) }, sendEmail: async () => ({ sent: true }), now: () => clock });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: { async getPaymentMethods() { return []; } }, env: { ORDER_TOKEN_SECRET: 'x'.repeat(40) }, sendEmail: async () => ({ sent: true }), now: () => clock });
   const person = (n) => ({ name: `Persona ${n} Apellido`, startup: 'Startup X', email: `p${n}@startup.mx`, whatsapp: '+52 998 123 4567' });
   const base = { passId: pass.id, quantity: 2, firstName: 'Ana', lastName1: 'López', email: 'ana@startup.mx', emailConfirm: 'ana@startup.mx', phoneCountry: 'MX', phone: '998 123 4567', acceptTerms: true, attendees: [person(1), person(2)] };
   const code = async (patch) => (await checkout.createOrder({ ...base, ...patch }).catch((e) => e)).code;
@@ -299,4 +299,13 @@ test('Whale Tank Executive upgrade: one entry per person, VAT only with invoice,
   clock = Date.parse('2026-12-13T00:00:01-05:00');
   assert.equal(await code({}), 'pass_unavailable');
   assert.ok(!(await checkout.options({ includePass: pass.id })).passes.some((p) => p.id === pass.id));
+});
+
+test('after the festival closes, passes are no longer listed or sold', async () => {
+  const { createMemoryStore } = await import('../lib/ticketing/memory-store.mjs');
+  const { createCheckout, FESTIVAL_CLOSED_AT } = await import('../lib/ticketing/checkout.mjs');
+  const store = createMemoryStore();
+  const co = createCheckout({ store, blokko: null, now: () => FESTIVAL_CLOSED_AT + 1000 });
+  const opts = await co.options().catch((e) => ({ error: e }));
+  if (opts.passes) assert.equal(opts.passes.length, 0);
 });

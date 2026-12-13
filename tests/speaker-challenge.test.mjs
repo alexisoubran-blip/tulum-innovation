@@ -54,7 +54,7 @@ function setup() {
     async getPaymentByMerchantTransactionId() { return { transactionStatus: 'P' }; },
   };
   const cards = createClient(configFromEnv({ BLISSCORE_AFFILIATE_CODE: 'AFF-001-SANDBOX' }), { fetchImpl: fakeFetch([]), timeoutMs: 50 });
-  const checkout = createCheckout({ store, blokko, cards, env, now: () => NOW, sendEmail: async () => ({ sent: true }) });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko, cards, env, now: () => NOW, sendEmail: async () => ({ sent: true }) });
   return { store, checkout, intents };
 }
 
@@ -125,7 +125,7 @@ const PAY = { holder: 'Titular Prueba', clabe: '002010077777777771' };
 
 test('community self-serve code: create, validate, one per email, applies 10%, kept out of speaker ranking', async () => {
   const store = createMemoryStore({ passes, promoCodes });
-  const checkout = createCheckout({ store, blokko: null, env, now: () => NOW });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => NOW });
   await bought(store, 'lu@mail.com');
   const made = await checkout.createCommunityCode({ name: 'Lu Pérez', email: 'Lu@Mail.com', phone: '+52 984 123 4567', code: 'ignored-by-system', ...PAY });
   assert.match(made.code, /^LU\d{3}$/); // generated: first name + 3 digits, typed code ignored
@@ -145,7 +145,7 @@ test('community self-serve code: create, validate, one per email, applies 10%, k
 
 test('seller control: admin creates seller, sets commission, records payouts against pending', async () => {
   const store = createMemoryStore({ passes, promoCodes });
-  const checkout = createCheckout({ store, blokko: null, env, now: () => NOW });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => NOW });
   const s = await checkout.adminCreateSeller({ name: 'Emanuele', commissionPct: 10 });
   assert.equal(s.code, 'EMANUELE10');
   await assert.rejects(checkout.adminCreateSeller({ name: 'Otro', code: 'EMANUELE10' }), (e) => e.code === 'code_taken');
@@ -165,7 +165,7 @@ test('seller control: admin creates seller, sets commission, records payouts aga
 
 test('sellers: every product is credited (discount only on passes), tickets count festival passes only, lookup by email', async () => {
   const store = createMemoryStore({ passes: [...passes, { id: 'innovation-mezcal', name: 'Mezcal', price_usd: '38.75', price_mxn: '720.00', category: 'merch', issues_tickets: false }], rate: 18.5, promoCodes });
-  const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => 777 });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => NOW, codeNumber: () => 777 });
   await bought(store, 'lau@mail.com');
   const made = await checkout.createCommunityCode({ name: 'Lau Miller', email: 'lau@mail.com', phone: '+52 984 123 4567', ...PAY });
   assert.equal(made.code, 'LAU777');
@@ -199,7 +199,7 @@ test('sellers: bank details are required at sign-up (valid CLABE or abroad), add
   assert.equal(validClabe('002010077777777772'), false);
   const store = createMemoryStore({ passes, rate: 18.5, promoCodes });
   const nums = [482, 482, 315, 9001];
-  const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => nums.shift() ?? 555 });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => NOW, codeNumber: () => nums.shift() ?? 555 });
   await store.createPromoCode({ code: 'ANA482', speaker_name: 'Otra Ana', email: 'otra@mail.com', tier: 'Comunidad' }); // collision -> system picks another number
   const base = { name: 'Ana López', email: 'ana@mail.com', phone: '+52 984 111 2222', pillar: 'party' };
   await bought(store, 'ana@mail.com', 'tom@mail.com');
@@ -228,7 +228,7 @@ test('sellers: bank details are required at sign-up (valid CLABE or abroad), add
 test('VIP Ambassador Network: team link credits the VIP, 5% override on direct team sales only, no pay for sign-ups', async () => {
   const store = createMemoryStore({ passes, rate: 18.5, promoCodes });
   const nums = [101, 202, 303, 404];
-  const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => nums.shift() ?? 999 });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => NOW, codeNumber: () => nums.shift() ?? 999 });
   const boss = await checkout.adminCreateSeller({ name: 'Vera VIP', code: 'VERA', vip: true });
   assert.equal(boss.vip, true);
   assert.match(boss.teamUrl, /\/vende\/VERA$/);
@@ -276,7 +276,7 @@ test('ambassador flow: referral link → purchase → buyer becomes ambassador c
   const store = createMemoryStore({ passes, rate: 18.5, promoCodes: [] });
   const mails = [];
   let n = 100;
-  const checkout = createCheckout({ store, blokko: null, env, now: () => NOW, codeNumber: () => n++, sendEmail: async (m) => { mails.push(m); return { sent: true }; } });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => NOW, codeNumber: () => n++, sendEmail: async (m) => { mails.push(m); return { sent: true }; } });
   const buy = async (email, name, code, passId = 'business-pass') => {
     const o = await checkout.createOrder({ ...buyer, passId, email, name, promoCode: code, businessName: 'Mi Negocio', businessAddress: 'Av. Tulum 100, Tulum' });
     const { order } = await store.markOrderPaid(o.order.orderId, { provider: 'manual', providerReference: email, paidAt: new Date(NOW).toISOString() });
