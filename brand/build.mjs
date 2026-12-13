@@ -36,7 +36,7 @@ export async function buildBrand(){
       <button class="tif-menu-toggle" type="button" aria-controls="tif-navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
       <nav class="tif-navigation" id="tif-navigation" aria-label="Main navigation">${nav(route)}${social('tif-social tif-social-nav')}${language}</nav>
       <a class="tif-schedule-button" href="/program"${route==='/program'?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>${bi('Schedule','Horario')}</span></a>
-      <a class="tif-ticket-button" href="/tickets">${bi('Get tickets','Boletos')}</a>
+      <a class="tif-ticket-button" href="/#tif2027">${bi('TIF 2027','TIF 2027')}</a>
     </header>${sections}`;
     html=html.replace(oldHeader,header);
     const oldFooter=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0]||'';
