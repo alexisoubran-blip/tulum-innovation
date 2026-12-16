@@ -1,0 +1,46 @@
+/* /2027 and /2026 edition pages · TIF 2027 look (deep teal + neon lime) */
+.ed-page{--lime:#D6FF3D;--ink:#00080B;--paper:#F2F1EA;--muted:rgba(242,241,234,.72);--line:rgba(242,241,234,.14);margin:0;background:var(--ink);color:var(--paper);font-family:Sora,system-ui,sans-serif}
+.ed-main{padding-top:calc(var(--tif-header-h,88px) + 8px)}
+.ed-wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.ed-hero{padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px);background:radial-gradient(70% 80% at 85% 0%,rgba(214,255,61,.14),transparent 60%),radial-gradient(80% 90% at 0% 100%,rgba(12,54,64,.9),transparent 65%)}
+.ed-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:center}
+.ed-k{margin:0 0 14px;font:700 .74rem/1.2 Sora,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--lime)}
+.ed-page h1{margin:0;font:400 clamp(2.6rem,7vw,5.6rem)/.98 "Bruno Ace",Sora,sans-serif;letter-spacing:-.01em}
+.ed-page h1 em,.ed-page h2 em{font-style:normal;color:var(--lime)}
+.ed-page h2{margin:0 0 16px;font:400 clamp(1.6rem,3.4vw,2.6rem)/1.08 "Bruno Ace",Sora,sans-serif}
+.ed-date{margin:18px 0 0;font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:600;letter-spacing:.04em}
+.ed-lede,.ed-page p{color:var(--muted);font-size:1.02rem;line-height:1.65;max-width:62ch}
+.ed-lede{margin:18px 0 0}
+.ed-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ed-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:52px;padding:0 1.5rem;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.ed-btn:hover{background:#E3FF6E;transform:translateY(-1px)}
+.ed-btn.ghost{background:transparent;color:var(--paper);border:1px solid rgba(242,241,234,.35)}
+.ed-btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.ed-art{display:block;border-radius:22px;overflow:hidden;border:1px solid rgba(214,255,61,.35);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.ed-art img{display:block;width:100%;height:auto}
+.ed-sec{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.ed-facts,.ed-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:0;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ed-stats{grid-template-columns:repeat(3,1fr)}
+.ed-facts>div,.ed-stats>div{background:var(--ink);padding:22px 22px 24px}
+.ed-facts dt,.ed-stats dt{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ed-facts dd{margin:8px 0 0;font:400 1.25rem/1.2 "Bruno Ace",Sora,sans-serif;color:var(--paper)}
+.ed-stats>div{display:flex;flex-direction:column-reverse;gap:6px}
+.ed-stats dd{margin:0;font:400 clamp(2rem,4vw,3.2rem)/1 "Bruno Ace",Sora,sans-serif;color:var(--lime)}
+.ed-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.ed-two .ed-btn{margin-top:10px}
+.ed-note{font-size:.85rem!important;opacity:.75}
+.ed-fin,.ed-reels,.ed-links{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.ed-fin{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ed-fin a,.ed-reels a,.ed-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;color:var(--paper);text-decoration:none;font-weight:600;transition:border-color .2s,background .2s}
+.ed-fin a:hover,.ed-reels a:hover,.ed-links a:hover{border-color:var(--lime);background:rgba(214,255,61,.06)}
+.ed-fin span{font-size:.78rem;color:var(--lime);font-weight:600}
+.ed-reels,.ed-links{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.ed-spons{color:var(--paper)!important;font-size:1.05rem!important;line-height:1.9!important;max-width:none!important}
+.ed-faq{display:grid;gap:10px;margin-top:22px}
+.ed-faq details{border:1px solid var(--line);border-radius:14px;padding:0 20px;background:rgba(242,241,234,.02)}
+.ed-faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;color:var(--paper);display:flex;justify-content:space-between;gap:12px}
+.ed-faq summary::after{content:"+";color:var(--lime);font-size:1.3rem;line-height:1}
+.ed-faq details[open] summary::after{content:"–"}
+.ed-faq summary::-webkit-details-marker{display:none}
+.ed-faq details p{margin:0 0 18px}
+@media(max-width:900px){.ed-hero-grid,.ed-two{grid-template-columns:1fr}.ed-facts{grid-template-columns:1fr 1fr}.ed-stats{grid-template-columns:1fr 1fr}}

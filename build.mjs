@@ -42,6 +42,9 @@ await cp("health", "dist/health", { recursive: true });
 await cp("admin", "dist/admin", { recursive: true });
 await cp("checkout", "dist/checkout", { recursive: true });
 await cp("boleto", "dist/boleto", { recursive: true });
+await cp("2027", "dist/2027", { recursive: true }); // TIF 2027 edition page (GEO)
+await cp("2026", "dist/2026", { recursive: true }); // TIF 2026 recap archive (GEO)
+await cp("edicion", "dist/edicion", { recursive: true });
 await cp("sitemap.xml", "dist/sitemap.xml");
 await cp("robots.txt", "dist/robots.txt");
 
@@ -49,7 +52,7 @@ await cp("robots.txt", "dist/robots.txt");
 // their existing absolute URLs so subpages and the approved design stay intact.
 const source = await readFile("home-v2/index.html", "utf8");
 const canonical = "https://www.tuluminnovationfest.com/";
-const description = "Join founders, investors, creators and technology leaders in Tulum from December 9-12, 2026 for four days of innovation, capital, culture and meaningful connection.";
+const description = "Save the date: Tulum Innovation Fest 2027, Living in the Now, December 7–12, 2027 in Tulum, Mexico. Founders Pass on sale at USD 100. TIF 2026 (December 9–12, IKAL Arena) recap, Whale Tank finalists and highlights.";
 const home = source
   .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="description" content="${description}" />`)

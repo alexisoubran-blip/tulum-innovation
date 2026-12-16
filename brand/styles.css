@@ -308,3 +308,7 @@ html:has(.wt-page){scroll-padding-top:158px}
 .tif-archive>div>a:hover,.tif-archive>div>a[aria-current=page]{background:rgba(214,255,61,.1);color:var(--tif-accent)}
 @media(max-width:1280px){.tif-archive>summary{min-height:48px;font-size:.85rem;border-bottom:1px solid var(--tif-line)}.tif-archive>div{position:static;transform:none;border:0;background:none;box-shadow:none;padding:0 0 8px 12px}.tif-archive>div>a{font-size:.78rem}}
 @media(max-width:640px){.tif-page .tif-schedule-button{display:none}}
+
+.tif-edition-bar{position:relative;z-index:40;margin:calc(var(--tif-header-h,88px) + 6px) auto 0;width:min(1200px,calc(100% - 32px));display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border:1px solid rgba(214,255,61,.3);border-radius:12px;background:rgba(0,8,11,.85);color:rgba(242,241,234,.8);font:500 .78rem/1.4 var(--tif-body)}
+.tif-edition-bar a{color:var(--tif-lime);font-weight:700;text-decoration:none;white-space:nowrap}
+.tif-edition-bar+*{margin-top:0}
