@@ -1,7 +1,7 @@
 .tif-site-header,.tif-site-header *,.tif-site-footer,.tif-site-footer *,.tif-section-nav,.tif-section-nav *{box-sizing:border-box}.tif-ticket-button,.tif-lang-switch{white-space:nowrap}
 @import url('https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap');
 /* Shared visual language, derived from the approved homepage. */
-:root{--tif-ink:#00080b;--tif-paper:#f2f1ea;--tif-orange:#d14414;--tif-accent:#e97a43;--tif-line:rgba(242,241,234,.18);--tif-display:'Bruno Ace','Sora',system-ui,sans-serif;--tif-body:'Sora',system-ui,sans-serif}
+:root{--tif-ink:#00080b;--tif-paper:#f2f1ea;--tif-orange:#d14414;--tif-accent:#d6ff3d;--tif-lime:#d6ff3d;--tif-line:rgba(242,241,234,.18);--tif-display:'Bruno Ace','Sora',system-ui,sans-serif;--tif-body:'Sora',system-ui,sans-serif}
 body.tif-page{--display:var(--tif-display);--serif:var(--tif-display);--sans:var(--tif-body);--body:var(--tif-body);--editorial:var(--tif-body);--ember:var(--tif-orange);--acid:var(--tif-accent);--header:88px;margin:0;min-width:320px;font-family:var(--tif-body);text-rendering:optimizeLegibility}
 body.tif-page h1,body.tif-page h2,body.tif-page h3,body.tif-page h4,body.tif-page h1 em,body.tif-page h2 em,body.tif-page h3 em{font-family:var(--tif-display)!important;font-style:normal!important;font-weight:400;text-wrap:balance}
 body.tif-page h1 em,body.tif-page h2 em{color:var(--tif-accent);text-transform:uppercase}
@@ -293,3 +293,18 @@ html:has(.wt-page){scroll-padding-top:158px}
 @media(min-width:721px){.wt-page .wt-brand-header .wt-brand-lockup{min-width:max-content}}
 @media(min-width:721px) and (max-width:1440px){.wt-page .wt-brand-header .tif-arkangeles{width:92px !important}.wt-page .wt-brand-header .tif-brand img{max-width:120px}}
 @media(min-width:1281px) and (max-width:1420px){.wt-page .wt-brand-header{gap:14px}.wt-page .tif-navigation{gap:11px}.wt-page .tif-navigation>a{letter-spacing:.06em}}
+
+/* TIF 2027 look: neon lime primary action, TIF 2026 archive menu */
+.tif-page .tif-ticket-button{background:var(--tif-lime)!important;color:var(--tif-ink)!important;box-shadow:0 10px 34px -10px rgba(214,255,61,.5)!important}
+.tif-page .tif-ticket-button:hover{background:#e3ff6e!important}
+.tif-archive{position:relative}
+.tif-archive>summary{display:flex;align-items:center;gap:.35rem;min-height:44px;list-style:none;cursor:pointer;color:rgba(242,241,234,.74);font:500 .65rem/1.4 var(--tif-body);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tif-archive>summary::-webkit-details-marker{display:none}
+.tif-archive>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.tif-archive[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.tif-archive>summary:hover,.tif-archive[data-current]>summary{color:var(--tif-accent)}
+.tif-archive>div{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:190px;display:flex;flex-direction:column;padding:8px;border:1px solid var(--tif-line);border-radius:14px;background:rgba(0,8,11,.97);backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:60}
+.tif-archive>div>a{padding:.7rem .85rem;border-radius:9px;color:rgba(242,241,234,.8);font:500 .68rem/1.3 var(--tif-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.tif-archive>div>a:hover,.tif-archive>div>a[aria-current=page]{background:rgba(214,255,61,.1);color:var(--tif-accent)}
+@media(max-width:1280px){.tif-archive>summary{min-height:48px;font-size:.85rem;border-bottom:1px solid var(--tif-line)}.tif-archive>div{position:static;transform:none;border:0;background:none;box-shadow:none;padding:0 0 8px 12px}.tif-archive>div>a{font-size:.78rem}}
+@media(max-width:640px){.tif-page .tif-schedule-button{display:none}}

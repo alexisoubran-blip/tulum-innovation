@@ -74,3 +74,6 @@
   addEventListener('load',schedule);addEventListener('resize',schedule);
   new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang','lang']});
 })();
+// TIF 2026 archive menu: close on outside click or Escape.
+document.addEventListener('click',e=>{document.querySelectorAll('.tif-archive[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.tif-archive[open]').forEach(d=>d.removeAttribute('open'))});
