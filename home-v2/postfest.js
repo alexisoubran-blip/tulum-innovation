@@ -38,7 +38,7 @@
   const setKind = (k) => {
     form.dataset.k = k; tog.dataset.k = k;
     $$('button', tog).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
-    $$('.pf-pitch', form).forEach((p) => (p.hidden = p.dataset.p !== k));
+    $$('.pf-pitch, .pf-buy', form).forEach((p) => (p.hidden = p.dataset.p !== k));
   };
   $$('button', tog).forEach((b) => b.addEventListener('click', () => setKind(b.dataset.k)));
   if (location.hash === '#sponsor') setKind('sponsor');

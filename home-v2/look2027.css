@@ -23,3 +23,7 @@
 .tif-page .tif-ticket-button, .tif-ticket-button { background:var(--lime) !important; color:#00080B !important; box-shadow:0 10px 34px -10px rgba(214,255,61,.5) !important; }
 .cx-dive-core { background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),rgba(214,255,61,.95) 45%,#8FD62A 100%); color:#00080B; box-shadow:0 0 30px rgba(214,255,61,.45); }
 @keyframes cx-tap { from { box-shadow:0 0 0 0 rgba(214,255,61,.6); } to { box-shadow:0 0 0 30px rgba(214,255,61,0); } }
+.pf-fp-link { display:block; text-decoration:none; color:inherit; max-width:340px; }
+.pf-buy { display:flex; justify-content:center; align-items:center; gap:.4rem; margin:0 0 1.1rem; padding:1rem 1.2rem; border-radius:999px; background:var(--lime); color:#00080B; font:700 1rem var(--sans); text-decoration:none; box-shadow:0 12px 36px -12px rgba(214,255,61,.55); transition:transform .2s,background .2s; }
+.pf-buy:hover { background:#E3FF6E; transform:translateY(-1px); }
+.pf-buy[hidden] { display:none; }

@@ -309,3 +309,19 @@ test('after the festival closes, passes are no longer listed or sold', async () 
   const opts = await co.options().catch((e) => ({ error: e }));
   if (opts.passes) assert.equal(opts.passes.length, 0);
 });
+
+test('TIF 2027 Founders Pass keeps selling after TIF 2026 closes', async () => {
+  const { createMemoryStore } = await import('../lib/ticketing/memory-store.mjs');
+  const { createCheckout, FESTIVAL_CLOSED_AT } = await import('../lib/ticketing/checkout.mjs');
+  const { ticketEmail } = await import('../lib/ticketing/email.mjs');
+  const store = createMemoryStore({ passes: [{ id: 'founders-2027', name: 'Founders Pass · TIF 2027', price_usd: '100.00', issues_tickets: false }, { id: 'general-access', name: 'General Access', price_usd: '218.00' }], rate: 18.5 });
+  const co = createCheckout({ store, blokko: { async getPaymentMethods() { return []; } }, env: { ORDER_TOKEN_SECRET: 'x'.repeat(40) }, now: () => FESTIVAL_CLOSED_AT + 86400000 });
+  const opts = await co.options();
+  assert.deepEqual(opts.passes.map((p) => p.id), ['founders-2027']);
+  assert.equal(opts.passes[0].totalUsd, 100);
+  const r = await co.createOrder({ passId: 'founders-2027', quantity: 1, firstName: 'Ana', lastName1: 'López', email: 'ana@example.com', phoneCountry: 'MX', phone: '55 1234 5678', acceptTerms: true });
+  assert.equal(r.order.amountUsd, 100);
+  const mail = ticketEmail({ kind: 'founders', locale: 'es', name: 'Ana', passName: 'Founders Pass · TIF 2027', quantity: 1, amountMxn: 1850, ticketsUrl: 'https://x' });
+  assert.match(mail.subject, /2027/);
+  assert.match(mail.text, /7 al 12 de diciembre de 2027/);
+});
