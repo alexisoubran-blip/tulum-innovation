@@ -27,3 +27,11 @@
 .pf-buy { display:flex; justify-content:center; align-items:center; gap:.4rem; margin:0 0 1.1rem; padding:1rem 1.2rem; border-radius:999px; background:var(--lime); color:#00080B; font:700 1rem var(--sans); text-decoration:none; box-shadow:0 12px 36px -12px rgba(214,255,61,.55); transition:transform .2s,background .2s; }
 .pf-buy:hover { background:#E3FF6E; transform:translateY(-1px); }
 .pf-buy[hidden] { display:none; }
+[data-archived]{display:none!important}
+#speakers.roster-section,#people.roster-network,#partners.part-section{display:none!important}
+
+/* Light (cream) sections: teal accents instead of orange/lime for contrast */
+.tif-home :is(.v2-proof-strip,.v2-support,.v2-film,.v2-voices,.v2-executive,.v2-experience,.v2-archive,.v2-history-wall){--ember:#0E5E57;--acid:#0E5E57;--orange:#0E5E57;--accent:#0E5E57}
+.tif-home :is(.v2-proof-strip,.v2-support,.v2-film,.v2-voices,.v2-executive,.v2-experience,.v2-archive,.v2-history-wall) :is(h2 em,.v2-kicker){color:#0E5E57!important}
+.tif-home :is(.v2-proof-strip,.v2-archive) strong{color:#0E5E57!important}
+.tif-page.tif-home .btn-primary{background:var(--lime)!important;color:#00080B!important;box-shadow:0 14px 40px -12px rgba(120,160,0,.5)!important}
