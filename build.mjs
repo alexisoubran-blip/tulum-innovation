@@ -44,6 +44,7 @@ await cp("checkout", "dist/checkout", { recursive: true });
 await cp("boleto", "dist/boleto", { recursive: true });
 await cp("2027", "dist/2027", { recursive: true }); // TIF 2027 edition page (GEO)
 await cp("2026", "dist/2026", { recursive: true }); // TIF 2026 recap archive (GEO)
+await cp("press-release-2026", "dist/press/tif-2026", { recursive: true }); // TIF 2026 press release
 await cp("edicion", "dist/edicion", { recursive: true });
 await cp("sitemap.xml", "dist/sitemap.xml");
 await cp("robots.txt", "dist/robots.txt");
