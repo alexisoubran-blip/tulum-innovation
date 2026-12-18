@@ -90,3 +90,4 @@
 .pr-faq details p{margin:0 0 16px!important}
 @media print{.pr-toc{display:none}.pr-faq details{border:0}.pr-faq details p{display:block}}
 .pr-page .pr-btn:not(.ghost){color:#fff!important}.pr-page .pr-btn:not(.ghost) *{color:#fff!important}
+.pr-page .pr-people em{font-style:normal!important;color:#2b3134!important;-webkit-text-fill-color:#2b3134}
