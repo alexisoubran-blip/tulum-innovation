@@ -66,3 +66,27 @@
 .pr-gal{background:var(--ink);color:var(--paper);padding:70px 0 80px}
 .pr-gal-h{margin:0;font:400 clamp(1.6rem,3.4vw,2.6rem)/1.1 "Bruno Ace",Sora,sans-serif}
 .pr-gal .pr-small{color:rgba(242,241,234,.6);margin-top:14px}
+.pr-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pr-toc a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 .78rem Sora,sans-serif;text-decoration:none;transition:border-color .2s,color .2s}
+.pr-toc a:hover{border-color:var(--ember);color:var(--ember-d)}
+.pr-body h2[id]{scroll-margin-top:calc(var(--tif-header-h,88px) + 20px)}
+.pr-days{display:grid;gap:12px}
+.pr-day{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:14px;padding:18px 22px}
+.pr-day-k{margin:0 0 8px!important;font:700 .78rem Sora,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;color:var(--ember-d)!important}
+.pr-day ul{margin:0;padding-left:18px}
+.pr-day li{margin:0 0 8px;line-height:1.65;color:#1d2326}
+.pr-people{list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.pr-people li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,transform .2s}
+.pr-people li:hover{border-color:var(--ember);transform:translateY(-2px)}
+.pr-people b{font-size:.95rem}
+.pr-people span{font-size:.8rem;color:var(--muted)}
+.pr-body p a{color:var(--ember-d);font-weight:600}
+.pr-faq{display:grid;gap:8px;margin-top:8px}
+.pr-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px}
+.pr-faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.pr-faq summary::after{content:"+";color:var(--ember);font-size:1.3rem;line-height:1}
+.pr-faq details[open] summary::after{content:"–"}
+.pr-faq summary::-webkit-details-marker{display:none}
+.pr-faq details p{margin:0 0 16px!important}
+@media print{.pr-toc{display:none}.pr-faq details{border:0}.pr-faq details p{display:block}}
+.pr-page .pr-btn:not(.ghost){color:#fff!important}.pr-page .pr-btn:not(.ghost) *{color:#fff!important}

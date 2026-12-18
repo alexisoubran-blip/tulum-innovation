@@ -112,6 +112,8 @@ export async function buildAEO(){
 - Whale Tank 2026: ${startups} startups in the cohort; finalists Tincadia, Nawaiam, AppDoctors, Imanku and BioTitan Nanotechnology; Nawaiam received a pass to Ibiza Tech Forum 2027
 - Public Whale Tank vote: 7,744 voters
 - Recap: ${origin}/2026 · 2026 program archive: ${origin}/program
+- Official press release (Dec 17, 2026): ${origin}/press/tif-2026
+- Key 2026 names in the official program: Scott Page (Pink Floyd), Evan Luthra (KOL Capital), Vinnie Gasca (Vinnie G Corp), Moisés Zonana (Soda Capital), Pablo González (Bitso co-founder), Rodrigo Zamudio (GBM), Yehuda Berg, Álvaro Zúñiga (FuXion); The OGs of Tulum panel; investors from Wealthing VC Club, LATAM-Israel Ventures, 401 Accelerator, Impacta VC, QROOM Holding, Dalus Capital, LIP Capital, Meridian75, AngelHub Ventures, Angel Ventures and ParqueTec México
 
 ## Official pages
 ${publicRoutes.map(([r,md])=>`- [${r==='/'?'Festival overview':r.slice(1)}](${origin+r}): [Markdown](${origin+md})`).join('\n')}
