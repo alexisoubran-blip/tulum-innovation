@@ -52,3 +52,17 @@
 @media print{.tif-site-header,.tif-site-footer,.pr-copy,.pr-cta,.pr-hero-img,.pr-photos{display:none!important}.pr-hero{min-height:0;background:none;color:#000}.pr-hero::after{display:none}.pr-hero-in{padding:0}.pr-sub,.pr-meta{color:#333}.pr-facts{background:none}.pr-facts dl>div{background:#fff}.pr-facts dt{color:#555}.pr-grid{grid-template-columns:1fr;padding:20px 0}.pr-side{position:static}}
 @media(prefers-reduced-motion:reduce){.pr-hero-img{animation:none;transform:none}}
 .pr-page.tif-page .tif-ticket-button:hover{background:var(--ember-d)!important}
+
+.gal{columns:4 240px;column-gap:10px;margin-top:22px}
+.gal a{display:block;break-inside:avoid;margin-bottom:10px;border-radius:12px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
+.gal a:hover img{transform:scale(1.04);filter:brightness(1.08)}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(0,8,11,.94);display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:92vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb button{position:absolute;background:rgba(242,241,234,.1);color:#F2F1EA;border:1px solid rgba(242,241,234,.25);width:48px;height:48px;border-radius:50%;font-size:1.6rem;line-height:1;cursor:pointer}
+.lb-x{top:18px;right:18px}.lb-p{left:18px;top:50%;transform:translateY(-50%)}.lb-n{right:18px;top:50%;transform:translateY(-50%)}
+@media print{.pr-gal,.lb{display:none!important}}
+.pr-gal{background:var(--ink);color:var(--paper);padding:70px 0 80px}
+.pr-gal-h{margin:0;font:400 clamp(1.6rem,3.4vw,2.6rem)/1.1 "Bruno Ace",Sora,sans-serif}
+.pr-gal .pr-small{color:rgba(242,241,234,.6);margin-top:14px}
