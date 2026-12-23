@@ -61,6 +61,10 @@ export async function POST(request) {
         jury: { ...w.jury, votes: w.jury.votes.map(({ email, phone, ...v }) => v) } });
     } catch { return json(500, { ok: false, error: 'server_error' }); }
   }
+  if (body.action === 'applications-2027' && auth.role === 'admin') {
+    const { applications } = await import('../../lib/ticketing/applications.mjs');
+    return json(200, { ok: true, ...(await applications({ store: await getStore() }).list()) });
+  }
   if (body.action === 'waitlist-2027' && auth.role === 'admin') {
     const { waitlist } = await import('../../lib/ticketing/waitlist.mjs');
     const { getStore } = await import('../../lib/ticketing/store.mjs');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bi=(en,es)=>`<span data-tif-en>${esc(en)}</span><span data-tif-es>${esc(es)}</span>`;
 const pair=v=>bi(v.en,v.es);
-const cta='https://form.typeform.com/to/xsElsRkS';
+const cta='/convocatorias#sponsor';
 export async function buildPartnerships(){
  const data=JSON.parse(await readFile('partnerships/data.json','utf8'));
  assert.deepEqual(data.tiers.map(t=>t.price),[2500,5000,10000,15000,30000,null]);

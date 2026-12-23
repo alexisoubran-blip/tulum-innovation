@@ -10,7 +10,7 @@
   "Participate": "Participar",
   "FAQ": "Preguntas",
   "Apply to Whale Tank": "Aplicar a Whale Tank",
-  "Apply to be a Speaker": "Aplicar como speaker",
+  "Apply to speak at TIF 2027": "Aplicar como speaker",
   "Apply to Volunteer": "Aplicar como voluntario",
   "Apply as a DJ / Musician": "Aplicar como DJ / músico",
   "Apply as an Ambassador": "Aplicar como embajador",
@@ -550,11 +550,11 @@
     participationActions.className = 'whale-actions participation-actions reveal';
     participationActions.setAttribute('aria-label', 'Festival participation applications');
     participationActions.innerHTML = `
-      <a class="btn btn-primary external-cta" href="https://form.typeform.com/to/NR6Ctoz4" rel="noopener noreferrer" target="_blank">Apply to be a Speaker</a>
-      <a class="btn btn-ghost external-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdBaI0ozLgczYx7ip5TmtSVVbfIgZ0A8tnnVUYe1grjPAs3xg/viewform?usp=header" rel="noopener noreferrer" target="_blank">Apply to Volunteer</a>
-      <a class="btn btn-ghost external-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdJzFVf4GCjEBbDZk2oEIerJOys-fwoKrE-5YFHQJP3nfQtjA/viewform?usp=header" rel="noopener noreferrer" target="_blank">Apply as a DJ / Musician</a>
-      <a class="btn btn-ghost external-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdZhETNr40juK4KEuQT-p09mJrEHHRFprgAt0xWE8xCX1YCoA/viewform?usp=header" rel="noopener noreferrer" target="_blank">Apply as an Ambassador</a>
-      <a class="btn btn-ghost external-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSc_9nkkM9ZcRK5hvzJV4kKX-76boW5wKEXPQn0FyUKhT53CAg/viewform?usp=header" rel="noopener noreferrer" target="_blank">Apply for Wellness</a>
+      <a class="btn btn-primary external-cta" href="/convocatorias#speaker">Apply to speak at TIF 2027</a>
+      <a class="btn btn-ghost external-cta" href="/convocatorias#volunteer">Apply to Volunteer</a>
+      <a class="btn btn-ghost external-cta" href="/convocatorias#music">Apply as a DJ / Musician</a>
+      <a class="btn btn-ghost external-cta" href="/convocatorias#ambassador">Apply as an Ambassador</a>
+      <a class="btn btn-ghost external-cta" href="/convocatorias#wellness">Apply for Wellness</a>
     `;
     positioningOffers.insertBefore(participationActions, positioningGrid);
   }
@@ -718,7 +718,7 @@
 
   const mobileRoutes = {
     ticket: { href: '/checkout', en: 'Get Tickets', es: 'Comprar boletos' },
-    founder: { href: 'https://gust.com/programs/whale-tank-2026-powered-by-parquetec/accounts/new', en: 'Apply Now', es: 'Aplicar ahora' },
+    founder: { href: '/convocatorias#whale-tank', en: 'Apply Now', es: 'Aplicar ahora' },
     partner: { href: '#partners', en: 'Request Partnership', es: 'Solicitar alianza' }
   };
 

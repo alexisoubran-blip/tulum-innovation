@@ -105,6 +105,7 @@ export async function buildAEO(){
 - Founders Pass: USD 100, on sale now at ${origin}/checkout?pass=founders-2027 (charged in MXN at the day's rate)
 - Overview and FAQ: ${origin}/2027
 - Sponsors and guest list: ${origin}/#tif2027 and ${origin}/sponsorship
+- Open calls 2027 (speakers, sponsors, partners, media, ambassadors, volunteers, DJs and musicians, wellness, mentors and investors, Whale Tank 2027 startups): ${origin}/convocatorias
 
 ## TIF 2026 (past edition, archived)
 - Dates: December 9–12, 2026, IKAL Arena, Tulum; Tulum Tech Week side events on December 7–8, 2026
@@ -143,7 +144,7 @@ ${publicRoutes.map(([r])=>`- [${r==='/'?'Festival overview':r.slice(1)}](${origi
 `);
  await writeFile('dist/llms.txt',llms);
  let sitemap=await readFile('dist/sitemap.xml','utf8');sitemap=sitemap.replace(/<lastmod>[^<]+<\/lastmod>/g,`<lastmod>${updated}</lastmod>`);
- for(const r of ['/2027','/2026','/blog',path,...posts.map(postPath),'/festival-2026','/tickets'])if(!sitemap.includes(`<loc>${origin+r}</loc>`))sitemap=sitemap.replace('</urlset>',`  <url><loc>${origin+r}</loc><lastmod>${updated}</lastmod>${r==='/2027'?'<priority>1.0</priority>':r==='/2026'?'<priority>0.9</priority>':''}</url>\n</urlset>`);
+ for(const r of ['/2027','/convocatorias','/2026','/blog',path,...posts.map(postPath),'/festival-2026','/tickets'])if(!sitemap.includes(`<loc>${origin+r}</loc>`))sitemap=sitemap.replace('</urlset>',`  <url><loc>${origin+r}</loc><lastmod>${updated}</lastmod>${r==='/2027'?'<priority>1.0</priority>':r==='/2026'?'<priority>0.9</priority>':''}</url>\n</urlset>`);
  await writeFile('dist/sitemap.xml',sitemap);
  console.log(`AEO: visible FAQs, author blog, linked schemas, Twitter cards, llms.txt and Markdown for ${publicRoutes.length} public pages.`);
 }

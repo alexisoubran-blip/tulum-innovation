@@ -121,6 +121,7 @@ export async function buildPress() {
       <h1 id="press-title">TIF <em>${bilingual('in the press.','en los medios.')}</em></h1>
       <p class="press-intro-copy">${bilingual('Selected coverage of the festival and Whale Tank, from the Tulum Crypto Fest editions to TIF 2026. Explore the original publications below.','Una selecci\u00f3n de la cobertura del festival y Whale Tank, desde las ediciones de Tulum Crypto Fest hasta TIF 2026. Consulta las publicaciones originales.')}</p>
       <div class="press-intro-meta"><span>2022 &ndash; 2026</span><span>${bilingual(`${records.length} selected publications`,`${records.length} publicaciones seleccionadas`)}</span><span>${bilingual('Sources in English & Spanish','Fuentes en ingl\u00e9s y espa\u00f1ol')}</span></div>
+      <p class="press-intro-copy" style="margin-top:18px"><a href="/press/tif-2026" style="color:inherit;text-decoration:underline">${bilingual('TIF 2026 press release','Comunicado de prensa TIF 2026')}</a> &middot; <a href="/convocatorias#media" style="color:inherit;text-decoration:underline">${bilingual('Media accreditation TIF 2027','Acreditaci\u00f3n de medios TIF 2027')}</a></p>
     </section>
     ${archiveRail}
     <section class="press-archive" id="archive" aria-labelledby="archive-title">
