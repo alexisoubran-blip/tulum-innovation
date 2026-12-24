@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://www.tuluminnovationfest.com/vendedor">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/edicion/edicion.css?v=3"><link rel="stylesheet" href="/vendedor/vendedor.css?v=1">
+  <link rel="stylesheet" href="/edicion/edicion.css?v=3"><link rel="stylesheet" href="/vendedor/vendedor.css?v=2">
 </head>
 <body class="ed-page">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XJG96K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -26,12 +26,23 @@
   <section class="ed-sec vs-top"><div class="ed-wrap vs-wrap">
     <p class="ed-k">TIF · <span data-tif-en>Seller dashboard</span><span data-tif-es>Panel de vendedor</span></p>
 
-    <form class="vs-card" id="vsEmail" novalidate>
-      <h1><span data-tif-en>Sign in</span><span data-tif-es>Entra a tu panel</span></h1>
-      <p class="vs-muted"><span data-tif-en>Use the email you registered your code with. We will send you a 6-digit access code.</span><span data-tif-es>Usa el correo con el que registraste tu código. Te mandamos un código de acceso de 6 dígitos.</span></p>
+    <form class="vs-card" id="vsLogin" novalidate>
+      <h1><span data-tif-en>See your sales</span><span data-tif-es>Ve tus ventas</span></h1>
+      <p class="vs-muted"><span data-tif-en>Enter the email you registered with and your seller code (the one at the end of your link, e.g. PICALE651).</span><span data-tif-es>Pon el correo con el que te registraste y tu código de vendedor (el que va al final de tu link, por ejemplo PICALE651).</span></p>
+      <label><span><span data-tif-en>Email</span><span data-tif-es>Correo</span></span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="tu@correo.com"></label>
+      <label><span><span data-tif-en>Your code</span><span data-tif-es>Tu código</span></span><input name="sellerCode" autocomplete="off" autocapitalize="characters" required maxlength="24" placeholder="PICALE651" class="vs-codein"></label>
+      <button class="ed-btn" type="submit"><span data-tif-en>Enter</span><span data-tif-es>Entrar</span> →</button>
+      <p class="vs-err" role="alert"></p>
+      <p class="vs-muted vs-row"><button type="button" class="vs-link" id="vsForgot"><span data-tif-en>Don’t remember your code? We’ll email you access</span><span data-tif-es>¿No recuerdas tu código? Te mandamos acceso por correo</span></button></p>
+    </form>
+
+    <form class="vs-card" id="vsEmail" novalidate hidden>
+      <h1><span data-tif-en>Access by email</span><span data-tif-es>Acceso por correo</span></h1>
+      <p class="vs-muted"><span data-tif-en>We will send a 6-digit code to the email you registered with.</span><span data-tif-es>Te mandamos un código de 6 dígitos al correo con el que te registraste.</span></p>
       <label><span><span data-tif-en>Email</span><span data-tif-es>Correo</span></span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="tu@correo.com"></label>
       <button class="ed-btn" type="submit"><span data-tif-en>Send me the code</span><span data-tif-es>Mándame el código</span> →</button>
       <p class="vs-err" role="alert"></p>
+      <p class="vs-muted vs-row"><button type="button" class="vs-link" data-back><span data-tif-en>Back</span><span data-tif-es>Regresar</span></button></p>
     </form>
 
     <form class="vs-card" id="vsCode" novalidate hidden>
@@ -40,7 +51,7 @@
       <label><span><span data-tif-en>Access code</span><span data-tif-es>Código de acceso</span></span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required class="vs-otp" placeholder="••••••"></label>
       <button class="ed-btn" type="submit"><span data-tif-en>Enter</span><span data-tif-es>Entrar</span> →</button>
       <p class="vs-err" role="alert"></p>
-      <p class="vs-muted vs-row"><button type="button" class="vs-link" id="vsResend"><span data-tif-en>Send a new code</span><span data-tif-es>Mandar otro código</span></button> · <button type="button" class="vs-link" id="vsBack"><span data-tif-en>Use another email</span><span data-tif-es>Usar otro correo</span></button></p>
+      <p class="vs-muted vs-row"><button type="button" class="vs-link" id="vsResend"><span data-tif-en>Send a new code</span><span data-tif-es>Mandar otro código</span></button> · <button type="button" class="vs-link" id="vsBack" data-back><span data-tif-en>Use another email</span><span data-tif-es>Usar otro correo</span></button></p>
     </form>
 
     <div id="vsDash" hidden>
@@ -71,6 +82,12 @@
         <p class="vs-muted"><span data-tif-en>Sales count when the buyer enters through your link or types your code.</span><span data-tif-es>Las ventas cuentan cuando el comprador entra por tu link o escribe tu código.</span></p>
       </div>
       <div class="vs-card" id="vsPayOk" hidden><h2><span data-tif-en>Payment details</span><span data-tif-es>Datos de pago</span></h2><p class="vs-muted">✓ <span data-tif-en>On file. To change them, write to innovation@likegroup.io.</span><span data-tif-es>Registrados. Para cambiarlos escribe a innovation@likegroup.io.</span></p></div>
+      <div class="vs-card" id="vsPayGate" hidden>
+        <h2><span data-tif-en>Where we pay you</span><span data-tif-es>Dónde te depositamos</span></h2>
+        <p class="vs-muted"><span data-tif-en>You haven’t added payment details yet. For your security, confirm your email first: we send you a 6-digit code.</span><span data-tif-es>Aún no registras tus datos de pago. Por tu seguridad, primero confirma tu correo: te mandamos un código de 6 dígitos.</span></p>
+        <button type="button" class="ed-btn" id="vsVerify"><span data-tif-en>Confirm my email</span><span data-tif-es>Confirmar mi correo</span></button>
+        <p class="vs-err" role="alert"></p>
+      </div>
       <form class="vs-card" id="vsPay" novalidate hidden>
         <h2><span data-tif-en>Where we pay you</span><span data-tif-es>Dónde te depositamos</span></h2>
         <p class="vs-muted"><span data-tif-en>Add them once. To change them later, write to the team.</span><span data-tif-es>Agrégalos una vez. Para cambiarlos después, escríbele al equipo.</span></p>
@@ -85,6 +102,6 @@
   </div></section>
   </main>
   <footer></footer>
-  <script src="/vendedor/vendedor.js?v=1" defer></script>
+  <script src="/vendedor/vendedor.js?v=2" defer></script>
 </body>
 </html>

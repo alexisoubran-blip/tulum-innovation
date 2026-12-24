@@ -127,11 +127,11 @@
     },
     {
       "source": "/vende/:code([A-Za-z0-9]{3,24})",
-      "destination": "/embajador"
+      "destination": "/vendedor"
     },
     {
       "source": "/embajador/:code([A-Za-z0-9]{3,24})",
-      "destination": "/embajador"
+      "destination": "/vendedor"
     },
     {
       "source": "/alexis-soubran-TIF-CMO",

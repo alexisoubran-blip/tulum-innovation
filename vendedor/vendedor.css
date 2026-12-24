@@ -31,3 +31,4 @@
 .vs-check{display:flex!important;align-items:center;gap:8px;font-weight:500!important}
 .vs-check input{width:auto}
 @media(max-width:640px){.vs-kpis{grid-template-columns:repeat(2,1fr)}.vs-card{padding:18px}}
+.vs-codein{text-transform:uppercase;letter-spacing:.08em;font-weight:600!important}

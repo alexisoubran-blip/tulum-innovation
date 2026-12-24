@@ -347,3 +347,19 @@ test('seller login: emailed 6-digit code opens a session; wrong codes and reuse 
   await assert.rejects(checkout.sellerLoginVerify({ email: 'pia@mail.com', code: code2 }), (e) => e.code === 'login_code_expired');
   await assert.rejects(checkout.myCode({ token: 'garbage' }), (e) => e.code === 'login_required');
 });
+
+test('seller login with email + own code: view only, wrong pairs refused, bank details need the emailed code', async () => {
+  const store = createMemoryStore({ passes, rate: 18.5, promoCodes });
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => NOW, codeNumber: () => 432 });
+  await bought(store, 'teo@mail.com');
+  const made = await checkout.createCommunityCode({ name: 'Teo Seller', email: 'teo@mail.com', phone: '+52 984 123 4567', ...PAY });
+  await assert.rejects(checkout.sellerLoginByCode({ email: 'teo@mail.com', sellerCode: 'NOPE123' }), (e) => e.code === 'login_mismatch');
+  await assert.rejects(checkout.sellerLoginByCode({ email: 'other@mail.com', sellerCode: made.code }), (e) => e.code === 'login_mismatch');
+  const { token } = await checkout.sellerLoginByCode({ email: ' TEO@mail.com ', sellerCode: made.code.toLowerCase() });
+  const me = await checkout.myCode({ token });
+  assert.equal(me.code, made.code);
+  assert.equal(me.verified, false);
+  await assert.rejects(checkout.savePayoutInfo({ token, holder: 'Teo Seller', clabe: '002010077777777771' }), (e) => e.code === 'verify_email_required');
+  for (let i = 0; i < 9; i++) await checkout.sellerLoginByCode({ email: 'teo@mail.com', sellerCode: 'BAD' + i }).catch(() => {});
+  await assert.rejects(checkout.sellerLoginByCode({ email: 'teo@mail.com', sellerCode: made.code }), (e) => e.code === 'too_many_attempts');
+});
