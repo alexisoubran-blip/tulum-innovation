@@ -47,6 +47,7 @@ await cp("2026", "dist/2026", { recursive: true }); // TIF 2026 recap archive (G
 await cp("press-release-2026", "dist/press/tif-2026", { recursive: true }); // TIF 2026 press release
 await cp("edicion", "dist/edicion", { recursive: true });
 await cp("convocatorias", "dist/convocatorias", { recursive: true }); // TIF 2027 open calls
+await cp("vendedor", "dist/vendedor", { recursive: true }); // seller dashboard (login by email code)
 await cp("sitemap.xml", "dist/sitemap.xml");
 await cp("robots.txt", "dist/robots.txt");
 

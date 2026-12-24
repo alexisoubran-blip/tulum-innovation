@@ -1,11 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCheckout } from '../lib/ticketing/checkout.mjs';
+import { sealOrderToken } from '../lib/ticketing/order-token.mjs';
 import { createMemoryStore } from '../lib/ticketing/memory-store.mjs';
 import { createClient, configFromEnv } from '../lib/ticketing/blisscore.mjs';
 import { LGM_BANK_ENV } from '../lib/ticketing/bank-account.mjs';
 
 const env = { ORDER_TOKEN_SECRET: 'x'.repeat(40), BREVO_API_KEY: 'brevo-test', ...LGM_BANK_ENV };
+const tok = (email) => sealOrderToken(`seller:${email.trim().toLowerCase()}`, env.ORDER_TOKEN_SECRET);
 const NOW = Date.parse('2026-11-08T19:00:00Z');
 const passes = [
   { id: 'general-access', name: 'General Access', price_usd: '218.00' },
@@ -185,12 +187,15 @@ test('sellers: every product is credited (discount only on passes), tickets coun
   assert.equal(me.orders, 2);
   assert.equal(me.revenueMxn, 5040);
   assert.equal(me.earnedMxn, 1260);
-  const look = await checkout.myCode({ email: ' LAU@mail.com ' });
+  const look = await checkout.myCode({ token: tok(' LAU@mail.com ') });
   assert.equal(look.code, 'LAU777');
   assert.match(look.url, /\/vende\/LAU777$/);
   assert.equal(look.earnings.earnedMxn, me.earnedMxn);
   assert.equal(look.earnings.pendingMxn, me.pendingMxn);
-  await assert.rejects(checkout.myCode({ email: 'nobody@mail.com' }), (e) => e.code === 'code_not_found');
+  await assert.rejects(checkout.myCode({ token: tok('nobody@mail.com') }), (e) => e.code === 'code_not_found');
+  await assert.rejects(checkout.myCode({ email: 'lau@mail.com' }), (e) => e.code === 'login_required'); // email alone no longer opens the panel
+  await checkout.setPromoActive({ code: 'LAU777', active: false });
+  assert.equal((await checkout.myCode({ token: tok('lau@mail.com') })).earnings.earnedMxn, me.earnedMxn); // sales closed: panel still works
 });
 
 test('sellers: bank details are required at sign-up (valid CLABE or abroad), added once later, masked for the view role', async () => {
@@ -216,10 +221,10 @@ test('sellers: bank details are required at sign-up (valid CLABE or abroad), add
   assert.equal(abroad.code, 'TOM9001');
   // a seller without details adds them once; a second attempt is refused
   await store.createPromoCode({ code: 'OLDONE', speaker_name: 'Old', email: 'old@mail.com', tier: 'Comunidad', commission_pct: 25 });
-  assert.equal((await checkout.myCode({ email: 'old@mail.com' })).hasPayout, false);
-  await checkout.savePayoutInfo({ email: 'old@mail.com', holder: 'Old Seller', clabe: good });
-  assert.equal((await checkout.myCode({ email: 'old@mail.com' })).hasPayout, true);
-  await assert.rejects(checkout.savePayoutInfo({ email: 'old@mail.com', holder: 'Someone Else', clabe: good }), /payout_exists/);
+  assert.equal((await checkout.myCode({ token: tok('old@mail.com') })).hasPayout, false);
+  await checkout.savePayoutInfo({ token: tok('old@mail.com'), holder: 'Old Seller', clabe: good });
+  assert.equal((await checkout.myCode({ token: tok('old@mail.com') })).hasPayout, true);
+  await assert.rejects(checkout.savePayoutInfo({ token: tok('old@mail.com'), holder: 'Someone Else', clabe: good }), /payout_exists/);
   const me = (await checkout.adminSellers()).sellers.find((s) => s.code === 'ANA315');
   assert.deepEqual(me.payout, { holder: 'Ana López', clabe: good, bank: 'Banamex', abroadDetails: null });
   const masked = maskPersonal((await checkout.adminSellers()).sellers);
@@ -267,7 +272,7 @@ test('VIP Ambassador Network: team link credits the VIP, 5% override on direct t
   assert.equal(ana.recruiterName, 'Vera VIP');
   // the VIP sees the team on /vende; turning VIP off stops the override
   await store.updatePromoCode('VERA', { email: 'vera@mail.com' });
-  const look = await checkout.myCode({ email: 'vera@mail.com' });
+  const look = await checkout.myCode({ token: tok('vera@mail.com') });
   assert.equal(look.vip, true);
   assert.deepEqual({ ...look.team, url: undefined }, { url: undefined, ambassadors: 2, selling: 2, tickets: 2, orders: 2 });
   await checkout.setVip({ code: 'VERA', vip: false });
@@ -312,9 +317,33 @@ test('ambassador flow: referral link → purchase → buyer becomes ambassador c
   assert.equal(ana.buyers, 1);
   assert.equal(ana.networkUnlocked, false);
   assert.equal(ana.overrideMxn, 0);
-  const look = await checkout.myCode({ email: 'ana2@x.com' });
+  const look = await checkout.myCode({ token: tok('ana2@x.com') });
   assert.deepEqual(look.network, { unlocked: false, needBuyers: 1, pct: 5 });
   // the /vende form stays open: no ticket needed to create a code there
   const open = await checkout.createCommunityCode({ name: 'Nadie', email: 'nadie@x.com', phone: '+52 984 000 1111', holder: 'Nadie Nadie', abroad: 'Wise · nadie@x.com' });
   assert.ok(open.code);
+});
+
+test('seller login: emailed 6-digit code opens a session; wrong codes and reuse are refused', async () => {
+  const store = createMemoryStore({ passes, rate: 18.5, promoCodes });
+  const mails = []; let t = NOW;
+  const checkout = createCheckout({ salesClosedAt: Infinity, store, blokko: null, env, now: () => t, codeNumber: () => 321, sendEmail: async (m) => { mails.push(m); return { sent: true }; } });
+  await bought(store, 'pia@mail.com');
+  await checkout.createCommunityCode({ name: 'Pia Seller', email: 'pia@mail.com', phone: '+52 984 123 4567', ...PAY });
+  await assert.rejects(checkout.sellerLoginRequest({ email: 'nobody@mail.com' }), (e) => e.code === 'code_not_found');
+  await checkout.sellerLoginRequest({ email: 'PIA@mail.com' });
+  const code = mails.at(-1).text.match(/(\d{6})/)[1];
+  assert.equal(mails.at(-1).to, 'pia@mail.com');
+  await assert.rejects(checkout.sellerLoginRequest({ email: 'pia@mail.com' }), (e) => e.code === 'wait_code');
+  const wrong = code === '000000' ? '111111' : '000000';
+  await assert.rejects(checkout.sellerLoginVerify({ email: 'pia@mail.com', code: wrong }), (e) => e.code === 'invalid_login_code');
+  const { token } = await checkout.sellerLoginVerify({ email: 'pia@mail.com', code });
+  assert.ok((await checkout.myCode({ token })).code);
+  await assert.rejects(checkout.sellerLoginVerify({ email: 'pia@mail.com', code }), (e) => e.code === 'login_code_expired');
+  t += 16 * 60 * 1000;
+  await checkout.sellerLoginRequest({ email: 'pia@mail.com' });
+  const code2 = mails.at(-1).text.match(/(\d{6})/)[1];
+  t += 16 * 60 * 1000;
+  await assert.rejects(checkout.sellerLoginVerify({ email: 'pia@mail.com', code: code2 }), (e) => e.code === 'login_code_expired');
+  await assert.rejects(checkout.myCode({ token: 'garbage' }), (e) => e.code === 'login_required');
 });

@@ -197,58 +197,8 @@
   }
   // "Already have a code?": find your link and sales with your email.
   const find = $('vdFind');
-  if (find && location.hash === '#mi-codigo') setTimeout(() => { find.scrollIntoView({ behavior: 'smooth', block: 'center' }); find.email?.focus(); }, 300);
-  find?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const out = $('vdFound'); out.hidden = false; out.textContent = '…';
-    try {
-      const r = await fetch('/api/challenge/my-code', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: find.email.value }) });
-      const d = await r.json().catch(() => ({}));
-      if (!d.ok) { out.textContent = d.error === 'invalid_email' ? (es() ? 'Revisa tu correo.' : 'Check your email.') : (es() ? 'No encontramos un código con ese correo. Ármalo arriba en 30 segundos.' : 'No code found for that email. Create one above in 30 seconds.'); return; }
-      const url = d.url.replace('https://www.', '');
-      out.innerHTML = '';
-      const b = document.createElement('b'); b.textContent = d.code;
-      const a = document.createElement('a'); a.href = d.url; a.textContent = url; a.target = '_blank'; a.rel = 'noopener';
-      out.append(es() ? 'Tu código: ' : 'Your code: ', b, ' · ', a, document.createElement('br'),
-        es() ? `Ventas pagadas: ${d.orders} (${d.tickets} ${d.tickets === 1 ? 'pase' : 'pases'})` : `Paid sales: ${d.orders} (${d.tickets} ${d.tickets === 1 ? 'pass' : 'passes'})`,
-        document.createElement('br'), ...earn(d.earnings),
-        d.hasPayout ? (es() ? '✓ Datos de pago registrados.' : '✓ Payment details on file.') : (es() ? 'Falta registrar dónde te depositamos ↓' : 'Add where we pay you ↓'));
-      if (d.vip && d.team) {
-        // VIP: team link to activate ambassadors + how the team is doing (counts only, no other people's data).
-        const box = document.createElement('span'); box.className = 'vd-vipbox';
-        const t = d.team; const turl = t.url.replace('https://www.', '');
-        const head = document.createElement('b'); head.textContent = '⭐ VIP Ambassador';
-        const link = document.createElement('a'); link.href = t.url; link.textContent = turl; link.target = '_blank'; link.rel = 'noopener';
-        const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'ln-btn is-ghost'; copy.textContent = es() ? 'Copiar liga de equipo' : 'Copy team link';
-        copy.onclick = async () => { try { await navigator.clipboard.writeText(t.url); } catch {} copy.textContent = es() ? '¡Copiada!' : 'Copied!'; push({ event: 'vip_team_link_copy', tif_vip_code: d.code }); };
-        box.append(head, document.createElement('br'),
-          es() ? 'Liga para activar embajadores: ' : 'Link to activate ambassadors: ', link, document.createElement('br'),
-          es() ? `Tu equipo: ${t.ambassadors} embajadores, ${t.selling} con ventas, ${t.tickets} ${t.tickets === 1 ? 'pase' : 'pases'} vendidos. Ganas 5% de cada venta pagada de tu equipo.` : `Your team: ${t.ambassadors} ambassadors, ${t.selling} selling, ${t.tickets} ${t.tickets === 1 ? 'pass' : 'passes'} sold. You earn 5% of every paid sale your team makes.`,
-          document.createElement('br'), copy);
-        out.append(box);
-      }
-      payAdd.hidden = Boolean(d.hasPayout);
-      payAdd.dataset.email = find.email.value;
-      push({ event: 'community_code_lookup', tif_promo_code: d.code });
-    } catch { out.textContent = es() ? 'Algo salió mal. Intenta de nuevo.' : 'Something went wrong. Try again.'; }
-  });
-  // Sellers from before: add bank details once (changes go through the team).
-  const payAdd = $('vdPayAdd');
-  wirePay(payAdd);
-  payAdd.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const err = $('vdPayErr'); err.hidden = true;
-    const show = (k) => { const m = MSG[k] || MSG.generic; err.textContent = es() ? m[1] : m[0]; err.hidden = false; };
-    const bad = payCheck(payAdd); if (bad) return show(bad);
-    const btn = payAdd.querySelector('button[type=submit]'); btn.disabled = true;
-    try {
-      const r = await fetch('/api/challenge/payout-info', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: payAdd.dataset.email, ...payBody(payAdd) }) });
-      const d = await r.json().catch(() => ({}));
-      if (!d.ok) { btn.disabled = false; return show(d.error); }
-      payAdd.innerHTML = `<p class="vd-official">${es() ? '✓ Listo. Guardamos tus datos de pago.' : '✓ Done. Your payment details are saved.'}</p>`;
-      push({ event: 'seller_payout_saved' });
-    } catch { btn.disabled = false; show('generic'); }
-  });
+  if (find && location.hash === '#mi-codigo') location.replace('/vendedor');
+  find?.addEventListener('submit', (e) => { e.preventDefault(); location.href = '/vendedor' + (find.email.value ? `?email=${encodeURIComponent(find.email.value.trim())}` : ''); });
   // Share kit: one flyer per pillar. Native share with the image where supported; otherwise download + copy text.
   const kitNote = $('vdKitNote');
   document.querySelectorAll('[data-share-flyer]').forEach((btn) => btn.addEventListener('click', async () => {

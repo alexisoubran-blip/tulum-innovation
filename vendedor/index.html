@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5XJG96K');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00080B">
+  <title data-tif-title-en="Seller dashboard · Tulum Innovation Fest" data-tif-title-es="Panel de vendedor · Tulum Innovation Fest">Panel de vendedor · Tulum Innovation Fest</title>
+  <meta name="description" content="Entra con tu correo y ve tus ventas, tu comisión y tus pagos como vendedor de Tulum Innovation Fest.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://www.tuluminnovationfest.com/vendedor">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/edicion/edicion.css?v=3"><link rel="stylesheet" href="/vendedor/vendedor.css?v=1">
+</head>
+<body class="ed-page">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XJG96K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header class="site-header"><a href="/">Tulum Innovation Fest</a></header>
+  <main id="main" class="ed-main">
+  <section class="ed-sec vs-top"><div class="ed-wrap vs-wrap">
+    <p class="ed-k">TIF · <span data-tif-en>Seller dashboard</span><span data-tif-es>Panel de vendedor</span></p>
+
+    <form class="vs-card" id="vsEmail" novalidate>
+      <h1><span data-tif-en>Sign in</span><span data-tif-es>Entra a tu panel</span></h1>
+      <p class="vs-muted"><span data-tif-en>Use the email you registered your code with. We will send you a 6-digit access code.</span><span data-tif-es>Usa el correo con el que registraste tu código. Te mandamos un código de acceso de 6 dígitos.</span></p>
+      <label><span><span data-tif-en>Email</span><span data-tif-es>Correo</span></span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="tu@correo.com"></label>
+      <button class="ed-btn" type="submit"><span data-tif-en>Send me the code</span><span data-tif-es>Mándame el código</span> →</button>
+      <p class="vs-err" role="alert"></p>
+    </form>
+
+    <form class="vs-card" id="vsCode" novalidate hidden>
+      <h1><span data-tif-en>Check your email</span><span data-tif-es>Revisa tu correo</span></h1>
+      <p class="vs-muted"><span data-tif-en>We sent a 6-digit code to</span><span data-tif-es>Te mandamos un código de 6 dígitos a</span> <b id="vsMail"></b>. <span data-tif-en>It expires in 15 minutes; check spam too.</span><span data-tif-es>Vence en 15 minutos; revisa también spam.</span></p>
+      <label><span><span data-tif-en>Access code</span><span data-tif-es>Código de acceso</span></span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required class="vs-otp" placeholder="••••••"></label>
+      <button class="ed-btn" type="submit"><span data-tif-en>Enter</span><span data-tif-es>Entrar</span> →</button>
+      <p class="vs-err" role="alert"></p>
+      <p class="vs-muted vs-row"><button type="button" class="vs-link" id="vsResend"><span data-tif-en>Send a new code</span><span data-tif-es>Mandar otro código</span></button> · <button type="button" class="vs-link" id="vsBack"><span data-tif-en>Use another email</span><span data-tif-es>Usar otro correo</span></button></p>
+    </form>
+
+    <div id="vsDash" hidden>
+      <div class="vs-head">
+        <div><h1 id="vsHello"></h1><p class="vs-muted"><span data-tif-en>Your code</span><span data-tif-es>Tu código</span>: <b class="vs-code" id="vsCodeTxt"></b></p></div>
+        <button type="button" class="ed-btn ghost vs-out" id="vsOut"><span data-tif-en>Sign out</span><span data-tif-es>Salir</span></button>
+      </div>
+      <div class="vs-kpis">
+        <div class="vs-kpi"><span><span data-tif-en>Paid sales</span><span data-tif-es>Ventas pagadas</span></span><b id="kOrders">0</b></div>
+        <div class="vs-kpi"><span><span data-tif-en>Passes</span><span data-tif-es>Pases</span></span><b id="kTickets">0</b></div>
+        <div class="vs-kpi"><span><span data-tif-en>Buyers</span><span data-tif-es>Compradores</span></span><b id="kBuyers">0</b></div>
+        <div class="vs-kpi"><span><span data-tif-en>Commission</span><span data-tif-es>Comisión</span></span><b id="kPct">—</b></div>
+      </div>
+      <div class="vs-card vs-money">
+        <div class="vs-line"><span><span data-tif-en>Commission earned</span><span data-tif-es>Comisión generada</span></span><b id="mEarned"></b></div>
+        <div class="vs-line vs-sub" id="mNetRow" hidden><span><span data-tif-en>· from your team (5%)</span><span data-tif-es>· de tu equipo (5%)</span></span><span id="mNet"></span></div>
+        <div class="vs-line"><span><span data-tif-en>Paid to you</span><span data-tif-es>Pagado</span></span><span id="mPaid"></span></div>
+        <div class="vs-line vs-total"><span><span data-tif-en>Pending</span><span data-tif-es>Por pagar</span></span><b id="mPending"></b></div>
+        <ul class="vs-pays" id="mPays"></ul>
+      </div>
+      <div class="vs-card" id="vsTeam" hidden>
+        <h2>⭐ <span data-tif-en>Your team</span><span data-tif-es>Tu equipo</span></h2>
+        <p class="vs-muted" id="vsTeamTxt"></p>
+      </div>
+      <div class="vs-card">
+        <h2><span data-tif-en>Your link</span><span data-tif-es>Tu link</span></h2>
+        <div class="vs-copy"><input id="vsUrl" readonly><button type="button" class="ed-btn ghost" id="vsCopy"><span data-tif-en>Copy</span><span data-tif-es>Copiar</span></button></div>
+        <p class="vs-muted"><span data-tif-en>Sales count when the buyer enters through your link or types your code.</span><span data-tif-es>Las ventas cuentan cuando el comprador entra por tu link o escribe tu código.</span></p>
+      </div>
+      <div class="vs-card" id="vsPayOk" hidden><h2><span data-tif-en>Payment details</span><span data-tif-es>Datos de pago</span></h2><p class="vs-muted">✓ <span data-tif-en>On file. To change them, write to innovation@likegroup.io.</span><span data-tif-es>Registrados. Para cambiarlos escribe a innovation@likegroup.io.</span></p></div>
+      <form class="vs-card" id="vsPay" novalidate hidden>
+        <h2><span data-tif-en>Where we pay you</span><span data-tif-es>Dónde te depositamos</span></h2>
+        <p class="vs-muted"><span data-tif-en>Add them once. To change them later, write to the team.</span><span data-tif-es>Agrégalos una vez. Para cambiarlos después, escríbele al equipo.</span></p>
+        <label><span><span data-tif-en>Account holder</span><span data-tif-es>Titular de la cuenta</span></span><input name="holder" maxlength="80" required></label>
+        <label class="vs-mx"><span>CLABE (<span data-tif-en>18 digits</span><span data-tif-es>18 dígitos</span>)</span><input name="clabe" inputmode="numeric" autocomplete="off" maxlength="22"></label>
+        <label class="vs-check"><input type="checkbox" name="isAbroad"> <span data-tif-en>My account is outside Mexico</span><span data-tif-es>Mi cuenta no es de México</span></label>
+        <label class="vs-abroad" hidden><span><span data-tif-en>How should we pay you? (IBAN/SWIFT, Wise, PayPal or USDT wallet)</span><span data-tif-es>¿Cómo te pagamos? (IBAN/SWIFT, Wise, PayPal o wallet USDT)</span></span><textarea name="abroad" rows="3" maxlength="300"></textarea></label>
+        <button class="ed-btn" type="submit"><span data-tif-en>Save payment details</span><span data-tif-es>Guardar datos de pago</span></button>
+        <p class="vs-err" role="alert"></p>
+      </form>
+    </div>
+  </div></section>
+  </main>
+  <footer></footer>
+  <script src="/vendedor/vendedor.js?v=1" defer></script>
+</body>
+</html>
