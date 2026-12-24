@@ -102,3 +102,7 @@
 .vd-vipbox { display:block; margin-top:.8rem; padding:.8rem .9rem; border:1px solid rgba(255,196,36,.45); background:rgba(255,196,36,.08); border-radius:12px; }
 .vd-vipbox b { color:#FFC424; }
 .vd-vipbox button { margin-top:.5rem; }
+
+.vd-earn{display:grid;gap:4px;margin:10px 0 2px;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04)}
+.vd-earn-row{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.vd-earn-row b{color:#fff}

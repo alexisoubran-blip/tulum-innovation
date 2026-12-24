@@ -188,6 +188,8 @@ test('sellers: every product is credited (discount only on passes), tickets coun
   const look = await checkout.myCode({ email: ' LAU@mail.com ' });
   assert.equal(look.code, 'LAU777');
   assert.match(look.url, /\/vende\/LAU777$/);
+  assert.equal(look.earnings.earnedMxn, me.earnedMxn);
+  assert.equal(look.earnings.pendingMxn, me.pendingMxn);
   await assert.rejects(checkout.myCode({ email: 'nobody@mail.com' }), (e) => e.code === 'code_not_found');
 });
 

@@ -184,8 +184,20 @@
     try { await navigator.clipboard.writeText(v); } catch { $('vdUrl').select(); document.execCommand('copy'); }
     $('vdCopy').textContent = es() ? '¡Copiado!' : 'Copied!';
   });
+  // Commission summary for the lookup (earned, paid, pending), same numbers the TIF team sees.
+  const mxn = (n) => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+  function earn(e) {
+    if (!e) return [];
+    const box = document.createElement('span'); box.className = 'vd-earn';
+    const row = (k, v, strong) => { const p = document.createElement('span'); p.className = 'vd-earn-row'; const a = document.createElement('span'); a.textContent = k; const b = document.createElement(strong ? 'b' : 'span'); b.textContent = v; p.append(a, b); return p; };
+    box.append(row(es() ? 'Comisión generada' : 'Commission earned', mxn(e.earnedMxn), true));
+    if (e.networkMxn > 0) box.append(row(es() ? '· de ellas, por tu equipo (5%)' : '· of which from your team (5%)', mxn(e.networkMxn)));
+    box.append(row(es() ? 'Pagado' : 'Paid', mxn(e.paidMxn)), row(es() ? 'Por pagar' : 'Pending', mxn(e.pendingMxn), true));
+    return [box, document.createElement('br')];
+  }
   // "Already have a code?": find your link and sales with your email.
   const find = $('vdFind');
+  if (find && location.hash === '#mi-codigo') setTimeout(() => { find.scrollIntoView({ behavior: 'smooth', block: 'center' }); find.email?.focus(); }, 300);
   find?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const out = $('vdFound'); out.hidden = false; out.textContent = '…';
@@ -199,7 +211,8 @@
       const a = document.createElement('a'); a.href = d.url; a.textContent = url; a.target = '_blank'; a.rel = 'noopener';
       out.append(es() ? 'Tu código: ' : 'Your code: ', b, ' · ', a, document.createElement('br'),
         es() ? `Ventas pagadas: ${d.orders} (${d.tickets} ${d.tickets === 1 ? 'pase' : 'pases'})` : `Paid sales: ${d.orders} (${d.tickets} ${d.tickets === 1 ? 'pass' : 'passes'})`,
-        document.createElement('br'), d.hasPayout ? (es() ? '✓ Datos de pago registrados.' : '✓ Payment details on file.') : (es() ? 'Falta registrar dónde te depositamos ↓' : 'Add where we pay you ↓'));
+        document.createElement('br'), ...earn(d.earnings),
+        d.hasPayout ? (es() ? '✓ Datos de pago registrados.' : '✓ Payment details on file.') : (es() ? 'Falta registrar dónde te depositamos ↓' : 'Add where we pay you ↓'));
       if (d.vip && d.team) {
         // VIP: team link to activate ambassadors + how the team is doing (counts only, no other people's data).
         const box = document.createElement('span'); box.className = 'vd-vipbox';
